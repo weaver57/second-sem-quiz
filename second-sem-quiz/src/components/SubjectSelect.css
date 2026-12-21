@@ -21,12 +21,27 @@
   color: var(--ink-faint);
 }
 
-.ss-user {
+.ss-header__right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.ss-account {
   display: flex;
   align-items: center;
   gap: 8px;
+  font: inherit;
   font-size: .85rem;
+  color: inherit;
+  background: none;
+  border: none;
+  border-radius: var(--radius);
+  padding: 4px 6px;
+  cursor: pointer;
+  transition: background var(--transition);
 }
+.ss-account:hover { background: var(--canvas-2); }
 .ss-user__label { color: var(--ink-faint); }
 .ss-user__name  { font-weight: 600; }
 

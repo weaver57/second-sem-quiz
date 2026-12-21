@@ -12,9 +12,18 @@
   background: #fff;
 }
 .results-header__user {
+  font-family: var(--font-body);
   font-size: .85rem;
   font-weight: 600;
+  color: var(--ink);
+  background: none;
+  border: none;
+  border-radius: var(--radius);
+  padding: 4px 8px;
+  cursor: pointer;
+  transition: background var(--transition);
 }
+.results-header__user:hover { background: var(--canvas-2); }
 
 .results-main {
   max-width: 800px;

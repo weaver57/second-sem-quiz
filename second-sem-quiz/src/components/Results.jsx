@@ -16,7 +16,7 @@ function fmtTime(s) {
   return `${m}m ${sec.toString().padStart(2, '0')}s`
 }
 
-export default function Results({ results, subject, userName, onRetry, onHome, onToggleDark }) {
+export default function Results({ results, subject, userName, onProfile, onRetry, onHome, onToggleDark }) {
   const { correct, incorrect, skipped, total, percentage, timeTaken, breakdown } = results
   const [saveStatus, setSaveStatus] = useState('saving') // saving | saved | error
   const [tab, setTab] = useState('overview') // overview | breakdown
@@ -126,7 +126,14 @@ export default function Results({ results, subject, userName, onRetry, onHome, o
     <div className="results">
       <header className="results-header">
         <span className={`tag tag-${subject.toLowerCase()}`}>{subject}</span>
-        <div className="results-header__user">{userName}</div>
+        <button
+          className="results-header__user"
+          onClick={onProfile}
+          title="Account settings"
+          aria-label={`Account settings for ${userName}`}
+        >
+          {userName}
+        </button>
         <button className="dark-toggle" onClick={onToggleDark} aria-label="Toggle dark mode" />
       </header>
 

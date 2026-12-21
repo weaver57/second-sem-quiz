@@ -1,6 +1,8 @@
 import { lazy, Suspense, useState, useEffect } from 'react'
 import NameEntry from './components/NameEntry.jsx'
 import SubjectSelect from './components/SubjectSelect.jsx'
+import ProfileDialog from './components/ProfileDialog.jsx'
+import { useAuth } from './hooks/useAuth.js'
 import { clearProgress } from './lib/quizProgress.js'
 
 const Quiz = lazy(() => import('./components/Quiz.jsx'))
@@ -15,6 +17,11 @@ export default function App() {
   const [subject, setSubject] = useState(null)
   const [resume, setResume] = useState(false)
   const [lastResults, setLastResults] = useState(null)
+  const [profileOpen, setProfileOpen] = useState(false)
+  const auth = useAuth()
+
+  // A signed-in profile's display name takes precedence over the local guest name.
+  const displayName = auth.user?.user_metadata?.display_name || userName
 
   useEffect(() => {
     const saved = localStorage.getItem('quiz_theme') || 'light'
@@ -30,6 +37,13 @@ export default function App() {
   function handleNameDone(name) {
     setUserName(name)
     setView('home')
+  }
+
+  function handleDisplayNameChange(name) {
+    const trimmed = name.trim()
+    if (!trimmed) return
+    localStorage.setItem('quiz_user', trimmed)
+    setUserName(trimmed)
   }
 
   function handleStart(sub, shouldResume = false) {
@@ -62,7 +76,9 @@ export default function App() {
 
       {view === 'home' && (
         <SubjectSelect
-          userName={userName}
+          userName={displayName}
+          isSignedIn={Boolean(auth.user)}
+          onProfile={() => setProfileOpen(true)}
           onStart={handleStart}
           onLeaderboard={() => setView('leaderboard')}
           onToggleDark={toggleDark}
@@ -83,7 +99,8 @@ export default function App() {
         <Results
           results={lastResults}
           subject={subject}
-          userName={userName}
+          userName={displayName}
+          onProfile={() => setProfileOpen(true)}
           onRetry={handleRetry}
           onHome={() => setView('home')}
           onToggleDark={toggleDark}
@@ -92,9 +109,20 @@ export default function App() {
 
       {view === 'leaderboard' && (
         <Leaderboard
-          userName={userName}
+          userName={displayName}
+          isSignedIn={Boolean(auth.user)}
+          onProfile={() => setProfileOpen(true)}
           onBack={() => setView('home')}
           onToggleDark={toggleDark}
+        />
+      )}
+
+      {profileOpen && (
+        <ProfileDialog
+          auth={auth}
+          displayName={displayName || ''}
+          onDisplayNameChange={handleDisplayNameChange}
+          onClose={() => setProfileOpen(false)}
         />
       )}
     </Suspense>

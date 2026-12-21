@@ -13,18 +13,25 @@ const SUBJECTS = [
   },
 ]
 
-export default function SubjectSelect({ userName, onStart, onLeaderboard, onToggleDark }) {
+export default function SubjectSelect({ userName, isSignedIn, onProfile, onStart, onLeaderboard, onToggleDark }) {
   const [canResume] = useState(() => hasProgress('Philosophy'))
 
   return (
     <div className="subject-select">
       <header className="ss-header">
         <span className="ss-logo">CBT PREP</span>
-        <div className="ss-user">
-          <span className="ss-user__label">Signed in as</span>
-          <span className="ss-user__name">{userName}</span>
+        <div className="ss-header__right">
+          <button
+            className="ss-account"
+            onClick={onProfile}
+            title="Account settings"
+            aria-label={`Account settings for ${userName}`}
+          >
+            <span className="ss-user__label">{isSignedIn ? 'Signed in as' : 'Guest'}</span>
+            <span className="ss-user__name">{userName}</span>
+          </button>
+          <button className="dark-toggle" onClick={onToggleDark} aria-label="Toggle dark mode" />
         </div>
-        <button className="dark-toggle" onClick={onToggleDark} aria-label="Toggle dark mode" />
       </header>
 
       <main className="ss-main">

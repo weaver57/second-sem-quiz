@@ -10,7 +10,7 @@ function fmtTime(s) {
   return `${m}m ${sec.toString().padStart(2, '0')}s`
 }
 
-export default function Leaderboard({ userName, onBack, onToggleDark }) {
+export default function Leaderboard({ userName, isSignedIn, onProfile, onBack, onToggleDark }) {
   const [tab, setTab]       = useState(SUBJECTS[0])
   const [rows, setRows]     = useState([])
   const [myHistory, setMyHistory] = useState([])
@@ -79,7 +79,9 @@ export default function Leaderboard({ userName, onBack, onToggleDark }) {
         <button className="btn btn-ghost btn-sm" onClick={onBack}>← Back</button>
         <button className="dark-toggle" onClick={onToggleDark} aria-label="Toggle dark mode" />
         <span className="lb-title">Leaderboard</span>
-        <div />
+        <button className="btn btn-ghost btn-sm" onClick={onProfile}>
+          {isSignedIn ? 'Account' : 'Sign in'}
+        </button>
       </header>
 
       <div className="lb-tabs">

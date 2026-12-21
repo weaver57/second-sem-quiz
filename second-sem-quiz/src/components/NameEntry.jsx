@@ -45,7 +45,8 @@ export default function NameEntry({ onDone, onToggleDark }) {
           </button>
         </div>
         <p className="name-entry__note">
-          Your name identifies you on the leaderboard.
+          Your name identifies you on the leaderboard. You can optionally sign in
+          from the home screen later.
         </p>
       </div>
     </div>
