@@ -8,9 +8,9 @@ import './Quiz.css'
 
 const OPTION_LETTERS = ['A', 'B', 'C', 'D', 'E']
 
-export default function Quiz({ subject, resume, onFinish, onExit, onToggleDark }) {
+export default function Quiz({ subject, resume, count, onFinish, onExit, onToggleDark }) {
   const filtered = QUESTIONS[subject] || []
-  const quiz = useQuiz(filtered, { subject, resume })
+  const quiz = useQuiz(filtered, { subject, resume, count })
   const [showPanel, setShowPanel] = useState(false)
   const [confirmExit, setConfirmExit] = useState(false)
   const keepGoingRef = useRef(null)

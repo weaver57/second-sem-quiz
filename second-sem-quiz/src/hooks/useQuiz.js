@@ -18,7 +18,7 @@ function clamp(value, min, max) {
   return Math.min(Math.max(value, min), max)
 }
 
-function buildInitialState(questions, subject, resume) {
+function buildInitialState(questions, subject, resume, count) {
   const byId = new Map(questions.map(q => [q.id, q]))
   const saved = resume && subject ? loadProgress(subject) : null
 
@@ -48,8 +48,15 @@ function buildInitialState(questions, subject, resume) {
     }
   }
 
+  // Always shuffle a fresh attempt. A resumed attempt keeps its saved order.
+  const pool = shuffle(questions)
+  const limit = Number(count)
+  const selected = Number.isFinite(limit) && limit > 0
+    ? pool.slice(0, Math.min(limit, pool.length))
+    : pool
+
   return {
-    shuffled: shuffle(questions),
+    shuffled: selected,
     index: 0,
     answers: {},
     marked: new Set(),
@@ -60,8 +67,8 @@ function buildInitialState(questions, subject, resume) {
   }
 }
 
-export function useQuiz(questions, { subject, resume = false } = {}) {
-  const [initial] = useState(() => buildInitialState(questions, subject, resume))
+export function useQuiz(questions, { subject, resume = false, count = null } = {}) {
+  const [initial] = useState(() => buildInitialState(questions, subject, resume, count))
   const [shuffled] = useState(initial.shuffled)
   const [index, setIndex] = useState(initial.index)
   const [answers, setAnswers] = useState(initial.answers)

@@ -16,6 +16,7 @@ export default function App() {
   const [view, setView] = useState(() => (localStorage.getItem('quiz_user') ? 'home' : 'name'))
   const [subject, setSubject] = useState(null)
   const [resume, setResume] = useState(false)
+  const [questionCount, setQuestionCount] = useState(null)
   const [lastResults, setLastResults] = useState(null)
   const [profileOpen, setProfileOpen] = useState(false)
   const auth = useAuth()
@@ -46,10 +47,11 @@ export default function App() {
     setUserName(trimmed)
   }
 
-  function handleStart(sub, shouldResume = false) {
+  function handleStart(sub, shouldResume = false, count = null) {
     if (!shouldResume) clearProgress(sub)
     setSubject(sub)
     setResume(shouldResume)
+    setQuestionCount(count)
     setView('quiz')
   }
 
@@ -89,6 +91,7 @@ export default function App() {
         <Quiz
           subject={subject}
           resume={resume}
+          count={questionCount}
           onFinish={handleFinish}
           onExit={() => setView('home')}
           onToggleDark={toggleDark}

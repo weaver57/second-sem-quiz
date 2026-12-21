@@ -70,6 +70,52 @@
   font-family: var(--font-mono);
 }
 
+.ss-count {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 22px;
+}
+
+.ss-count__label {
+  font-family: var(--font-mono);
+  font-size: .72rem;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.ss-count__options {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.ss-count__btn {
+  min-width: 44px;
+  padding: 6px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: 999px;
+  background: var(--canvas-2);
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+  font-size: .78rem;
+  cursor: pointer;
+  transition: background var(--transition), border-color var(--transition), color var(--transition);
+}
+.ss-count__btn:hover:not(:disabled) { border-color: var(--ink-soft); }
+.ss-count__btn.active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--canvas);
+}
+.ss-count__btn:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+}
+
 .ss-grid {
   display: grid;
   grid-template-columns: minmax(0, 380px);
