@@ -1,18 +1,10 @@
 import { useState, useEffect, useCallback, useRef } from 'react'
 import { loadProgress, saveProgress, clearProgress } from '../lib/quizProgress.js'
+import { prepareQuestion, randomOptionOrder, resolveOptionOrder, shuffle } from '../lib/optionOrder.js'
 
 const QUESTION_TIME = 60
 const TIMEOUT_EXIT_LIMIT = 5
 const OPTION_KEYS = new Set(['A', 'B', 'C', 'D', 'E'])
-
-function shuffle(arr) {
-  const a = [...arr]
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]]
-  }
-  return a
-}
 
 function clamp(value, min, max) {
   return Math.min(Math.max(value, min), max)
@@ -23,11 +15,20 @@ function buildInitialState(questions, subject, resume, count) {
   const saved = resume && subject ? loadProgress(subject) : null
 
   if (saved) {
-    const ordered = saved.questionIds.map(id => byId.get(id))
-    if (ordered.every(Boolean)) {
+    const rawQuestions = saved.questionIds.map(id => byId.get(id))
+    if (rawQuestions.every(Boolean)) {
+      const savedOrders = saved.optionOrders && typeof saved.optionOrders === 'object'
+        ? saved.optionOrders
+        : {}
+      // Rebuild each question in the exact option layout it had when progress was saved.
+      const ordered = rawQuestions.map(q =>
+        prepareQuestion(q, resolveOptionOrder(savedOrders[q.id], q))
+      )
+      const sessionById = new Map(ordered.map(q => [q.id, q]))
       const answers = {}
       for (const [id, choice] of Object.entries(saved.answers || {})) {
-        if (byId.has(id) && OPTION_KEYS.has(choice)) answers[id] = choice
+        const q = sessionById.get(id)
+        if (q && OPTION_KEYS.has(choice) && q.options[choice]) answers[id] = choice
       }
       const marked = new Set((saved.marked || []).filter(id => byId.has(id)))
       const locked = new Set((saved.locked || []).filter(id => byId.has(id)))
@@ -48,15 +49,17 @@ function buildInitialState(questions, subject, resume, count) {
     }
   }
 
-  // Always shuffle a fresh attempt. A resumed attempt keeps its saved order.
+  // Always shuffle a fresh attempt (questions and each question's options).
+  // A resumed attempt keeps its saved question and option order.
   const pool = shuffle(questions)
   const limit = Number(count)
   const selected = Number.isFinite(limit) && limit > 0
     ? pool.slice(0, Math.min(limit, pool.length))
     : pool
+  const sessionQuestions = selected.map(q => prepareQuestion(q, randomOptionOrder(q)))
 
   return {
-    shuffled: selected,
+    shuffled: sessionQuestions,
     index: 0,
     answers: {},
     marked: new Set(),
@@ -145,6 +148,7 @@ export function useQuiz(questions, { subject, resume = false, count = null } = {
     if (!startTimeRef.current) return
     saveProgress(subject, {
       questionIds: shuffled.map(q => q.id),
+      optionOrders: Object.fromEntries(shuffled.map(q => [q.id, q.optionOrder])),
       index,
       answers,
       marked: [...marked],
