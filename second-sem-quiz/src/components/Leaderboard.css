@@ -20,6 +20,7 @@
 
 .lb-tabs {
   display: flex;
+  flex-wrap: wrap;
   gap: 0;
   padding: 20px 32px 0;
   border-bottom: 1px solid var(--border);
