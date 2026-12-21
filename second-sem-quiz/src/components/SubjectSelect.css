@@ -57,14 +57,18 @@
 
 .ss-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 16px;
-  max-width: 900px;
+  max-width: 1040px;
   width: 100%;
   margin-bottom: 32px;
 }
 
-@media (max-width: 700px) {
+@media (max-width: 900px) {
+  .ss-grid { grid-template-columns: repeat(2, 1fr); max-width: 700px; }
+}
+
+@media (max-width: 520px) {
   .ss-grid { grid-template-columns: 1fr; }
 }
 
@@ -90,6 +94,7 @@
 .ss-card--blue:hover  { border-color: var(--blue); }
 .ss-card--amber:hover { border-color: var(--amber); }
 .ss-card--green:hover { border-color: var(--green); }
+.ss-card--purple:hover { border-color: var(--purple); }
 
 .ss-card__title {
   font-family: var(--font-display);

@@ -24,6 +24,13 @@ const SUBJECTS = [
     color: 'green',
     count: (QUESTIONS['History'] || []).length,
   },
+  {
+    id: 'Philosophy',
+    label: 'Philosophy',
+    desc: 'Key thinkers, schools, and ideas from antiquity to the modern era.',
+    color: 'purple',
+    count: (QUESTIONS['Philosophy'] || []).length,
+  },
 ]
 
 export default function SubjectSelect({ userName, onStart, onLeaderboard, onToggleDark }) {

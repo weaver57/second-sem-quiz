@@ -1,8 +1,7 @@
 import { useEffect, useState } from 'react'
 import { supabase } from '../lib/supabase.js'
+import { SUBJECTS } from '../data/questions.js'
 import './Leaderboard.css'
-
-const SUBJECTS = ['Sociology', 'Culturology', 'History']
 
 function fmtTime(s) {
   if (!s) return '—'
