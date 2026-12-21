@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500;600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap");
 
 *,
 *::before,
@@ -9,32 +9,54 @@
 }
 
 :root {
-  --ink: #0f0e0d;
-  --ink-soft: #4a4845;
-  --ink-faint: #9a9693;
-  --canvas: #f7f5f2;
-  --canvas-2: #edeae5;
-  --canvas-3: #e3dfd9;
-  --amber: #d97706;
-  --amber-light: #fef3c7;
-  --amber-dim: #92400e;
-  --green: #15803d;
-  --green-light: #dcfce7;
-  --red: #b91c1c;
-  --red-light: #fee2e2;
-  --blue: #1d4ed8;
-  --blue-light: #dbeafe;
-  --purple: #6d28d9;
-  --purple-light: #ede9fe;
-  --border: #d4cfc8;
-  --shadow-sm: 0 1px 3px rgba(15, 14, 13, 0.08);
-  --shadow: 0 4px 16px rgba(15, 14, 13, 0.1);
-  --shadow-lg: 0 8px 32px rgba(15, 14, 13, 0.14);
+  color-scheme: light;
+
+  /* Ink & canvas — perceptual OKLCH so lightness reads evenly across hues */
+  --ink: oklch(0.165 0.003 67.6);
+  --ink-soft: oklch(0.403 0.006 78.3);
+  --ink-faint: oklch(0.56 0.008 70);
+  --canvas: oklch(0.971 0.005 78.3);
+  --canvas-2: oklch(0.938 0.007 80.7);
+  --canvas-3: oklch(0.905 0.009 78.3);
+
+  /* Accents */
+  --amber: oklch(0.666 0.157 58.3);
+  --amber-light: oklch(0.962 0.058 95.6);
+  --amber-dim: oklch(0.473 0.125 46.2);
+  --green: oklch(0.527 0.137 150.1);
+  --green-light: oklch(0.962 0.043 156.7);
+  --red: oklch(0.505 0.19 27.5);
+  --red-light: oklch(0.936 0.031 17.7);
+  --red-light-hover: oklch(0.885 0.059 18.3);
+  --blue: oklch(0.488 0.217 264.4);
+  --blue-light: oklch(0.932 0.032 255.6);
+  --purple: oklch(0.491 0.241 292.6);
+  --purple-light: oklch(0.943 0.028 294.6);
+  --on-amber: oklch(0.99 0.003 90);
+
+  /* Alpha borders blend into whatever sits behind them */
+  --border: oklch(0.2 0.01 65 / 0.14);
+  --border-strong: oklch(0.2 0.01 65 / 0.3);
+  --border-red: oklch(0.505 0.19 27.5 / 0.4);
+  --border-green: oklch(0.527 0.137 150.1 / 0.45);
+  --border-amber: oklch(0.666 0.157 58.3 / 0.5);
+  --border-purple: oklch(0.491 0.241 292.6 / 0.5);
+
+  /* Layered translucent whites instead of flat opaque white */
+  --surface-soft: oklch(1 0 0 / 0.36);
+  --surface: oklch(1 0 0 / 0.62);
+  --surface-strong: oklch(1 0 0 / 0.84);
+  --field: oklch(1 0 0 / 0.74);
+  --scrim: oklch(0.14 0.01 65 / 0.45);
+
+  --shadow-sm: 0 1px 3px oklch(0.16 0.01 65 / 0.08);
+  --shadow: 0 4px 16px oklch(0.16 0.01 65 / 0.1);
+  --shadow-lg: 0 8px 32px oklch(0.16 0.01 65 / 0.14);
   --radius: 6px;
   --radius-lg: 12px;
-  --font-display: "DM Serif Display", Georgia, serif;
-  --font-body: "DM Sans", system-ui, sans-serif;
-  --font-mono: "DM Mono", "Courier New", monospace;
+  --font-display: "Bricolage Grotesque", "Manrope", system-ui, sans-serif;
+  --font-body: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Code", "Courier New", monospace;
   --transition: 150ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
@@ -73,9 +95,11 @@ canvas {
 /* ── Shared utilities ── */
 .app-loading {
   min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   align-items: center;
   justify-content: center;
+  background: var(--canvas);
   font-family: var(--font-mono);
   font-size: .85rem;
   color: var(--ink-soft);
@@ -88,7 +112,7 @@ canvas {
   padding: 10px 20px;
   font-family: var(--font-body);
   font-size: 0.9rem;
-  font-weight: 500;
+  font-weight: 600;
   border: 1.5px solid transparent;
   border-radius: var(--radius);
   cursor: pointer;
@@ -98,7 +122,7 @@ canvas {
     border-color var(--transition),
     transform var(--transition);
   white-space: nowrap;
-  letter-spacing: 0.01em;
+  letter-spacing: 0.005em;
   justify-content: center;
   max-width: 100%;
   touch-action: manipulation;
@@ -109,11 +133,10 @@ canvas {
 .btn-primary {
   background: var(--ink);
   color: var(--canvas);
-  border-color: var(--ink);
+  border-color: transparent;
 }
 .btn-primary:hover {
   background: var(--ink-soft);
-  border-color: var(--ink-soft);
 }
 .btn-ghost {
   background: transparent;
@@ -122,23 +145,23 @@ canvas {
 }
 .btn-ghost:hover {
   background: var(--canvas-2);
+  border-color: var(--border-strong);
 }
 .btn-amber {
   background: var(--amber);
-  color: #fff;
-  border-color: var(--amber);
+  color: var(--on-amber);
+  border-color: transparent;
 }
 .btn-amber:hover {
   background: var(--amber-dim);
-  border-color: var(--amber-dim);
 }
 .btn-danger {
   background: var(--red-light);
   color: var(--red);
-  border-color: #fca5a5;
+  border-color: var(--border-red);
 }
 .btn-danger:hover {
-  background: #fecaca;
+  background: var(--red-light-hover);
 }
 .btn-lg {
   padding: 14px 28px;
@@ -151,10 +174,12 @@ canvas {
 
 /* ── Card ── */
 .card {
-  background: #fff;
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-sm);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
 }
 
 /* ── Tag / badge ── */
@@ -163,7 +188,7 @@ canvas {
   padding: 3px 10px;
   border-radius: 999px;
   font-size: 0.75rem;
-  font-weight: 500;
+  font-weight: 600;
   font-family: var(--font-mono);
   letter-spacing: 0.02em;
 }
@@ -190,50 +215,49 @@ canvas {
   }
 }
 
-/* ── Dark mode ── */
+/* ── Dark mode ──
+   Shadows barely register on dark canvases, so depth comes from lighter
+   translucent surfaces layered over the base canvas instead. */
 [data-theme="dark"] {
-  --ink: #f0ede8;
-  --ink-soft: #b5b0aa;
-  --ink-faint: #6b6760;
-  --canvas: #141312;
-  --canvas-2: #1e1c1a;
-  --canvas-3: #252321;
-  --border: #2e2b28;
-  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
-  --shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
-  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.5);
-  --amber-light: #2d1f00;
-  --blue-light: #0d1a3a;
-  --green-light: #041f0e;
-  --red-light: #2a0808;
-  --purple-light: #2a1a4a;
-}
-[data-theme="dark"] .tag-philosophy {
-  color: #c4b5fd;
-}
-[data-theme="dark"] .card {
-  background: var(--canvas-2);
-}
-[data-theme="dark"] .quiz-bar,
-[data-theme="dark"] .results-header,
-[data-theme="dark"] .lb-header,
-[data-theme="dark"] .ss-header {
-  background: var(--canvas-2);
-}
-[data-theme="dark"] .ss-card {
-  border-color: var(--border);
-}
-[data-theme="dark"] .review-panel {
-  background: var(--canvas-2);
-}
-[data-theme="dark"] .lb-table__row {
-  background: var(--canvas-2);
-}
-[data-theme="dark"] .results-stat {
-  background: var(--canvas-2);
-}
-[data-theme="dark"] .rb-item {
-  background: var(--canvas-2);
+  color-scheme: dark;
+
+  --ink: oklch(0.947 0.007 80.7);
+  --ink-soft: oklch(0.76 0.01 72.6);
+  --ink-faint: oklch(0.66 0.01 72);
+  --canvas: oklch(0.187 0.003 67.7);
+  --canvas-2: oklch(1 0 0 / 0.06);
+  --canvas-3: oklch(1 0 0 / 0.1);
+
+  --amber: oklch(0.8 0.15 72);
+  --amber-light: oklch(0.8 0.15 72 / 0.2);
+  --amber-dim: oklch(0.86 0.13 82);
+  --on-amber: oklch(0.18 0.01 65);
+  --green: oklch(0.8 0.182 151.7);
+  --green-light: oklch(0.8 0.182 151.7 / 0.16);
+  --red: oklch(0.711 0.166 22.2);
+  --red-light: oklch(0.711 0.166 22.2 / 0.18);
+  --red-light-hover: oklch(0.711 0.166 22.2 / 0.26);
+  --blue: oklch(0.76 0.14 258);
+  --blue-light: oklch(0.76 0.14 258 / 0.18);
+  --purple: oklch(0.811 0.101 293.6);
+  --purple-light: oklch(0.811 0.101 293.6 / 0.16);
+
+  --border: oklch(1 0 0 / 0.12);
+  --border-strong: oklch(1 0 0 / 0.26);
+  --border-red: oklch(0.711 0.166 22.2 / 0.45);
+  --border-green: oklch(0.8 0.182 151.7 / 0.45);
+  --border-amber: oklch(0.8 0.15 72 / 0.5);
+  --border-purple: oklch(0.811 0.101 293.6 / 0.5);
+
+  --surface-soft: oklch(1 0 0 / 0.03);
+  --surface: oklch(1 0 0 / 0.055);
+  --surface-strong: oklch(1 0 0 / 0.085);
+  --field: oklch(1 0 0 / 0.065);
+  --scrim: oklch(0.05 0.005 65 / 0.62);
+
+  --shadow-sm: 0 1px 2px oklch(0 0 0 / 0.35);
+  --shadow: 0 6px 20px oklch(0 0 0 / 0.45);
+  --shadow-lg: 0 12px 40px oklch(0 0 0 / 0.55);
 }
 
 /* ── Dark toggle button ── */
@@ -275,9 +299,6 @@ canvas {
   outline: 2px solid var(--purple);
   outline-offset: 2px;
 }
-[data-theme="dark"] :where(button, a, input, select, textarea, [tabindex]):focus-visible {
-  outline-color: #c4b5fd;
-}
 
 .sr-only {
   position: absolute;
@@ -306,10 +327,24 @@ canvas {
   border: 1px solid var(--border);
   border-bottom-width: 2px;
   border-radius: 4px;
-  background: var(--canvas-2);
+  background: var(--surface);
   color: var(--ink-soft);
   font-family: var(--font-mono);
   font-size: .7rem;
+}
+
+/* Icon swap: a touch of blur makes the glyph change feel intentional */
+@keyframes iconSwap {
+  from {
+    opacity: 0;
+    filter: blur(4px);
+    transform: scale(0.75);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: scale(1);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

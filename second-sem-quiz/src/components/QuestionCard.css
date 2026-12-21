@@ -25,7 +25,7 @@
   gap: 14px;
   width: 100%;
   padding: 14px 18px;
-  background: #fff;
+  background: var(--surface);
   border: 1.5px solid var(--border);
   border-radius: var(--radius);
   cursor: pointer;
@@ -36,14 +36,14 @@
 }
 
 .qcard__opt:hover:not(:disabled) {
-  border-color: var(--ink-soft);
+  border-color: var(--border-strong);
   background: var(--canvas-2);
 }
 
 .qcard__opt-key {
   font-family: var(--font-mono);
   font-size: .78rem;
-  font-weight: 500;
+  font-weight: 600;
   color: var(--ink-faint);
   line-height: 1.65;
   min-width: 16px;
@@ -63,6 +63,7 @@
   font-weight: 700;
   line-height: 1.55;
   flex-shrink: 0;
+  animation: iconSwap 240ms ease both;
 }
 
 .qcard__opt--locked {
@@ -71,19 +72,21 @@
 
 .qcard__opt--correct,
 .qcard__opt--correct:hover:not(:disabled) {
-  border-color: var(--green);
+  border-color: var(--border-green);
   background: var(--green-light);
 }
 .qcard__opt--correct .qcard__opt-key,
-.qcard__opt--correct .qcard__opt-val,
-.qcard__opt--correct .qcard__opt-mark {
+.qcard__opt--correct .qcard__opt-val {
   color: var(--green);
   font-weight: 500;
+}
+.qcard__opt--correct .qcard__opt-mark {
+  color: var(--green);
 }
 
 .qcard__opt--wrong,
 .qcard__opt--wrong:hover:not(:disabled) {
-  border-color: var(--red);
+  border-color: var(--border-red);
   background: var(--red-light);
 }
 .qcard__opt--wrong .qcard__opt-key,
@@ -103,12 +106,12 @@
 }
 .qcard__feedback--correct {
   background: var(--green-light);
-  border-color: var(--green);
+  border-color: var(--border-green);
   color: var(--green);
 }
 .qcard__feedback--wrong {
   background: var(--red-light);
-  border-color: var(--red);
+  border-color: var(--border-red);
   color: var(--red);
 }
 
@@ -122,36 +125,4 @@
   .qcard__text { font-size: 1rem; line-height: 1.6; }
   .qcard__opt  { padding: 12px 14px; gap: 10px; }
   .qcard__opt-val { font-size: .88rem; }
-}
-
-[data-theme="dark"] .qcard__opt {
-  background: var(--canvas-2);
-}
-[data-theme="dark"] .qcard__opt--correct,
-[data-theme="dark"] .qcard__opt--correct:hover:not(:disabled) {
-  background: rgba(21, 128, 61, 0.22);
-  border-color: #22c55e;
-}
-[data-theme="dark"] .qcard__opt--correct .qcard__opt-key,
-[data-theme="dark"] .qcard__opt--correct .qcard__opt-val,
-[data-theme="dark"] .qcard__opt--correct .qcard__opt-mark {
-  color: #4ade80;
-}
-[data-theme="dark"] .qcard__opt--wrong,
-[data-theme="dark"] .qcard__opt--wrong:hover:not(:disabled) {
-  background: rgba(185, 28, 28, 0.24);
-  border-color: #ef4444;
-}
-[data-theme="dark"] .qcard__opt--wrong .qcard__opt-key,
-[data-theme="dark"] .qcard__opt--wrong .qcard__opt-val,
-[data-theme="dark"] .qcard__opt--wrong .qcard__opt-mark {
-  color: #f87171;
-}
-[data-theme="dark"] .qcard__feedback--correct {
-  color: #4ade80;
-  border-color: #22c55e;
-}
-[data-theme="dark"] .qcard__feedback--wrong {
-  color: #f87171;
-  border-color: #ef4444;
 }

@@ -1,12 +1,14 @@
 .profile-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(15, 14, 13, 0.45);
+  background: var(--scrim);
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 20px;
   z-index: 200;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
 }
 
 .profile-dialog {
@@ -18,7 +20,11 @@
   display: flex;
   flex-direction: column;
   gap: 14px;
-  background: var(--canvas);
+  background:
+    linear-gradient(var(--surface-strong), var(--surface-strong)),
+    var(--field);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-lg);
@@ -33,7 +39,8 @@
 .profile-dialog__title {
   font-family: var(--font-display);
   font-size: 1.5rem;
-  font-weight: 400;
+  font-weight: 600;
+  letter-spacing: -0.015em;
 }
 
 .profile-dialog__close {
@@ -69,6 +76,7 @@
   padding: 6px 4px;
   font-family: var(--font-mono);
   font-size: .8rem;
+  font-weight: 500;
   color: var(--ink-faint);
   border-bottom: 2px solid transparent;
   margin-bottom: -10px;
@@ -108,13 +116,13 @@
   font-family: var(--font-body);
   font-size: 1rem;
   color: var(--ink);
-  background: var(--canvas);
+  background: var(--field);
   border: 1.5px solid var(--border);
   border-radius: var(--radius);
   outline: none;
   transition: border-color var(--transition);
 }
-.profile-dialog__input:focus { border-color: var(--purple); }
+.profile-dialog__input:focus { border-color: var(--border-purple); }
 
 .profile-dialog__account {
   display: flex;

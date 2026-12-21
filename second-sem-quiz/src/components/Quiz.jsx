@@ -96,6 +96,7 @@ export default function Quiz({ subject, resume, count, onFinish, onExit, onToggl
 
   const answeredCount = Object.keys(quiz.answers).length
   const markedArr = Array.from(quiz.marked)
+  const isMarked = Boolean(current && quiz.marked.has(current.id))
 
   function handleGoTo(i) {
     quiz.goTo(i)
@@ -121,14 +122,16 @@ export default function Quiz({ subject, resume, count, onFinish, onExit, onToggl
 
         <div className="quiz-bar__right">
           <button
-            className={`btn btn-sm ${quiz.marked.has(current?.id) ? 'btn-amber' : 'btn-ghost'}`}
+            className={`btn btn-sm ${isMarked ? 'btn-amber' : 'btn-ghost'}`}
             onClick={quiz.toggleMark}
             title="Mark for review (M)"
-            aria-pressed={quiz.marked.has(current?.id)}
-            aria-label={quiz.marked.has(current?.id) ? 'Unmark question for review' : 'Mark question for review'}
+            aria-pressed={isMarked}
+            aria-label={isMarked ? 'Unmark question for review' : 'Mark question for review'}
           >
-            {quiz.marked.has(current?.id) ? '★' : '☆'}{' '}
-            <span className="quiz-bar__label">{quiz.marked.has(current?.id) ? 'Marked' : 'Mark'}</span>
+            <span key={isMarked ? 'marked' : 'unmarked'} className="quiz-bar__icon" aria-hidden="true">
+              {isMarked ? '★' : '☆'}
+            </span>
+            <span className="quiz-bar__label">{isMarked ? 'Marked' : 'Mark'}</span>
           </button>
           <button
             className="btn btn-ghost btn-sm quiz-bar__map-btn"

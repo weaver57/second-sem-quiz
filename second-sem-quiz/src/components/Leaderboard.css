@@ -11,7 +11,9 @@
   justify-content: space-between;
   gap: 10px;
   padding: 16px 32px;
-  background: #fff;
+  background: var(--surface-strong);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border);
 }
 
@@ -25,6 +27,8 @@
 .lb-title {
   font-family: var(--font-display);
   font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
   min-width: 0;
   text-align: center;
   white-space: nowrap;
@@ -112,16 +116,19 @@
   gap: 12px;
   align-items: center;
   padding: 13px 16px;
-  background: #fff;
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   font-size: .88rem;
-  transition: border-color var(--transition);
+  transition: border-color var(--transition), background var(--transition);
 }
-.lb-table__row:hover { border-color: var(--ink-soft); }
+.lb-table__row:hover {
+  border-color: var(--border-strong);
+  background: var(--surface-strong);
+}
 
 .lb-table__row.is-me {
-  border-color: var(--ink);
+  border-color: var(--border-strong);
   background: var(--canvas-2);
 }
 
@@ -132,7 +139,7 @@
 }
 
 .lb-name {
-  font-weight: 500;
+  font-weight: 600;
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;

@@ -5,10 +5,11 @@ import './Results.css'
 
 
 const COLORS = {
-  correct:   '#15803d',
-  incorrect: '#b91c1c',
-  skipped:   '#9a9693',
+  correct:   'oklch(0.58 0.14 150)',
+  incorrect: 'oklch(0.56 0.19 27)',
+  skipped:   'oklch(0.64 0.01 70)',
 }
+const AXIS_TICK = { fontSize: 12, fontFamily: 'JetBrains Mono, monospace', fill: 'var(--ink-soft)' }
 
 function fmtTime(s) {
   const m = Math.floor(s / 60)
@@ -207,8 +208,8 @@ export default function Results({ results, subject, userName, onProfile, onRetry
               <ResponsiveContainer width="100%" height={200}>
                 <BarChart data={barData} margin={{ top: 8, right: 8, bottom: 8, left: -20 }}>
                   <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" vertical={false} />
-                  <XAxis dataKey="label" tick={{ fontSize: 12, fontFamily: 'DM Mono' }} />
-                  <YAxis tick={{ fontSize: 11, fontFamily: 'DM Mono' }} />
+                  <XAxis dataKey="label" tick={AXIS_TICK} />
+                  <YAxis tick={{ ...AXIS_TICK, fontSize: 11 }} />
                   <Tooltip />
                   <Bar dataKey="count" radius={[4,4,0,0]}>
                     {barData.map((d, i) => (
