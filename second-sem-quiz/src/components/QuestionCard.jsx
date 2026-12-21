@@ -2,8 +2,12 @@ import './QuestionCard.css'
 
 const OPTS = ['A', 'B', 'C', 'D', 'E']
 
-export default function QuestionCard({ question, chosen, onAnswer, isLocked=false }) {
+export default function QuestionCard({ question, chosen, onAnswer, isTimedOut = false }) {
   if (!question) return null
+
+  const correct = question.answer
+  const revealed = chosen != null || isTimedOut
+  const isCorrect = chosen === correct
 
   return (
     <div className="qcard">
@@ -13,19 +17,53 @@ export default function QuestionCard({ question, chosen, onAnswer, isLocked=fals
           const val = question.options[opt]
           if (!val) return null
           const selected = chosen === opt
+          const showCorrect = revealed && opt === correct
+          const showWrong = revealed && selected && !isCorrect
+          const cls = [
+            'qcard__opt',
+            showCorrect ? 'qcard__opt--correct' : '',
+            showWrong ? 'qcard__opt--wrong' : '',
+            revealed ? 'qcard__opt--locked' : '',
+          ].filter(Boolean).join(' ')
+
           return (
             <button
               key={opt}
-              className={`qcard__opt ${selected ? 'qcard__opt--selected' : ''} ${isLocked ? 'qcard__opt--locked' : ''}`}
-              onClick={() => !isLocked && onAnswer(opt)}
-              disabled={isLocked}
+              className={cls}
+              onClick={() => !revealed && onAnswer(opt)}
+              disabled={revealed}
+              aria-pressed={selected}
             >
               <span className="qcard__opt-key">{opt}</span>
               <span className="qcard__opt-val">{val}</span>
+              {showCorrect && <span className="qcard__opt-mark" aria-hidden="true">✓</span>}
+              {showWrong && <span className="qcard__opt-mark" aria-hidden="true">✗</span>}
             </button>
           )
         })}
       </div>
+
+      {revealed && (
+        <div
+          className={`qcard__feedback ${isCorrect ? 'qcard__feedback--correct' : 'qcard__feedback--wrong'}`}
+          role="status"
+          aria-live="polite"
+        >
+          {chosen == null ? (
+            <>
+              <strong>Time&apos;s up.</strong> Correct answer: <strong>{correct}</strong> — {question.options[correct]}
+            </>
+          ) : isCorrect ? (
+            <>
+              <strong>Correct!</strong> Well done.
+            </>
+          ) : (
+            <>
+              <strong>Incorrect.</strong> Correct answer: <strong>{correct}</strong> — {question.options[correct]}
+            </>
+          )}
+        </div>
+      )}
     </div>
   )
 }

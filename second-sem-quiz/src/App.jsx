@@ -77,7 +77,6 @@ export default function App() {
       {view === 'quiz' && (
         <Quiz
           subject={subject}
-          userName={userName}
           onFinish={handleFinish}
           onExit={() => setView('home')}
           onToggleDark={toggleDark}

@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect } from 'react'
 import { QUESTIONS } from '../data/questions.js'
 import { useQuiz } from '../hooks/useQuiz.js'
 import Timer from './Timer.jsx'
@@ -6,15 +6,11 @@ import QuestionCard from './QuestionCard.jsx'
 import ReviewPanel from './ReviewPanel.jsx'
 import './Quiz.css'
 
-export default function Quiz({ subject, userName, onFinish, onExit, onToggleDark }) {
+export default function Quiz({ subject, onFinish, onExit, onToggleDark }) {
   const filtered = QUESTIONS[subject] || []
   const quiz = useQuiz(filtered)
   const [showPanel, setShowPanel] = useState(false)
   const [confirmExit, setConfirmExit] = useState(false)
-
-  const [localAnswer, setLocalAnswer] = useState(null)
-  const confirmedIds = useRef(new Set())
-  const [confirmedCount, setConfirmedCount] = useState(0)
 
   useEffect(() => {
     if (quiz.finished && quiz.results) {
@@ -22,27 +18,18 @@ export default function Quiz({ subject, userName, onFinish, onExit, onToggleDark
     }
   }, [quiz.finished]) // eslint-disable-line react-hooks/exhaustive-deps
 
-  useEffect(() => {
-    setLocalAnswer(quiz.answers[quiz.current?.id] ?? null)
-  }, [quiz.index]) // eslint-disable-line react-hooks/exhaustive-deps
-
   if (quiz.finished) return null
+
+  const current = quiz.current
+  const chosen = current ? quiz.answers[current.id] ?? null : null
+  const isTimedOut = current ? quiz.lockedQuestions.has(current.id) : false
+  const answeredCount = Object.keys(quiz.answers).length
   const markedArr = Array.from(quiz.marked)
 
-  function commitCurrent() {
-    if (localAnswer !== null && quiz.current && !quiz.lockedQuestions.has(quiz.current.id)) {
-      quiz.answer(localAnswer)
-      if (!confirmedIds.current.has(quiz.current.id)) {
-        confirmedIds.current.add(quiz.current.id)
-        setConfirmedCount(confirmedIds.current.size)
-      }
-    }
+  function handleGoTo(i) {
+    quiz.goTo(i)
+    setShowPanel(false)
   }
-  function handleNext()   { commitCurrent(); quiz.goNext() }
-  function handlePrev()   { commitCurrent(); quiz.goPrev() }
-  function handleGoTo(i)  { commitCurrent(); quiz.goTo(i); setShowPanel(false) }
-  function handleSubmit() { commitCurrent(); quiz.finishEarly() }
-
 
   return (
     <div className="quiz">
@@ -63,11 +50,11 @@ export default function Quiz({ subject, userName, onFinish, onExit, onToggleDark
 
         <div className="quiz-bar__right">
           <button
-            className={`btn btn-sm ${quiz.marked.has(quiz.current?.id) ? 'btn-amber' : 'btn-ghost'}`}
+            className={`btn btn-sm ${quiz.marked.has(current?.id) ? 'btn-amber' : 'btn-ghost'}`}
             onClick={quiz.toggleMark}
             title="Mark for review"
           >
-            {quiz.marked.has(quiz.current?.id) ? '★ Marked' : '☆ Mark'}
+            {quiz.marked.has(current?.id) ? '★ Marked' : '☆ Mark'}
           </button>
           <button className="btn btn-ghost btn-sm" onClick={() => setShowPanel(p => !p)}>
             Map {markedArr.length > 0 && <span className="quiz-bar__badge">{markedArr.length}</span>}
@@ -90,11 +77,11 @@ export default function Quiz({ subject, userName, onFinish, onExit, onToggleDark
         <div className="quiz-content">
           <div className="quiz-qnum">Question {quiz.index + 1}</div>
           <QuestionCard
-            key={quiz.current?.id}
-            question={quiz.current}
-            chosen={localAnswer}
-            onAnswer={setLocalAnswer}
-            isLocked={quiz.lockedQuestions.has(quiz.current?.id)}
+            key={current?.id}
+            question={current}
+            chosen={chosen}
+            onAnswer={quiz.answer}
+            isTimedOut={isTimedOut}
           />
         </div>
 
@@ -102,21 +89,21 @@ export default function Quiz({ subject, userName, onFinish, onExit, onToggleDark
         <div className="quiz-nav">
           <button
             className="btn btn-ghost"
-            onClick={handlePrev}
+            onClick={quiz.goPrev}
             disabled={quiz.index === 0}
           >
             ← Previous
           </button>
 
           <div className="quiz-nav__stats">
-            <span>{confirmedCount} answered</span>
+            <span>{answeredCount} answered</span>
             {markedArr.length > 0 && <span>{markedArr.length} marked</span>}
           </div>
 
           {quiz.index < quiz.total - 1 ? (
-            <button className="btn btn-primary" onClick={handleNext}>Next →</button>
+            <button className="btn btn-primary" onClick={() => quiz.goNext()}>Next →</button>
           ) : (
-            <button className="btn btn-amber" onClick={handleSubmit}>Submit Exam</button>
+            <button className="btn btn-amber" onClick={quiz.finishEarly}>Submit Exam</button>
           )}
         </div>
       </main>

@@ -190,9 +190,6 @@ body {
 [data-theme="dark"] .card {
   background: var(--canvas-2);
 }
-[data-theme="dark"] .qcard__opt {
-  background: var(--canvas-2);
-}
 [data-theme="dark"] .quiz-bar,
 [data-theme="dark"] .results-header,
 [data-theme="dark"] .lb-header,
@@ -213,14 +210,6 @@ body {
 }
 [data-theme="dark"] .rb-item {
   background: var(--canvas-2);
-}
-[data-theme="dark"] .qcard__opt--selected {
-  background: #3a3632;
-  border-color: var(--ink);
-}
-[data-theme="dark"] .qcard__opt--selected .qcard__opt-key,
-[data-theme="dark"] .qcard__opt--selected .qcard__opt-val {
-  color: var(--ink);
 }
 
 /* ── Dark toggle button ── */
