@@ -1,10 +1,24 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import './SubjectSelect.css'
 import { SUBJECT_COUNTS } from '../data/subjects.js'
 import { loadProgress } from '../lib/quizProgress.js'
 
 const COUNT_STORAGE_KEY = 'quiz_question_count'
 const PRESET_COUNTS = [10, 25, 50, 100]
+
+function loadCountChoice(total) {
+  const saved = localStorage.getItem(COUNT_STORAGE_KEY)
+  if (saved === 'all') return { selected: 'all', custom: '' }
+  const n = Number(saved)
+  if (Number.isInteger(n) && n >= 1 && n <= total) {
+    if (n === total) return { selected: 'all', custom: '' }
+    return {
+      selected: n,
+      custom: PRESET_COUNTS.includes(n) ? '' : String(n),
+    }
+  }
+  return { selected: 'all', custom: '' }
+}
 
 const SUBJECTS = [
   {
@@ -17,24 +31,44 @@ const SUBJECTS = [
 ]
 
 export default function SubjectSelect({ userName, isSignedIn, onProfile, onStart, onLeaderboard, onToggleDark }) {
-  const [selectedCount, setSelectedCount] = useState(() => {
-    const saved = Number(localStorage.getItem(COUNT_STORAGE_KEY))
-    return PRESET_COUNTS.includes(saved) ? saved : 'all'
-  })
+  const total = SUBJECT_COUNTS.Philosophy || 0
+  const [choice, setChoice] = useState(() => loadCountChoice(total))
+  const [error, setError] = useState('')
+  const customRef = useRef(null)
   const [savedAttempt] = useState(() => {
     const progress = loadProgress('Philosophy')
     return progress ? progress.questionIds.length : 0
   })
 
-  const total = SUBJECT_COUNTS.Philosophy || 0
+  const customFilled = choice.custom !== ''
+  const customNumber = Number(choice.custom)
+  const customValid = !customFilled || (Number.isInteger(customNumber) && customNumber >= 1 && customNumber <= total)
+  const startCount = customFilled
+    ? (customValid ? customNumber : null)
+    : (choice.selected === 'all' ? total : choice.selected)
 
   function pickCount(value) {
-    setSelectedCount(value)
+    setChoice({ selected: value, custom: '' })
     localStorage.setItem(COUNT_STORAGE_KEY, String(value))
+    setError('')
+  }
+
+  function handleCustomChange(e) {
+    const raw = e.target.value.replace(/\D/g, '').slice(0, 3)
+    const n = Number(raw)
+    const valid = raw !== '' && Number.isInteger(n) && n >= 1 && n <= total
+    setChoice(prev => ({ selected: valid ? n : prev.selected, custom: raw }))
+    if (valid) localStorage.setItem(COUNT_STORAGE_KEY, String(n))
+    setError('')
   }
 
   function startFresh() {
-    onStart('Philosophy', false, selectedCount === 'all' ? total : selectedCount)
+    if (!startCount) {
+      setError(`Enter a number between 1 and ${total}.`)
+      customRef.current?.focus()
+      return
+    }
+    onStart('Philosophy', false, startCount)
   }
 
   return (
@@ -66,8 +100,8 @@ export default function SubjectSelect({ userName, isSignedIn, onProfile, onStart
               <button
                 key={n}
                 type="button"
-                className={`ss-count__btn ${selectedCount === n ? 'active' : ''}`}
-                aria-pressed={selectedCount === n}
+                className={`ss-count__btn ${choice.selected === n && !customFilled ? 'active' : ''}`}
+                aria-pressed={choice.selected === n && !customFilled}
                 onClick={() => pickCount(n)}
                 disabled={n > total}
               >
@@ -76,13 +110,35 @@ export default function SubjectSelect({ userName, isSignedIn, onProfile, onStart
             ))}
             <button
               type="button"
-              className={`ss-count__btn ${selectedCount === 'all' ? 'active' : ''}`}
-              aria-pressed={selectedCount === 'all'}
+              className={`ss-count__btn ${choice.selected === 'all' && !customFilled ? 'active' : ''}`}
+              aria-pressed={choice.selected === 'all' && !customFilled}
               onClick={() => pickCount('all')}
             >
               All {total}
             </button>
           </div>
+
+          <div className="ss-count__custom">
+            <label className="ss-count__custom-label" htmlFor="ss-custom-count">Custom</label>
+            <input
+              ref={customRef}
+              id="ss-custom-count"
+              className="ss-count__input"
+              type="text"
+              inputMode="numeric"
+              autoComplete="off"
+              placeholder={`1–${total}`}
+              value={choice.custom}
+              onChange={handleCustomChange}
+              aria-invalid={customFilled && !customValid}
+              aria-describedby={error ? 'ss-count-error' : undefined}
+            />
+            <span className="ss-count__custom-suffix">questions</span>
+          </div>
+
+          {error && (
+            <p id="ss-count-error" className="ss-count__error" role="alert">{error}</p>
+          )}
         </div>
 
         <div className="ss-grid">
@@ -96,7 +152,9 @@ export default function SubjectSelect({ userName, isSignedIn, onProfile, onStart
               <h2 className="ss-card__title">{s.label}</h2>
               <p className="ss-card__desc">{s.desc}</p>
               <span className="ss-card__cta">
-                Start exam · {selectedCount === 'all' ? total : selectedCount} questions →
+                {startCount
+                  ? `Start exam · ${startCount} questions →`
+                  : 'Enter a valid question count'}
               </span>
             </button>
           ))}

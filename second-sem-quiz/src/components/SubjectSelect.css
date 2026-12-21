@@ -116,6 +116,47 @@
   cursor: not-allowed;
 }
 
+.ss-count__custom {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.ss-count__custom-label {
+  font-family: var(--font-mono);
+  font-size: .72rem;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.ss-count__input {
+  width: 78px;
+  padding: 6px 10px;
+  text-align: center;
+  border: 1.5px solid var(--border);
+  border-radius: 999px;
+  background: var(--canvas-2);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: .8rem;
+}
+.ss-count__input::placeholder { color: var(--ink-faint); }
+.ss-count__input[aria-invalid="true"] { border-color: var(--red); }
+
+.ss-count__custom-suffix {
+  font-family: var(--font-mono);
+  font-size: .74rem;
+  color: var(--ink-faint);
+}
+
+.ss-count__error {
+  font-family: var(--font-mono);
+  font-size: .74rem;
+  color: var(--red);
+}
+
 .ss-grid {
   display: grid;
   grid-template-columns: minmax(0, 380px);
