@@ -255,10 +255,21 @@
 /* Actions */
 .results-actions {
   display: flex;
+  flex-wrap: wrap;
   gap: 12px;
   justify-content: flex-end;
   padding-top: 8px;
 }
+
+.results-share-status {
+  margin: -4px 0 0;
+  text-align: right;
+  font-family: var(--font-mono);
+  font-size: .78rem;
+  color: var(--ink-soft);
+}
+
+.results-share-status--error { color: var(--red); }
 
 @keyframes fadeUp {
   from { opacity: 0; transform: translateY(12px); }

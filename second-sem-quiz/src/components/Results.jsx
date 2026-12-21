@@ -20,6 +20,7 @@ export default function Results({ results, subject, userName, onRetry, onHome, o
   const { correct, incorrect, skipped, total, percentage, timeTaken, breakdown } = results
   const [saveStatus, setSaveStatus] = useState('saving') // saving | saved | error
   const [tab, setTab] = useState('overview') // overview | breakdown
+  const [shareStatus, setShareStatus] = useState('') // '' | 'copied' | 'error'
 
   const savedRef = useRef(false)
 
@@ -68,6 +69,59 @@ export default function Results({ results, subject, userName, onRetry, onHome, o
   const grade = percentage >= 90 ? 'A+' : percentage >= 80 ? 'A' : percentage >= 70 ? 'B'
                : percentage >= 60 ? 'C' : percentage >= 50 ? 'D' : 'F'
 
+  function buildShareText() {
+    return `${userName} scored ${correct}/${total} (${percentage}%, grade ${grade}) on the ${subject} practice exam in ${fmtTime(timeTaken)}.`
+  }
+
+  function downloadCsv() {
+    const escape = value => {
+      const text = String(value ?? '')
+      return /[",\n\r]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text
+    }
+    const rows = [
+      ['Question #', 'Question', 'Status', 'Your answer', 'Your answer text', 'Correct answer', 'Correct answer text'],
+      ...breakdown.map((q, i) => [
+        i + 1,
+        q.question,
+        q.status,
+        q.chosen || '',
+        q.chosen ? q.options[q.chosen] : '',
+        q.answer,
+        q.options[q.answer],
+      ]),
+    ]
+    // The BOM keeps Excel happy with non-ASCII characters.
+    const csv = '\uFEFF' + rows.map(row => row.map(escape).join(',')).join('\r\n')
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' })
+    const url = URL.createObjectURL(blob)
+    const link = document.createElement('a')
+    link.href = url
+    link.download = `${subject.toLowerCase()}-results-${new Date().toISOString().slice(0, 10)}.csv`
+    document.body.appendChild(link)
+    link.click()
+    link.remove()
+    URL.revokeObjectURL(url)
+  }
+
+  async function shareResults() {
+    const text = buildShareText()
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: `${subject} results`, text })
+        return
+      }
+      if (!navigator.clipboard) throw new Error('Clipboard unavailable')
+      await navigator.clipboard.writeText(text)
+      setShareStatus('copied')
+      setTimeout(() => setShareStatus(''), 2500)
+    } catch (e) {
+      if (e?.name === 'AbortError') return
+      console.error('Could not share results:', e)
+      setShareStatus('error')
+      setTimeout(() => setShareStatus(''), 2500)
+    }
+  }
+
   return (
     <div className="results">
       <header className="results-header">
@@ -90,14 +144,18 @@ export default function Results({ results, subject, userName, onRetry, onHome, o
         </div>
 
         {/* Tabs */}
-        <div className="results-tabs">
+        <div className="results-tabs" role="tablist" aria-label="Results views">
           <button
+            role="tab"
+            aria-selected={tab === 'overview'}
             className={`results-tab ${tab === 'overview' ? 'active' : ''}`}
             onClick={() => setTab('overview')}
           >
             Overview
           </button>
           <button
+            role="tab"
+            aria-selected={tab === 'breakdown'}
             className={`results-tab ${tab === 'breakdown' ? 'active' : ''}`}
             onClick={() => setTab('breakdown')}
           >
@@ -218,9 +276,21 @@ export default function Results({ results, subject, userName, onRetry, onHome, o
 
         {/* Actions */}
         <div className="results-actions">
+          <button className="btn btn-ghost" onClick={downloadCsv}>Export CSV ↓</button>
+          <button className="btn btn-ghost" onClick={shareResults}>Share results</button>
           <button className="btn btn-ghost" onClick={onHome}>← Home</button>
           <button className="btn btn-primary" onClick={onRetry}>Try again →</button>
         </div>
+        {shareStatus && (
+          <p
+            className={`results-share-status results-share-status--${shareStatus}`}
+            role="status"
+          >
+            {shareStatus === 'copied'
+              ? 'Summary copied to clipboard.'
+              : 'Could not share results. Please try again.'}
+          </p>
+        )}
       </main>
     </div>
   )
