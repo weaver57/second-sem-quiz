@@ -134,18 +134,6 @@ body {
   font-family: var(--font-mono);
   letter-spacing: 0.02em;
 }
-.tag-sociology {
-  background: var(--blue-light);
-  color: var(--blue);
-}
-.tag-culturology {
-  background: var(--amber-light);
-  color: var(--amber-dim);
-}
-.tag-history {
-  background: var(--green-light);
-  color: var(--green);
-}
 .tag-philosophy {
   background: var(--purple-light);
   color: var(--purple);

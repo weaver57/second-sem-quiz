@@ -7,20 +7,17 @@ results breakdowns, and a Supabase-backed leaderboard.
 
 | Subject | Questions |
 | --- | --- |
-| Sociology | 199 |
-| Culturology | 287 |
-| History | 154 |
 | Philosophy | 220 |
-| **Total** | **860** |
 
 ## Features
 
 - Timed exam mode: 60 seconds per question; five consecutive timeouts end the attempt.
 - Instant feedback: selecting an option immediately reveals the correct answer and locks it.
 - Mark questions for review and jump between questions with the question map.
-- Results screen with grade, charts, per-question breakdown, and score saving.
+- Progress is saved automatically so an attempt can be resumed after a reload.
+- Results screen with grade, charts, per-question breakdown, CSV export, and share.
 - Leaderboard with best score per user and personal attempt history.
-- Light/dark theme and username persisted in `localStorage`.
+- Keyboard shortcuts, accessible controls, light/dark theme, and offline support.
 
 ## Setup
 
