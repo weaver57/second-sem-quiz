@@ -1,7 +1,9 @@
 import { useState, useEffect, useCallback, useRef } from 'react'
+import { loadProgress, saveProgress, clearProgress } from '../lib/quizProgress.js'
 
 const QUESTION_TIME = 60
 const TIMEOUT_EXIT_LIMIT = 5
+const OPTION_KEYS = new Set(['A', 'B', 'C', 'D', 'E'])
 
 function shuffle(arr) {
   const a = [...arr]
@@ -12,26 +14,69 @@ function shuffle(arr) {
   return a
 }
 
-export function useQuiz(questions) {
-  // Shuffle once per quiz attempt (Quiz remounts on retry)
-  const [shuffled] = useState(() => shuffle(questions))
-  const [index, setIndex] = useState(0)
-  const [answers, setAnswers] = useState({})       // { questionId: 'A'|'B'|'C'|'D'|'E' }
-  const [marked, setMarked] = useState(new Set())  // Set of question ids
-  const [lockedQuestions, setLockedQuestions] = useState(new Set()) // timed-out question ids
-  const [timeLeft, setTimeLeft] = useState(QUESTION_TIME)
+function clamp(value, min, max) {
+  return Math.min(Math.max(value, min), max)
+}
+
+function buildInitialState(questions, subject, resume) {
+  const byId = new Map(questions.map(q => [q.id, q]))
+  const saved = resume && subject ? loadProgress(subject) : null
+
+  if (saved) {
+    const ordered = saved.questionIds.map(id => byId.get(id))
+    if (ordered.every(Boolean)) {
+      const answers = {}
+      for (const [id, choice] of Object.entries(saved.answers || {})) {
+        if (byId.has(id) && OPTION_KEYS.has(choice)) answers[id] = choice
+      }
+      const marked = new Set((saved.marked || []).filter(id => byId.has(id)))
+      const locked = new Set((saved.locked || []).filter(id => byId.has(id)))
+      const index = clamp(Number(saved.index) || 0, 0, ordered.length - 1)
+      const rawTime = Number(saved.timeLeft)
+      const timeLeft = Number.isFinite(rawTime) ? clamp(rawTime, 0, QUESTION_TIME) : QUESTION_TIME
+      const current = ordered[index]
+      return {
+        shuffled: ordered,
+        index,
+        answers,
+        marked,
+        locked,
+        timeLeft,
+        elapsed: Math.max(0, Number(saved.elapsed) || 0),
+        timedOut: timeLeft === 0 && !answers[current.id] && !locked.has(current.id),
+      }
+    }
+  }
+
+  return {
+    shuffled: shuffle(questions),
+    index: 0,
+    answers: {},
+    marked: new Set(),
+    locked: new Set(),
+    timeLeft: QUESTION_TIME,
+    elapsed: 0,
+    timedOut: false,
+  }
+}
+
+export function useQuiz(questions, { subject, resume = false } = {}) {
+  const [initial] = useState(() => buildInitialState(questions, subject, resume))
+  const [shuffled] = useState(initial.shuffled)
+  const [index, setIndex] = useState(initial.index)
+  const [answers, setAnswers] = useState(initial.answers)
+  const [marked, setMarked] = useState(initial.marked)
+  const [lockedQuestions, setLockedQuestions] = useState(initial.locked)
+  const [timeLeft, setTimeLeft] = useState(initial.timeLeft)
   const [finished, setFinished] = useState(false)
   const [timeTaken, setTimeTaken] = useState(0)
 
   const timerRef = useRef(null)
-  const timedOutRef = useRef(false)
+  const deadlineRef = useRef(null)
+  const timedOutRef = useRef(initial.timedOut)
   const consecutiveTimeoutsRef = useRef(0)
   const startTimeRef = useRef(null)
-
-  useEffect(() => {
-    startTimeRef.current = Date.now()
-    return () => clearInterval(timerRef.current)
-  }, [])
+  const elapsedBeforeRef = useRef(initial.elapsed)
 
   const current = shuffled[index]
   const currentId = current?.id
@@ -39,12 +84,16 @@ export function useQuiz(questions) {
   const currentTimedOut = currentId ? lockedQuestions.has(currentId) : false
   const currentLocked = currentAnswered || currentTimedOut
 
+  const elapsedNow = useCallback(() => {
+    const sessionStart = startTimeRef.current ?? Date.now()
+    return Math.max(0, Math.round(elapsedBeforeRef.current + (Date.now() - sessionStart) / 1000))
+  }, [])
+
   const finish = useCallback(() => {
     clearInterval(timerRef.current)
-    const startedAt = startTimeRef.current ?? Date.now()
-    setTimeTaken(Math.round((Date.now() - startedAt) / 1000))
+    setTimeTaken(elapsedNow())
     setFinished(true)
-  }, [])
+  }, [elapsedNow])
 
   const goNext = useCallback((fromTimer = false) => {
     if (!fromTimer) consecutiveTimeoutsRef.current = 0
@@ -73,24 +122,61 @@ export function useQuiz(questions) {
     setTimeLeft(QUESTION_TIME)
   }, [index, shuffled.length])
 
-  // Countdown: paused as soon as the current question is answered or times out
+  // Record the session start time once; also clean up the interval on unmount.
+  useEffect(() => {
+    startTimeRef.current = Date.now()
+    return () => clearInterval(timerRef.current)
+  }, [])
+
+  // Persist progress so a reload/exit can be resumed later.
+  useEffect(() => {
+    if (!subject) return
+    if (finished) {
+      clearProgress(subject)
+      return
+    }
+    if (!startTimeRef.current) return
+    saveProgress(subject, {
+      questionIds: shuffled.map(q => q.id),
+      index,
+      answers,
+      marked: [...marked],
+      locked: [...lockedQuestions],
+      timeLeft,
+      elapsed: elapsedNow(),
+    })
+  }, [subject, shuffled, index, answers, marked, lockedQuestions, timeLeft, finished, elapsedNow])
+
+  // Countdown based on an absolute deadline, so throttled background tabs cannot drift.
+  // `timeLeft` is intentionally read only as the starting value for this question.
   useEffect(() => {
     if (finished || shuffled.length === 0 || currentLocked) return
-    const id = setInterval(() => {
-      setTimeLeft(t => {
-        if (t <= 1) {
-          clearInterval(id)
-          timedOutRef.current = true
-          return 0
-        }
-        return t - 1
-      })
-    }, 1000)
-    timerRef.current = id
-    return () => clearInterval(id)
+
+    deadlineRef.current = Date.now() + Math.max(0, timeLeft) * 1000
+
+    const tick = () => {
+      const remaining = Math.max(0, Math.ceil((deadlineRef.current - Date.now()) / 1000))
+      setTimeLeft(remaining)
+      if (remaining <= 0) {
+        clearInterval(timerRef.current)
+        timedOutRef.current = true
+      }
+    }
+
+    timerRef.current = setInterval(tick, 250)
+    const onVisibility = () => {
+      if (document.visibilityState === 'visible') tick()
+    }
+    document.addEventListener('visibilitychange', onVisibility)
+
+    return () => {
+      clearInterval(timerRef.current)
+      document.removeEventListener('visibilitychange', onVisibility)
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [finished, shuffled.length, index, currentLocked])
 
-  // Handle a question timing out: lock it, skip it, or end the exam after 5 in a row
+  // Handle a question timing out: lock it, skip it, or end the exam after 5 in a row.
   useEffect(() => {
     if (timeLeft !== 0 || !timedOutRef.current || !current) return
     timedOutRef.current = false

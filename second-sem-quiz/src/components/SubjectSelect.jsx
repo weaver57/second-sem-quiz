@@ -1,5 +1,7 @@
+import { useState } from 'react'
 import './SubjectSelect.css'
-import { QUESTIONS } from '../data/questions.js'
+import { SUBJECT_COUNTS } from '../data/subjects.js'
+import { hasProgress } from '../lib/quizProgress.js'
 
 const SUBJECTS = [
   {
@@ -7,11 +9,13 @@ const SUBJECTS = [
     label: 'Philosophy',
     desc: 'Key thinkers, schools, and ideas from antiquity to the modern era.',
     color: 'purple',
-    count: (QUESTIONS['Philosophy'] || []).length,
+    count: SUBJECT_COUNTS.Philosophy || 0,
   },
 ]
 
 export default function SubjectSelect({ userName, onStart, onLeaderboard, onToggleDark }) {
+  const [canResume] = useState(() => hasProgress('Philosophy'))
+
   return (
     <div className="subject-select">
       <header className="ss-header">
@@ -25,14 +29,14 @@ export default function SubjectSelect({ userName, onStart, onLeaderboard, onTogg
 
       <main className="ss-main">
         <h1 className="ss-title">Choose a subject.</h1>
-        <p className="ss-sub">60 seconds per question · questions shuffled each attempt</p>
+        <p className="ss-sub">60 seconds per question · progress saved automatically</p>
 
         <div className="ss-grid">
           {SUBJECTS.map(s => (
             <button
               key={s.id}
               className={`ss-card ss-card--${s.color}`}
-              onClick={() => onStart(s.id)}
+              onClick={() => onStart(s.id, false)}
             >
               <span className={`tag tag-${s.id.toLowerCase()}`}>{s.count} questions</span>
               <h2 className="ss-card__title">{s.label}</h2>
@@ -41,6 +45,12 @@ export default function SubjectSelect({ userName, onStart, onLeaderboard, onTogg
             </button>
           ))}
         </div>
+
+        {canResume && (
+          <button className="btn btn-primary ss-resume-btn" onClick={() => onStart('Philosophy', true)}>
+            Resume saved attempt →
+          </button>
+        )}
 
         <button className="btn btn-ghost ss-leaderboard-btn" onClick={onLeaderboard}>
           View leaderboard ↗

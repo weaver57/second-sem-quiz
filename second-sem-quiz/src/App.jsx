@@ -1,9 +1,11 @@
-import { useState, useEffect } from 'react'
+import { lazy, Suspense, useState, useEffect } from 'react'
 import NameEntry from './components/NameEntry.jsx'
 import SubjectSelect from './components/SubjectSelect.jsx'
-import Quiz from './components/Quiz.jsx'
-import Results from './components/Results.jsx'
-import Leaderboard from './components/Leaderboard.jsx'
+import { clearProgress } from './lib/quizProgress.js'
+
+const Quiz = lazy(() => import('./components/Quiz.jsx'))
+const Results = lazy(() => import('./components/Results.jsx'))
+const Leaderboard = lazy(() => import('./components/Leaderboard.jsx'))
 
 // Views: 'name' | 'home' | 'quiz' | 'results' | 'leaderboard'
 
@@ -11,6 +13,7 @@ export default function App() {
   const [userName, setUserName] = useState(() => localStorage.getItem('quiz_user'))
   const [view, setView] = useState(() => (localStorage.getItem('quiz_user') ? 'home' : 'name'))
   const [subject, setSubject] = useState(null)
+  const [resume, setResume] = useState(false)
   const [lastResults, setLastResults] = useState(null)
 
   useEffect(() => {
@@ -29,23 +32,28 @@ export default function App() {
     setView('home')
   }
 
-  function handleStart(sub) {
+  function handleStart(sub, shouldResume = false) {
+    if (!shouldResume) clearProgress(sub)
     setSubject(sub)
+    setResume(shouldResume)
     setView('quiz')
   }
 
   function handleFinish(results, sub) {
+    clearProgress(sub)
     setLastResults(results)
     setSubject(sub)
     setView('results')
   }
 
   function handleRetry() {
+    clearProgress(subject)
+    setResume(false)
     setView('quiz')
   }
 
   return (
-    <>
+    <Suspense fallback={<div className="app-loading">Loading…</div>}>
       {view === 'name' && (
         <NameEntry onDone={handleNameDone}
         onToggleDark={toggleDark}
@@ -64,6 +72,7 @@ export default function App() {
       {view === 'quiz' && (
         <Quiz
           subject={subject}
+          resume={resume}
           onFinish={handleFinish}
           onExit={() => setView('home')}
           onToggleDark={toggleDark}
@@ -88,6 +97,6 @@ export default function App() {
           onToggleDark={toggleDark}
         />
       )}
-    </>
+    </Suspense>
   )
 }

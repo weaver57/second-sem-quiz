@@ -6,9 +6,9 @@ import QuestionCard from './QuestionCard.jsx'
 import ReviewPanel from './ReviewPanel.jsx'
 import './Quiz.css'
 
-export default function Quiz({ subject, onFinish, onExit, onToggleDark }) {
+export default function Quiz({ subject, resume, onFinish, onExit, onToggleDark }) {
   const filtered = QUESTIONS[subject] || []
-  const quiz = useQuiz(filtered)
+  const quiz = useQuiz(filtered, { subject, resume })
   const [showPanel, setShowPanel] = useState(false)
   const [confirmExit, setConfirmExit] = useState(false)
 
@@ -126,7 +126,7 @@ export default function Quiz({ subject, onFinish, onExit, onToggleDark }) {
         <div className="quiz-overlay">
           <div className="quiz-dialog card">
             <h3>Exit exam?</h3>
-            <p>Your progress will be lost and no score will be saved.</p>
+            <p>Your progress is saved automatically, so you can resume this attempt later.</p>
             <div className="quiz-dialog__btns">
               <button className="btn btn-ghost" onClick={() => setConfirmExit(false)}>
                 Keep going

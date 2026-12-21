@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { supabase } from '../lib/supabase.js'
-import { SUBJECTS } from '../data/questions.js'
+import { SUBJECTS } from '../data/subjects.js'
 import './Leaderboard.css'
 
 function fmtTime(s) {

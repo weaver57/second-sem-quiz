@@ -51,6 +51,16 @@ body {
 }
 
 /* ── Shared utilities ── */
+.app-loading {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: .85rem;
+  color: var(--ink-soft);
+}
+
 .btn {
   display: inline-flex;
   align-items: center;

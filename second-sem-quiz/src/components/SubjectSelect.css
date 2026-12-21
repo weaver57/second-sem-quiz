@@ -112,6 +112,12 @@
   letter-spacing: .02em;
 }
 
+.ss-resume-btn {
+  margin-bottom: 12px;
+  font-family: var(--font-mono);
+  font-size: .8rem;
+}
+
 @keyframes fadeUp {
   from { opacity: 0; transform: translateY(12px); }
   to   { opacity: 1; transform: translateY(0); }
