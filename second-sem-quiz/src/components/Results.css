@@ -68,6 +68,9 @@
 .results-hero__saved {
   color: var(--green);
 }
+.results-hero__save-error {
+  color: var(--red);
+}
 
 /* Tabs */
 .results-tabs {

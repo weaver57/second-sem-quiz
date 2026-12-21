@@ -8,22 +8,11 @@ import Leaderboard from './components/Leaderboard.jsx'
 // Views: 'name' | 'home' | 'quiz' | 'results' | 'leaderboard'
 
 export default function App() {
-  const [view, setView]       = useState('loading')
-  const [userName, setUserName] = useState(null)
+  const [userName, setUserName] = useState(() => localStorage.getItem('quiz_user'))
+  const [view, setView] = useState(() => (localStorage.getItem('quiz_user') ? 'home' : 'name'))
   const [subject, setSubject] = useState(null)
   const [lastResults, setLastResults] = useState(null)
 
-  useEffect(() => {
-    const saved = localStorage.getItem('quiz_user')
-    if (saved) {
-      setUserName(saved)
-      setView('home')
-    } else {
-      setView('name')
-    }
-  }, [])
-
-  // ADD after the existing useEffect
   useEffect(() => {
     const saved = localStorage.getItem('quiz_theme') || 'light'
     document.documentElement.dataset.theme = saved
@@ -54,8 +43,6 @@ export default function App() {
   function handleRetry() {
     setView('quiz')
   }
-
-  if (view === 'loading') return null
 
   return (
     <>

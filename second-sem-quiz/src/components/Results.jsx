@@ -18,7 +18,7 @@ function fmtTime(s) {
 
 export default function Results({ results, subject, userName, onRetry, onHome, onToggleDark }) {
   const { correct, incorrect, skipped, total, percentage, timeTaken, breakdown } = results
-  const [saved, setSaved] = useState(false)
+  const [saveStatus, setSaveStatus] = useState('saving') // saving | saved | error
   const [tab, setTab] = useState('overview') // overview | breakdown
 
   const savedRef = useRef(false)
@@ -29,7 +29,7 @@ export default function Results({ results, subject, userName, onRetry, onHome, o
 
     async function save() {
       try {
-        await supabase.from('scores').insert({
+        const { error } = await supabase.from('scores').insert({
           user_name: userName,
           subject,
           score: correct,
@@ -40,13 +40,15 @@ export default function Results({ results, subject, userName, onRetry, onHome, o
             breakdown.map(q => [q.id, { chosen: q.chosen, correct: q.answer, status: q.status }])
           ),
         })
-        setSaved(true)
+        if (error) throw error
+        setSaveStatus('saved')
       } catch (e) {
         console.error('Error saving score:', e)
+        setSaveStatus('error')
       }
     }
     save()
-  }, [])
+  }, [breakdown, correct, percentage, subject, timeTaken, total, userName])
 
   const pieData = [
     { name: 'Correct',   value: correct },
@@ -82,7 +84,8 @@ export default function Results({ results, subject, userName, onRetry, onHome, o
           <div className="results-hero__score">{correct} / {total} correct</div>
           <div className="results-hero__time">
             <span>⏱ {fmtTime(timeTaken)}</span>
-            {saved && <span className="results-hero__saved">✓ Saved to leaderboard</span>}
+            {saveStatus === 'saved' && <span className="results-hero__saved">✓ Saved to leaderboard</span>}
+            {saveStatus === 'error' && <span className="results-hero__save-error">Could not save score</span>}
           </div>
         </div>
 

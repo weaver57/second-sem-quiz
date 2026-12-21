@@ -11,21 +11,34 @@ function fmtTime(s) {
 }
 
 export default function Leaderboard({ userName, onBack, onToggleDark }) {
-  const [tab, setTab]       = useState('Sociology')
+  const [tab, setTab]       = useState(SUBJECTS[0])
   const [rows, setRows]     = useState([])
   const [myHistory, setMyHistory] = useState([])
   const [loading, setLoading] = useState(true)
+  const [error, setError]   = useState(null)
   const [view, setView]     = useState('global') // global | mine
 
   useEffect(() => {
+    let cancelled = false
     async function load() {
       setLoading(true)
+      setError(null)
       // Best score per user for current subject (leaderboard)
-      const { data: all } = await supabase
+      const { data: all, error: allError } = await supabase
         .from('scores')
         .select('user_name, score, total, percentage, time_taken, created_at')
         .eq('subject', tab)
         .order('percentage', { ascending: false })
+
+      if (cancelled) return
+      if (allError) {
+        console.error('Error loading leaderboard:', allError)
+        setRows([])
+        setMyHistory([])
+        setError('Could not load the leaderboard. Please try again.')
+        setLoading(false)
+        return
+      }
 
       // Deduplicate: keep best score per user
       const seen = new Map()
@@ -36,7 +49,7 @@ export default function Leaderboard({ userName, onBack, onToggleDark }) {
       setRows([...seen.values()].sort((a,b) => b.percentage - a.percentage))
 
       // Personal history
-      const { data: hist } = await supabase
+      const { data: hist, error: histError } = await supabase
         .from('scores')
         .select('score, total, percentage, time_taken, created_at')
         .eq('subject', tab)
@@ -44,10 +57,20 @@ export default function Leaderboard({ userName, onBack, onToggleDark }) {
         .order('created_at', { ascending: false })
         .limit(20)
 
+      if (cancelled) return
+      if (histError) {
+        console.error('Error loading personal history:', histError)
+        setMyHistory([])
+        setError('Could not load your history. Please try again.')
+        setLoading(false)
+        return
+      }
+
       setMyHistory(hist || [])
       setLoading(false)
     }
     load()
+    return () => { cancelled = true }
   }, [tab, userName])
 
   return (
@@ -81,6 +104,8 @@ export default function Leaderboard({ userName, onBack, onToggleDark }) {
       <main className="lb-main">
         {loading ? (
           <div className="lb-loading">Loading…</div>
+        ) : error ? (
+          <p className="lb-empty">{error}</p>
         ) : view === 'global' ? (
           rows.length === 0 ? (
             <p className="lb-empty">No attempts yet for {tab}. Be the first!</p>
@@ -122,7 +147,7 @@ export default function Leaderboard({ userName, onBack, onToggleDark }) {
                 <span>Time</span>
               </div>
               {myHistory.map((r, i) => (
-                <div key={r.created_at} className="lb-table__row">
+                <div key={`${r.created_at}-${i}`} className="lb-table__row">
                   <span className="lb-rank">{i + 1}</span>
                   <span className="lb-name">
                     {new Date(r.created_at).toLocaleDateString('en-GB', {
