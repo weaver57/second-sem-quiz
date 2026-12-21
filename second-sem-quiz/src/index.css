@@ -40,6 +40,14 @@
 
 html {
   font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+html,
+body,
+#root {
+  max-width: 100%;
 }
 
 body {
@@ -47,7 +55,19 @@ body {
   background: var(--canvas);
   color: var(--ink);
   min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
+}
+
+@supports not (overflow: clip) {
+  body { overflow-x: hidden; }
+}
+
+img,
+svg,
+canvas {
+  max-width: 100%;
 }
 
 /* ── Shared utilities ── */
@@ -79,6 +99,9 @@ body {
     transform var(--transition);
   white-space: nowrap;
   letter-spacing: 0.01em;
+  justify-content: center;
+  max-width: 100%;
+  touch-action: manipulation;
 }
 .btn:active {
   transform: scale(0.97);
@@ -151,16 +174,19 @@ body {
 
 @media (max-width: 768px) {
   .btn {
-    padding: 8px 14px;
+    padding: 9px 16px;
     font-size: 0.85rem;
+    min-height: 40px;
   }
   .btn-lg {
     padding: 12px 20px;
     font-size: 0.95rem;
+    min-height: 46px;
   }
   .btn-sm {
     padding: 5px 10px;
     font-size: 0.76rem;
+    min-height: 34px;
   }
 }
 

@@ -11,7 +11,8 @@
 
 .profile-dialog {
   width: min(420px, 100%);
-  max-height: 90vh;
+  max-height: calc(100vh - 40px);
+  max-height: calc(100dvh - 40px);
   overflow-y: auto;
   padding: 22px 24px 24px;
   display: flex;
@@ -55,6 +56,7 @@
 
 .profile-dialog__tabs {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
   border-bottom: 1px solid var(--border);
   padding-bottom: 8px;
@@ -101,9 +103,10 @@
 
 .profile-dialog__input {
   width: 100%;
-  padding: 9px 12px;
+  min-width: 0;
+  padding: 10px 12px;
   font-family: var(--font-body);
-  font-size: .9rem;
+  font-size: 1rem;
   color: var(--ink);
   background: var(--canvas);
   border: 1.5px solid var(--border);
@@ -135,12 +138,24 @@
   gap: 8px;
   align-items: center;
 }
+.profile-dialog__guest-row .btn { flex-shrink: 0; }
 
 .profile-dialog__notice,
 .profile-dialog__error {
   font-family: var(--font-mono);
   font-size: .78rem;
   line-height: 1.4;
+  overflow-wrap: anywhere;
 }
 .profile-dialog__notice { color: var(--green); }
 .profile-dialog__error  { color: var(--red); }
+
+@media (max-width: 480px) {
+  .profile-overlay { padding: 12px; }
+  .profile-dialog {
+    padding: 18px 16px 20px;
+    max-height: calc(100vh - 24px);
+    max-height: calc(100dvh - 24px);
+  }
+  .profile-dialog__form .btn { align-self: stretch; }
+}

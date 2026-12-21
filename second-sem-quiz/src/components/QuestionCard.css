@@ -10,6 +10,7 @@
   line-height: 1.65;
   color: var(--ink);
   font-weight: 400;
+  overflow-wrap: anywhere;
 }
 
 .qcard__options {
@@ -22,6 +23,7 @@
   display: flex;
   align-items: flex-start;
   gap: 14px;
+  width: 100%;
   padding: 14px 18px;
   background: #fff;
   border: 1.5px solid var(--border);
@@ -30,6 +32,7 @@
   text-align: left;
   transition: border-color var(--transition), background var(--transition), transform var(--transition);
   font-family: var(--font-body);
+  touch-action: manipulation;
 }
 
 .qcard__opt:hover:not(:disabled) {
@@ -52,6 +55,8 @@
   color: var(--ink);
   line-height: 1.55;
   flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .qcard__opt-mark {
@@ -93,6 +98,7 @@
   border-radius: var(--radius);
   font-size: .92rem;
   line-height: 1.5;
+  overflow-wrap: anywhere;
   animation: fadeIn .2s ease both;
 }
 .qcard__feedback--correct {
@@ -111,8 +117,9 @@
   to   { opacity: 1; transform: translateX(0); }
 }
 
-@media (max-width: 480px) {
-  .qcard__text { font-size: 1rem; }
+@media (max-width: 600px) {
+  .qcard { gap: 16px; }
+  .qcard__text { font-size: 1rem; line-height: 1.6; }
   .qcard__opt  { padding: 12px 14px; gap: 10px; }
   .qcard__opt-val { font-size: .88rem; }
 }

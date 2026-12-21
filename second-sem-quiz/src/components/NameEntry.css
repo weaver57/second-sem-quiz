@@ -1,9 +1,10 @@
 .name-entry {
   min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 24px;
+  padding: 72px 24px 32px;
   background:
     radial-gradient(ellipse 60% 50% at 70% 20%, rgba(217,119,6,.08) 0%, transparent 60%),
     var(--canvas);
@@ -12,6 +13,7 @@
 .name-entry__inner {
   max-width: 440px;
   width: 100%;
+  min-width: 0;
   animation: fadeUp .5s ease both;
 }
 
@@ -94,15 +96,21 @@
 }
 
 @media (max-width: 600px) {
+  .name-entry { padding: 64px 18px 28px; }
   .name-entry__inner { padding: 0 4px; }
   .name-entry__title { font-size: 2.4rem; }
   .name-entry__sub { font-size: .88rem; margin-bottom: 24px; }
+}
+
+@media (max-width: 360px) {
+  .name-entry__title { font-size: 2.1rem; }
+  .name-entry__logo { margin-bottom: 28px; }
 }
 
 .name-entry__topbar {
   position: fixed;
   top: 0;
   right: 0;
-  padding: 18px 24px;
+  padding: 16px 20px;
   z-index: 10;
 }

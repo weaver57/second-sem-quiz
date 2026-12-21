@@ -1,5 +1,6 @@
 .results {
   min-height: 100vh;
+  min-height: 100dvh;
   background: var(--canvas);
 }
 
@@ -7,11 +8,19 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 10px;
   padding: 16px 32px;
   border-bottom: 1px solid var(--border);
   background: #fff;
 }
+.results-header .tag { flex-shrink: 0; }
+.results-header .dark-toggle { margin-left: 0; }
 .results-header__user {
+  min-width: 0;
+  max-width: 50vw;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   font-family: var(--font-body);
   font-size: .85rem;
   font-weight: 600;
@@ -26,6 +35,7 @@
 .results-header__user:hover { background: var(--canvas-2); }
 
 .results-main {
+  width: 100%;
   max-width: 800px;
   margin: 0 auto;
   padding: 40px 24px 60px;
@@ -67,7 +77,9 @@
 
 .results-hero__time {
   display: flex;
-  gap: 16px;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 16px;
   font-size: .82rem;
   color: var(--ink-faint);
   font-family: var(--font-mono);
@@ -113,15 +125,21 @@
 /* Charts */
 .results-charts {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 16px;
+  width: 100%;
 }
 
-@media (max-width: 600px) {
-  .results-charts { grid-template-columns: 1fr; }
+.results-charts > * {
+  min-width: 0;
+}
+
+@media (max-width: 680px) {
+  .results-charts { grid-template-columns: minmax(0, 1fr); }
 }
 
 .results-chart-card {
+  min-width: 0;
   padding: 24px;
 }
 
@@ -227,6 +245,7 @@
 
 .rb-item__header {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 10px;
 }
@@ -245,6 +264,7 @@
   font-size: .9rem;
   line-height: 1.5;
   color: var(--ink);
+  overflow-wrap: anywhere;
 }
 
 .rb-item__answers {
@@ -256,6 +276,7 @@
 .rb-item__ans {
   font-size: .82rem;
   font-family: var(--font-mono);
+  overflow-wrap: anywhere;
 }
 .rb-item__ans--chosen  { color: var(--red); }
 .rb-item__ans--correct { color: var(--green); }
@@ -286,18 +307,30 @@
 }
 
 @media (max-width: 768px) {
-  .results-header { padding: 14px 20px; }
+  .results-header { padding: 14px 16px; }
   .results-main   { padding: 24px 16px 40px; gap: 16px; }
   .results-hero__grade { font-size: 3.5rem; }
   .results-hero__pct   { font-size: 1.4rem; }
+  .results-chart-card { padding: 18px; }
 }
 
 @media (max-width: 480px) {
+  .results-header { padding: 12px 14px; gap: 6px; }
+  .results-header__user { max-width: 42vw; font-size: .8rem; }
   .results-tabs { width: 100%; }
-  .results-tab  { flex: 1; text-align: center; }
-  .results-stat { min-width: 80px; }
+  .results-tab  { flex: 1; text-align: center; padding: 9px 10px; }
+  .results-stat { min-width: 80px; padding: 12px; }
+  .results-stats { gap: 8px; }
   .results-hero { padding: 28px 16px 24px; }
+  .results-hero__grade { font-size: 3rem; }
   .results-actions { flex-direction: column-reverse; }
   .results-actions .btn { width: 100%; justify-content: center; }
+  .results-share-status { text-align: center; }
   .rb-item { padding: 12px 14px; }
+}
+
+@media (max-width: 360px) {
+  .results-tab { font-size: .76rem; padding: 8px 6px; }
+  .results-legend { gap: 8px; }
+  .results-legend__item { font-size: .72rem; }
 }

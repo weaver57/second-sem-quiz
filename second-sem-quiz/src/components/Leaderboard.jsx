@@ -77,11 +77,13 @@ export default function Leaderboard({ userName, isSignedIn, onProfile, onBack, o
     <div className="lb">
       <header className="lb-header">
         <button className="btn btn-ghost btn-sm" onClick={onBack}>← Back</button>
-        <button className="dark-toggle" onClick={onToggleDark} aria-label="Toggle dark mode" />
         <span className="lb-title">Leaderboard</span>
-        <button className="btn btn-ghost btn-sm" onClick={onProfile}>
-          {isSignedIn ? 'Account' : 'Sign in'}
-        </button>
+        <div className="lb-header__actions">
+          <button className="btn btn-ghost btn-sm" onClick={onProfile}>
+            {isSignedIn ? 'Account' : 'Sign in'}
+          </button>
+          <button className="dark-toggle" onClick={onToggleDark} aria-label="Toggle dark mode" />
+        </div>
       </header>
 
       <div className="lb-tabs">
@@ -128,7 +130,7 @@ export default function Leaderboard({ userName, isSignedIn, onProfile, onBack, o
                   <span className="lb-rank">
                     {i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : i + 1}
                   </span>
-                  <span className="lb-name">{r.user_name}</span>
+                  <span className="lb-name" title={r.user_name}>{r.user_name}</span>
                   <span className="lb-score">{r.score}/{r.total}</span>
                   <span className="lb-pct">{r.percentage}%</span>
                   <span className="lb-time">{fmtTime(r.time_taken)}</span>

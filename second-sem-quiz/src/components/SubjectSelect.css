@@ -1,5 +1,6 @@
 .subject-select {
   min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
   background: var(--canvas);
@@ -9,28 +10,33 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 12px;
   padding: 20px 32px;
   border-bottom: 1px solid var(--border);
 }
 
 .ss-logo {
+  flex-shrink: 0;
   font-family: var(--font-mono);
   font-size: .75rem;
   font-weight: 500;
   letter-spacing: .15em;
   color: var(--ink-faint);
+  white-space: nowrap;
 }
 
 .ss-header__right {
   display: flex;
   align-items: center;
   gap: 16px;
+  min-width: 0;
 }
 
 .ss-account {
   display: flex;
   align-items: center;
   gap: 8px;
+  min-width: 0;
   font: inherit;
   font-size: .85rem;
   color: inherit;
@@ -42,10 +48,17 @@
   transition: background var(--transition);
 }
 .ss-account:hover { background: var(--canvas-2); }
-.ss-user__label { color: var(--ink-faint); }
-.ss-user__name  { font-weight: 600; }
+.ss-user__label { color: var(--ink-faint); white-space: nowrap; }
+.ss-user__name  {
+  font-weight: 600;
+  max-width: 30vw;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 
 .ss-main {
+  width: 100%;
   flex: 1;
   display: flex;
   flex-direction: column;
@@ -75,6 +88,8 @@
   flex-direction: column;
   align-items: center;
   gap: 8px;
+  width: 100%;
+  max-width: 100%;
   margin-bottom: 22px;
 }
 
@@ -118,7 +133,9 @@
 
 .ss-count__custom {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
+  justify-content: center;
   gap: 8px;
   margin-top: 2px;
 }
@@ -171,6 +188,8 @@
   flex-direction: column;
   align-items: flex-start;
   gap: 10px;
+  width: 100%;
+  min-width: 0;
   padding: 28px 24px;
   background: var(--canvas-2);
   border: 1.5px solid var(--border);
@@ -215,9 +234,13 @@
 }
 
 .ss-resume-btn {
+  max-width: 100%;
   margin-bottom: 12px;
   font-family: var(--font-mono);
   font-size: .8rem;
+  white-space: normal;
+  line-height: 1.4;
+  text-align: center;
 }
 
 @keyframes fadeUp {
@@ -226,14 +249,22 @@
 }
 
 @media (max-width: 768px) {
-  .ss-header { padding: 14px 20px; }
+  .ss-header { padding: 14px 16px; gap: 8px; }
   .ss-title  { font-size: 2rem; }
-  .ss-main   { padding: 32px 16px; }
+  .ss-main   { padding: 28px 16px; }
   .ss-grid   { gap: 12px; }
   .ss-card   { padding: 20px 18px; }
+  .ss-count__input { font-size: 1rem; }
 }
 
 @media (max-width: 480px) {
+  .ss-header { padding: 12px 14px; gap: 6px; }
+  .ss-header__right { gap: 8px; }
+  .ss-logo { font-size: .68rem; letter-spacing: .1em; }
   .ss-title { font-size: 1.7rem; }
   .ss-user__label { display: none; }
+  .ss-user__name { max-width: 38vw; font-size: .8rem; }
+  .ss-card__title { font-size: 1.4rem; }
+  .ss-count__options { gap: 6px; }
+  .ss-count__btn { min-width: 40px; padding: 6px 11px; min-height: 36px; }
 }

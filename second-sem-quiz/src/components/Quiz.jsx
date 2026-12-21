@@ -125,16 +125,20 @@ export default function Quiz({ subject, resume, count, onFinish, onExit, onToggl
             onClick={quiz.toggleMark}
             title="Mark for review (M)"
             aria-pressed={quiz.marked.has(current?.id)}
+            aria-label={quiz.marked.has(current?.id) ? 'Unmark question for review' : 'Mark question for review'}
           >
-            {quiz.marked.has(current?.id) ? '★ Marked' : '☆ Mark'}
+            {quiz.marked.has(current?.id) ? '★' : '☆'}{' '}
+            <span className="quiz-bar__label">{quiz.marked.has(current?.id) ? 'Marked' : 'Mark'}</span>
           </button>
           <button
-            className="btn btn-ghost btn-sm"
+            className="btn btn-ghost btn-sm quiz-bar__map-btn"
             onClick={() => setShowPanel(p => !p)}
             aria-expanded={showPanel}
+            aria-label="Question map"
             title="Question map"
           >
-            Map {markedArr.length > 0 && <span className="quiz-bar__badge">{markedArr.length}</span>}
+            <span className="quiz-bar__label">Map</span>
+            {markedArr.length > 0 && <span className="quiz-bar__badge">{markedArr.length}</span>}
           </button>
           <button className="dark-toggle" onClick={onToggleDark} aria-label="Toggle dark mode" />
           <Timer timeLeft={quiz.timeLeft} />
