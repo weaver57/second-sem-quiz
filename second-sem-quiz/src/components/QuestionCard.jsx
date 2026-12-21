@@ -11,8 +11,8 @@ export default function QuestionCard({ question, chosen, onAnswer, isTimedOut = 
 
   return (
     <div className="qcard">
-      <p className="qcard__text">{question.question}</p>
-      <div className="qcard__options">
+      <p className="qcard__text" id={`qcard-question-${question.id}`}>{question.question}</p>
+      <div className="qcard__options" role="group" aria-labelledby={`qcard-question-${question.id}`}>
         {OPTS.map(opt => {
           const val = question.options[opt]
           if (!val) return null

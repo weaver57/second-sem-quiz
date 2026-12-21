@@ -9,8 +9,8 @@ export default function Timer({ timeLeft }) {
   const urgent = timeLeft <= 10
 
   return (
-    <div className={`timer ${urgent ? 'timer--urgent' : ''}`}>
-      <svg viewBox="0 0 52 52" className="timer__ring">
+    <div className={`timer ${urgent ? 'timer--urgent' : ''}`} role="timer" aria-label={`${timeLeft} seconds remaining`}>
+      <svg viewBox="0 0 52 52" className="timer__ring" aria-hidden="true">
         <circle cx="26" cy="26" r={R} className="timer__track" />
         <circle
           cx="26" cy="26" r={R}
