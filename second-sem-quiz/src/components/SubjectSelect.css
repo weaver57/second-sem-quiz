@@ -183,7 +183,7 @@
 
 .ss-grid {
   display: grid;
-  grid-template-columns: minmax(0, 380px);
+  grid-template-columns: repeat(2, minmax(0, 360px));
   justify-content: center;
   gap: 16px;
   width: 100%;
@@ -215,6 +215,7 @@
 }
 
 .ss-card--purple:hover { border-color: var(--border-purple); }
+.ss-card--blue:hover   { border-color: var(--border-blue); }
 
 .ss-card__title {
   font-family: var(--font-display);
@@ -244,9 +245,17 @@
   letter-spacing: .02em;
 }
 
-.ss-resume-btn {
+.ss-resume {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
   max-width: 100%;
   margin-bottom: 12px;
+}
+
+.ss-resume-btn {
+  max-width: 100%;
   font-family: var(--font-mono);
   font-size: .8rem;
   white-space: normal;
@@ -263,7 +272,7 @@
   .ss-header { padding: 14px 16px; gap: 8px; }
   .ss-title  { font-size: 2rem; }
   .ss-main   { padding: 28px 16px; }
-  .ss-grid   { gap: 12px; }
+  .ss-grid   { grid-template-columns: minmax(0, 380px); gap: 12px; }
   .ss-card   { padding: 20px 18px; }
   .ss-count__input { font-size: 1rem; }
 }

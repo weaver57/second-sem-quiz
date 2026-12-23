@@ -1,5 +1,8 @@
 // Philosophy questions imported from "ТЕСТИ ФАЛСАФА-АНГЛИСИ-2025-2026.doc"
-// Answer key: "КОДИ ФАЛСАФА-АНГЛИСИ (2).xlsx" — Philosophy: 220 | Total: 220
+// Answer key: "КОДИ ФАЛСАФА-АНГЛИСИ (2).xlsx" — Philosophy: 220
+// Ethics questions imported from "ethics.docx" — Ethics: 170
+// Answer key: yellow-highlighted option in each ethics.docx question
+// Total: 390 questions across 2 subjects
 
 export const QUESTIONS = {
   "Philosophy": [
@@ -2862,6 +2865,2218 @@ export const QUESTIONS = {
         "E": "social being"
       },
       "answer": "A"
+    }
+  ],
+  "Ethics": [
+    {
+      "id": "ETH001",
+      "num": 1,
+      "question": "Definition of the term of \"Ethics\"",
+      "options": {
+        "A": "Translated from the Greek custom, temperament, character, way of thinking",
+        "B": "Translated from the Arabic language means urban planning",
+        "C": "Translated from the Latin language means cultivation, development, processing",
+        "D": "Translated from the Greek \"educated\"",
+        "E": "Translated from Sanskrit means \"fair\""
+      },
+      "answer": "A"
+    },
+    {
+      "id": "ETH002",
+      "num": 2,
+      "question": "Where did ethics originate as a science?",
+      "options": {
+        "A": "In Soviet Union",
+        "B": "In ancient Greece",
+        "C": "In ancient Rome",
+        "D": "In Egypt",
+        "E": "In Mesopotamia"
+      },
+      "answer": "B"
+    },
+    {
+      "id": "ETH003",
+      "num": 3,
+      "question": "What is the main subject of ethics?",
+      "options": {
+        "A": "Moral principles and human behavior",
+        "B": "The structure of the natural world",
+        "C": "The history of architecture",
+        "D": "The study of numbers",
+        "E": "The movement of planets"
+      },
+      "answer": "A"
+    },
+    {
+      "id": "ETH004",
+      "num": 4,
+      "question": "When did the term of \"Ethics\" appear?",
+      "options": {
+        "A": "In the first century BC",
+        "B": "In the fourth century BC",
+        "C": "In the XIX century AD",
+        "D": "In 1961",
+        "E": "In the first century BC"
+      },
+      "answer": "B"
+    },
+    {
+      "id": "ETH005",
+      "num": 5,
+      "question": "Which term refers to the unique qualities and characteristics that distinguish one person from another?",
+      "options": {
+        "A": "Human being",
+        "B": "Individuality",
+        "C": "Society",
+        "D": "Humanity",
+        "E": "Community"
+      },
+      "answer": "B"
+    },
+    {
+      "id": "ETH006",
+      "num": 6,
+      "question": "Define the term of \"Moral\"",
+      "options": {
+        "A": "Translated from the Greek - processing, cultivation",
+        "B": "Translated from the Arabic, urban planning",
+        "C": "Translated from Latin, character, custom, temperament",
+        "D": "Translated from the Arabic \"humility\"",
+        "E": "Translated from Sanskrit means \"fair\""
+      },
+      "answer": "C"
+    },
+    {
+      "id": "ETH007",
+      "num": 7,
+      "question": "The ratio of the terms of \"ethics\", \"morality\", and \"moral\"",
+      "options": {
+        "A": "Moral science of ethics and morality",
+        "B": "Ethics is the science of morality and ethics",
+        "C": "Morality is the science of morality and ethics",
+        "D": "All synonyms",
+        "E": "Ethics, morality, morality - the science of culture"
+      },
+      "answer": "B"
+    },
+    {
+      "id": "ETH008",
+      "num": 8,
+      "question": "What ethics function provides a critical value analysis of moral norms of behavior?",
+      "options": {
+        "A": "Philosophical-descriptive",
+        "B": "Regulatory",
+        "C": "Empirically descriptive",
+        "D": "Educational",
+        "E": "Hedonistic"
+      },
+      "answer": "B"
+    },
+    {
+      "id": "ETH009",
+      "num": 9,
+      "question": "What does the word ethics mean?",
+      "options": {
+        "A": "Translated from the Greek custom, temperament, character, way of thinking",
+        "B": "Translated from the Arabic language means urban planning",
+        "C": "Translated from Latin means cultivation, development, processing",
+        "D": "Translated from the Greek educated",
+        "E": "Translated from Sanskrit means \"fair\""
+      },
+      "answer": "A"
+    },
+    {
+      "id": "ETH010",
+      "num": 10,
+      "question": "Which category is called the intimate and personal regulator of human behavior?",
+      "options": {
+        "A": "Debt",
+        "B": "Conscience",
+        "C": "Dignity",
+        "D": "A responsibility",
+        "E": "Honour"
+      },
+      "answer": "B"
+    },
+    {
+      "id": "ETH011",
+      "num": 11,
+      "question": "A category that characterizes a person’s ability to perform moral self-control, internal self-esteem from the standpoint of their behavior to the requirements of morality",
+      "options": {
+        "A": "Debt",
+        "B": "Conscience",
+        "C": "Dignity",
+        "D": "Good",
+        "E": "Honour"
+      },
+      "answer": "B"
+    },
+    {
+      "id": "ETH012",
+      "num": 12,
+      "question": "What ensures compliance with the requirements of morality?",
+      "options": {
+        "A": "Natural effects",
+        "B": "Law enforcement agencies",
+        "C": "Public opinion",
+        "D": "Public organizations",
+        "E": "By scientists"
+      },
+      "answer": "C"
+    },
+    {
+      "id": "ETH013",
+      "num": 13,
+      "question": "What are the basic concepts of ethical science, reflecting the most essential elements of morality",
+      "options": {
+        "A": "Functions",
+        "B": "Categories",
+        "C": "Definitions",
+        "D": "Axioms",
+        "E": "Synonyms"
+      },
+      "answer": "B"
+    },
+    {
+      "id": "ETH014",
+      "num": 14,
+      "question": "Who is the author of the ethical work Groundwork of the Metaphysics of Morals?",
+      "options": {
+        "A": "Aristotle",
+        "B": "Immanuel Kant",
+        "C": "Friedrich Nietzsche",
+        "D": "Jean-Jacques Rousseau",
+        "E": "John Stuart Mill"
+      },
+      "answer": "B"
+    },
+    {
+      "id": "ETH015",
+      "num": 15,
+      "question": "What is the totality of the results of material and spiritual activity of a person?",
+      "options": {
+        "A": "Culture",
+        "B": "Education",
+        "C": "Arts",
+        "D": "City - the state",
+        "E": "Moral"
+      },
+      "answer": "A"
+    },
+    {
+      "id": "ETH016",
+      "num": 16,
+      "question": "What does professional ethics produce?",
+      "options": {
+        "A": "Norms, standards, requirements",
+        "B": "The necessary conditions",
+        "C": "Confession",
+        "D": "Theories",
+        "E": "Functions"
+      },
+      "answer": "A"
+    },
+    {
+      "id": "ETH017",
+      "num": 17,
+      "question": "The ability of a person to act in accordance with their interests and objectives, to make a choice",
+      "options": {
+        "A": "Debt",
+        "B": "Conscientiousness",
+        "C": "A responsibility",
+        "D": "Freedom",
+        "E": "Purpose"
+      },
+      "answer": "D"
+    },
+    {
+      "id": "ETH018",
+      "num": 18,
+      "question": "The rules and regulations imposed on a person, the implementation of which is legitimized",
+      "options": {
+        "A": "Debt",
+        "B": "Freedom",
+        "C": "Morality",
+        "D": "Right",
+        "E": "Duty"
+      },
+      "answer": "D"
+    },
+    {
+      "id": "ETH019",
+      "num": 19,
+      "question": "What are the forms of marriage",
+      "options": {
+        "A": "Monogamous and polygamous",
+        "B": "Large and childless",
+        "C": "Rural and urban",
+        "D": "Temporary",
+        "E": "Complete and incomplete"
+      },
+      "answer": "A"
+    },
+    {
+      "id": "ETH020",
+      "num": 20,
+      "question": "What is the peculiar situation of moral choice in the family?",
+      "options": {
+        "A": "Religious conflict",
+        "B": "Political conflict",
+        "C": "Moral conflict",
+        "D": "A responsibility",
+        "E": "Interpersonal conflict"
+      },
+      "answer": "C"
+    },
+    {
+      "id": "ETH021",
+      "num": 21,
+      "question": "What was the name of the first collection of teachings for young people written by Aristotle?",
+      "options": {
+        "A": "Ethics to Peter 1",
+        "B": "Ethics to the younger generation",
+        "C": "Ethics to Nicomache",
+        "D": "Kabusname",
+        "E": "Aristotelian ethics"
+      },
+      "answer": "C"
+    },
+    {
+      "id": "ETH022",
+      "num": 22,
+      "question": "Representatives of which profession perform the function of embodying the state will in society",
+      "options": {
+        "A": "Public service",
+        "B": "Representatives of science",
+        "C": "Representatives of the theological organization",
+        "D": "Security Service",
+        "E": "Parliament"
+      },
+      "answer": "A"
+    },
+    {
+      "id": "ETH023",
+      "num": 23,
+      "question": "Which function of morality evaluates people’s actions as good or bad?",
+      "options": {
+        "A": "Evaluative",
+        "B": "Educational",
+        "C": "Communicative",
+        "D": "Informational",
+        "E": "Descriptive"
+      },
+      "answer": "A"
+    },
+    {
+      "id": "ETH024",
+      "num": 24,
+      "question": "What is the word \"humanism\" translated from Latin?",
+      "options": {
+        "A": "Public",
+        "B": "Love of humanity",
+        "C": "Moral - educational",
+        "D": "Love of science",
+        "E": "Love of God"
+      },
+      "answer": "B"
+    },
+    {
+      "id": "ETH025",
+      "num": 25,
+      "question": "What do government officials do?",
+      "options": {
+        "A": "Carry out the function of embodiment in the society of state will",
+        "B": "The embodiment of public opinion",
+        "C": "Formulate norms of communication",
+        "D": "Inform the public about the norms of behavior",
+        "E": "Come up with laws"
+      },
+      "answer": "A"
+    },
+    {
+      "id": "ETH026",
+      "num": 26,
+      "question": "The utilitarian principle is",
+      "options": {
+        "A": "Provides the greatest benefit to the largest number of people",
+        "B": "Provides the greatest benefit to one person",
+        "C": "Aimed at achieving someone's long-term interests",
+        "D": "Sent to the regulation of relations in the team",
+        "E": "Aimed at the development of science"
+      },
+      "answer": "A"
+    },
+    {
+      "id": "ETH027",
+      "num": 27,
+      "question": "According to Aristotle, the average between waste and stinginess is",
+      "options": {
+        "A": "Shame",
+        "B": "Stinginess",
+        "C": "Confidence",
+        "D": "Moderation",
+        "E": "Aggregate"
+      },
+      "answer": "D"
+    },
+    {
+      "id": "ETH028",
+      "num": 28,
+      "question": "The key categories of moral consciousness, on which all other ideas depend, are",
+      "options": {
+        "A": "Honour and dignity",
+        "B": "Good and evil",
+        "C": "Confidence",
+        "D": "Debt",
+        "E": "Beautiful and ugly"
+      },
+      "answer": "B"
+    },
+    {
+      "id": "ETH029",
+      "num": 29,
+      "question": "A man covers the whole world with his eyes with the help of",
+      "options": {
+        "A": "Worldviews",
+        "B": "Horizon",
+        "C": "Binoculars",
+        "D": "Political map",
+        "E": "Perception of the world"
+      },
+      "answer": "A"
+    },
+    {
+      "id": "ETH030",
+      "num": 30,
+      "question": "Respectful and trusting attitude of the child to the opinion of the father and mother",
+      "options": {
+        "A": "Authority",
+        "B": "Intelligence",
+        "C": "It's a shame",
+        "D": "Self-esteem",
+        "E": "This is nurturing"
+      },
+      "answer": "A"
+    },
+    {
+      "id": "ETH031",
+      "num": 31,
+      "question": "Moral sense in which a person expresses condemnation of his actions, motives and moral qualities",
+      "options": {
+        "A": "It is a duty",
+        "B": "This is a conscience",
+        "C": "This is a shame",
+        "D": "It's a shame",
+        "E": "It is an intellect"
+      },
+      "answer": "D"
+    },
+    {
+      "id": "ETH032",
+      "num": 32,
+      "question": "Which social norms regulate behavior through laws enforced by the state?",
+      "options": {
+        "A": "Moral norms",
+        "B": "Legal norms",
+        "C": "Traditions",
+        "D": "Customs",
+        "E": "Etiquette"
+      },
+      "answer": "B"
+    },
+    {
+      "id": "ETH033",
+      "num": 33,
+      "question": "What is the set of rules of conduct associated with the external manifestation of attitude towards people, behavior in public places, manners and clothing?",
+      "options": {
+        "A": "Etiquette",
+        "B": "Self-improvement",
+        "C": "Morality",
+        "D": "Education",
+        "E": "Honorable behavior"
+      },
+      "answer": "A"
+    },
+    {
+      "id": "ETH034",
+      "num": 34,
+      "question": "Which field studies professional duties and obligations?",
+      "options": {
+        "A": "Sociology",
+        "B": "Ontology",
+        "C": "Anthropology",
+        "D": "Professional deontology",
+        "E": "Art history"
+      },
+      "answer": "D"
+    },
+    {
+      "id": "ETH035",
+      "num": 35,
+      "question": "The resolution of moral conflicts in the family is based on",
+      "options": {
+        "A": "Building a hierarchy of aesthetic values",
+        "B": "Building a hierarchy of moral values",
+        "C": "Building a hierarchy of clergy",
+        "D": "Do nothing",
+        "E": "In the process of education"
+      },
+      "answer": "B"
+    },
+    {
+      "id": "ETH036",
+      "num": 36,
+      "question": "What is the process of actively and purposefully influencing people to form certain qualities and abilities?",
+      "options": {
+        "A": "Self-improvement process",
+        "B": "Parenting process",
+        "C": "Cognition process",
+        "D": "A responsibility",
+        "E": "Destruction process"
+      },
+      "answer": "B"
+    },
+    {
+      "id": "ETH037",
+      "num": 37,
+      "question": "The subject of education are",
+      "options": {
+        "A": "A person or group of persons who educate",
+        "B": "The process of education",
+        "C": "Children",
+        "D": "Students",
+        "E": "A person or group of people who are brought up"
+      },
+      "answer": "A"
+    },
+    {
+      "id": "ETH038",
+      "num": 38,
+      "question": "The rules and regulations imposed on a person whose implementation is a religious nature",
+      "options": {
+        "A": "Morality",
+        "B": "Philosophy",
+        "C": "The science",
+        "D": "Religion",
+        "E": "Etiquette"
+      },
+      "answer": "D"
+    },
+    {
+      "id": "ETH039",
+      "num": 39,
+      "question": "Which system of norms guides a person’s behavior through conscience and social expectations?",
+      "options": {
+        "A": "Morality",
+        "B": "Biology",
+        "C": "Mathematics",
+        "D": "Geography",
+        "E": "Astronomy"
+      },
+      "answer": "A"
+    },
+    {
+      "id": "ETH040",
+      "num": 40,
+      "question": "General abstract unit expressing the idea of immorality, contrary to the requirements of morality",
+      "options": {
+        "A": "Conscience",
+        "B": "Evil",
+        "C": "Debt",
+        "D": "Conscientiousness",
+        "E": "Disgraces"
+      },
+      "answer": "B"
+    },
+    {
+      "id": "ETH041",
+      "num": 41,
+      "question": "An abstract unit expressing the idea of moral, commendable, having a positive moral value",
+      "options": {
+        "A": "Evil",
+        "B": "Good",
+        "C": "Council",
+        "D": "A responsibility",
+        "E": "Honesty"
+      },
+      "answer": "B"
+    },
+    {
+      "id": "ETH042",
+      "num": 42,
+      "question": "How else honor can be called?",
+      "options": {
+        "A": "Reputation",
+        "B": "Art",
+        "C": "Authorization",
+        "D": "Upbringing",
+        "E": "Authority"
+      },
+      "answer": "A"
+    },
+    {
+      "id": "ETH043",
+      "num": 43,
+      "question": "What is communication?",
+      "options": {
+        "A": "Social adaptation",
+        "B": "Public",
+        "C": "Ethics of communication",
+        "D": "Exchange information",
+        "E": "Communication"
+      },
+      "answer": "D"
+    },
+    {
+      "id": "ETH044",
+      "num": 44,
+      "question": "The form of public consciousness governing the behavior of people within society",
+      "options": {
+        "A": "Morality",
+        "B": "Upbringing",
+        "C": "Ethics of materialism",
+        "D": "Norm",
+        "E": "Etiquette"
+      },
+      "answer": "A"
+    },
+    {
+      "id": "ETH045",
+      "num": 45,
+      "question": "What is the function of morality that promotes the full development of personality?",
+      "options": {
+        "A": "Regulator",
+        "B": "Regulatory",
+        "C": "Educational",
+        "D": "Informational",
+        "E": "Reproductive"
+      },
+      "answer": "C"
+    },
+    {
+      "id": "ETH046",
+      "num": 46,
+      "question": "Which of ancient Greek philosopher considered the upbringing of children to be a matter of national importance?",
+      "options": {
+        "A": "Socrates",
+        "B": "Plato",
+        "C": "Democritus",
+        "D": "Thales",
+        "E": "D. Dydro"
+      },
+      "answer": "B"
+    },
+    {
+      "id": "ETH047",
+      "num": 47,
+      "question": "Awareness of the norms, principles and rules, where the requirements of society are fixed",
+      "options": {
+        "A": "Moral consciousness",
+        "B": "Law",
+        "C": "Principal",
+        "D": "Scientific consciousness",
+        "E": "I do not know"
+      },
+      "answer": "A"
+    },
+    {
+      "id": "ETH048",
+      "num": 48,
+      "question": "What ensures compliance with the requirements of morality?",
+      "options": {
+        "A": "By law",
+        "B": "Public opinion",
+        "C": "Religion",
+        "D": "By people",
+        "E": "Morale"
+      },
+      "answer": "B"
+    },
+    {
+      "id": "ETH049",
+      "num": 49,
+      "question": "Moral consciousness is",
+      "options": {
+        "A": "Awareness of certain norms and standards of behavior in society",
+        "B": "Conscious solution of moral conflict",
+        "C": "Pedagogical activity",
+        "D": "Public opinion",
+        "E": "Public consciousness"
+      },
+      "answer": "A"
+    },
+    {
+      "id": "ETH050",
+      "num": 50,
+      "question": "The principle of a moral worldview, meaning the recognition of a person as the highest value, faith in a person, his ability to improve, the requirement of freedom and protection of the dignity of the individual",
+      "options": {
+        "A": "Anthropocentrism",
+        "B": "Humanism",
+        "C": "Dignity",
+        "D": "Syllogism",
+        "E": "Theocentricism"
+      },
+      "answer": "B"
+    },
+    {
+      "id": "ETH051",
+      "num": 51,
+      "question": "Name the subject of moral choice",
+      "options": {
+        "A": "\"Second nature\"",
+        "B": "Personality, collective society",
+        "C": "Animal world",
+        "D": "Team",
+        "E": "Society"
+      },
+      "answer": "B"
+    },
+    {
+      "id": "ETH052",
+      "num": 52,
+      "question": "What is the peculiar situation of moral choice?",
+      "options": {
+        "A": "Religious conflict",
+        "B": "Political conflict",
+        "C": "Moral conflict",
+        "D": "Economic conflict",
+        "E": "Conflict between individuals"
+      },
+      "answer": "C"
+    },
+    {
+      "id": "ETH053",
+      "num": 53,
+      "question": "Can moral choice be made outside of good and evil?",
+      "options": {
+        "A": "Yes",
+        "B": "Not",
+        "C": "Maybe",
+        "D": "I do not know",
+        "E": "Sometimes yes"
+      },
+      "answer": "B"
+    },
+    {
+      "id": "ETH054",
+      "num": 54,
+      "question": "How can the process of communication be defined?",
+      "options": {
+        "A": "Force exchange",
+        "B": "Material exchange",
+        "C": "Information exchange",
+        "D": "Experience exchange",
+        "E": "Sharing ideas"
+      },
+      "answer": "C"
+    },
+    {
+      "id": "ETH055",
+      "num": 55,
+      "question": "\"Etiquette\" in French means",
+      "options": {
+        "A": "Behavior",
+        "B": "Cultivation",
+        "C": "Label",
+        "D": "Morality",
+        "E": "Beauty"
+      },
+      "answer": "C"
+    },
+    {
+      "id": "ETH056",
+      "num": 56,
+      "question": "What is a moral choice?",
+      "options": {
+        "A": "Human intellectual activity",
+        "B": "A certain kind of expedient human activity",
+        "C": "A certain type of human physical activity",
+        "D": "The choice between good and evil",
+        "E": "The choice between harmony and comfort"
+      },
+      "answer": "D"
+    },
+    {
+      "id": "ETH057",
+      "num": 57,
+      "question": "Good done, help others",
+      "options": {
+        "A": "Charity",
+        "B": "Virtue",
+        "C": "A pity",
+        "D": "Decency",
+        "E": "Do good"
+      },
+      "answer": "A"
+    },
+    {
+      "id": "ETH058",
+      "num": 58,
+      "question": "A person who adheres to the rules of decency, is attentive, courtesy is?",
+      "options": {
+        "A": "Kind",
+        "B": "Brought up",
+        "C": "Honest",
+        "D": "Polite",
+        "E": "Sincere"
+      },
+      "answer": "D"
+    },
+    {
+      "id": "ETH059",
+      "num": 59,
+      "question": "What is special, unique in every person",
+      "options": {
+        "A": "Upbringing",
+        "B": "Enlightenment",
+        "C": "Individuality",
+        "D": "Education",
+        "E": "Ethical"
+      },
+      "answer": "C"
+    },
+    {
+      "id": "ETH060",
+      "num": 60,
+      "question": "Awareness and a sense of moral responsibility for their behavior, their actions towards themselves",
+      "options": {
+        "A": "Conscience",
+        "B": "Shame",
+        "C": "Mind",
+        "D": "Honour",
+        "E": "Debt"
+      },
+      "answer": "A"
+    },
+    {
+      "id": "ETH061",
+      "num": 61,
+      "question": "Feeling of embarrassment",
+      "options": {
+        "A": "Conscience",
+        "B": "Shame",
+        "C": "Mind",
+        "D": "Debt",
+        "E": "Honour"
+      },
+      "answer": "B"
+    },
+    {
+      "id": "ETH062",
+      "num": 62,
+      "question": "Clash of opposing interests, thoughts, views",
+      "options": {
+        "A": "War",
+        "B": "Dispute",
+        "C": "Conflict",
+        "D": "Evil",
+        "E": "Contradiction"
+      },
+      "answer": "C"
+    },
+    {
+      "id": "ETH063",
+      "num": 63,
+      "question": "A person associated with someone trust, loyalty, common views; you can rely on it in everything",
+      "options": {
+        "A": "Friend",
+        "B": "Comrade",
+        "C": "Father",
+        "D": "Brother",
+        "E": "Classmate"
+      },
+      "answer": "A"
+    },
+    {
+      "id": "ETH064",
+      "num": 64,
+      "question": "Customs, norms of behavior that are passed down from generation to generation",
+      "options": {
+        "A": "Norms",
+        "B": "Value",
+        "C": "Customs",
+        "D": "Tradition",
+        "E": "Culture"
+      },
+      "answer": "D"
+    },
+    {
+      "id": "ETH065",
+      "num": 65,
+      "question": "Man, accurate in time",
+      "options": {
+        "A": "Punctual",
+        "B": "Brought up",
+        "C": "Honest",
+        "D": "Orderly",
+        "E": "Purposeful"
+      },
+      "answer": "A"
+    },
+    {
+      "id": "ETH066",
+      "num": 66,
+      "question": "Which term refers to a person’s obligation to act according to moral principles?",
+      "options": {
+        "A": "Pleasure",
+        "B": "Duty",
+        "C": "Talent",
+        "D": "Habit",
+        "E": "Taste"
+      },
+      "answer": "B"
+    },
+    {
+      "id": "ETH067",
+      "num": 67,
+      "question": "Which of the ancient Greek scientists for the first time put the questions of pedagogy on a professional level?",
+      "options": {
+        "A": "Aristotle",
+        "B": "Seneca",
+        "C": "Democrat",
+        "D": "Plato",
+        "E": "Benedict Spinoza"
+      },
+      "answer": "D"
+    },
+    {
+      "id": "ETH068",
+      "num": 68,
+      "question": "An ethical doctrine claims that happiness is the highest good and the meaning of human life is",
+      "options": {
+        "A": "Pragmatism",
+        "B": "Perfectionism",
+        "C": "Hedonism",
+        "D": "Eudemonism",
+        "E": "Sufism"
+      },
+      "answer": "D"
+    },
+    {
+      "id": "ETH069",
+      "num": 69,
+      "question": "Specify the properties of morality",
+      "options": {
+        "A": "Generalization",
+        "B": "Imperativity",
+        "C": "Educational",
+        "D": "Estimation",
+        "E": "I do not know"
+      },
+      "answer": "B"
+    },
+    {
+      "id": "ETH070",
+      "num": 70,
+      "question": "Indicate the main directions within Buddhism",
+      "options": {
+        "A": "Mahayana",
+        "B": "Hinayana",
+        "C": "Sandhyana",
+        "D": "Bijayana",
+        "E": "Mahabharata"
+      },
+      "answer": "A"
+    },
+    {
+      "id": "ETH071",
+      "num": 71,
+      "question": "Specify world religions",
+      "options": {
+        "A": "Buddhism, Hinduism, Christianity",
+        "B": "Islam, Shinto, Christianity",
+        "C": "Buddhism, Taoism, Zoroastrianism",
+        "D": "Christianity, Buddhism, Islam",
+        "E": "I do not know"
+      },
+      "answer": "D"
+    },
+    {
+      "id": "ETH072",
+      "num": 72,
+      "question": "Specify which social prerequisites underlie the emergence of religion",
+      "options": {
+        "A": "The interaction of man with man",
+        "B": "The presence of a subjective view of the world",
+        "C": "The relationship of God with man",
+        "D": "The interaction of nature and man",
+        "E": "No correct answer"
+      },
+      "answer": "A"
+    },
+    {
+      "id": "ETH073",
+      "num": 73,
+      "question": "Indicate where Buddhism originated",
+      "options": {
+        "A": "Palestine",
+        "B": "India",
+        "C": "Pakistan",
+        "D": "Eastern Asia",
+        "E": "Africa"
+      },
+      "answer": "B"
+    },
+    {
+      "id": "ETH074",
+      "num": 74,
+      "question": "Specify the reason for the separation of Islam in the directions of Sunni and Shi'ism",
+      "options": {
+        "A": "Power struggle",
+        "B": "Contradiction in understanding Sharia",
+        "C": "Contradiction in understanding the Quran",
+        "D": "The difference in the interpretation of the Sunnah",
+        "E": "No correct answer"
+      },
+      "answer": "A"
+    },
+    {
+      "id": "ETH075",
+      "num": 75,
+      "question": "Is it true that in Buddhism perhaps the best rebirth?",
+      "options": {
+        "A": "Right",
+        "B": "Wrong",
+        "C": "I do not know",
+        "D": "May be",
+        "E": "No"
+      },
+      "answer": "A"
+    },
+    {
+      "id": "ETH076",
+      "num": 76,
+      "question": "Which term refers to belief in the existence of one God?",
+      "options": {
+        "A": "Polytheism",
+        "B": "Monotheism",
+        "C": "Atheism",
+        "D": "Animism",
+        "E": "Fetishism"
+      },
+      "answer": "B"
+    },
+    {
+      "id": "ETH077",
+      "num": 77,
+      "question": "What is the name of the sacred book of Christianity?",
+      "options": {
+        "A": "The Quran",
+        "B": "The Bible",
+        "C": "The Avesta",
+        "D": "The Vedas",
+        "E": "The Tripitaka"
+      },
+      "answer": "B"
+    },
+    {
+      "id": "ETH078",
+      "num": 78,
+      "question": "What is the name of the sacred book of Islam?",
+      "options": {
+        "A": "The Bible",
+        "B": "The Quran",
+        "C": "The Avesta",
+        "D": "The Vedas",
+        "E": "The Tripitaka"
+      },
+      "answer": "B"
+    },
+    {
+      "id": "ETH079",
+      "num": 79,
+      "question": "Indicate the characteristics of the aesthetics of the Middle Ages",
+      "options": {
+        "A": "Conciseness",
+        "B": "canonicity",
+        "C": "Orderliness",
+        "D": "Harmony",
+        "E": "There is no right answer"
+      },
+      "answer": "B"
+    },
+    {
+      "id": "ETH080",
+      "num": 80,
+      "question": "Specify ideological and religious sources of Buddhism",
+      "options": {
+        "A": "The doctrine of the rebirth of the soul",
+        "B": "The doctrine of karma",
+        "C": "The doctrine of self-development",
+        "D": "The doctrine of the good eightfold path",
+        "E": "There is no right answer"
+      },
+      "answer": "B"
+    },
+    {
+      "id": "ETH081",
+      "num": 81,
+      "question": "Identify religious organizations",
+      "options": {
+        "A": "Monastery",
+        "B": "Denomination",
+        "C": "Cathedral",
+        "D": "Church",
+        "E": "Tags"
+      },
+      "answer": "D"
+    },
+    {
+      "id": "ETH082",
+      "num": 82,
+      "question": "In your opinion, what kind of form of early religious belief is idolatry?",
+      "options": {
+        "A": "Polytheism",
+        "B": "Of magic",
+        "C": "Animism",
+        "D": "Religious fetishism",
+        "E": "No correct answer"
+      },
+      "answer": "D"
+    },
+    {
+      "id": "ETH083",
+      "num": 83,
+      "question": "Determine the type of relationship between the concepts of “textbook, dictionary, book, writer”",
+      "options": {
+        "A": "Contradictory",
+        "B": "Subject to",
+        "C": "Opposites",
+        "D": "Overlapping",
+        "E": "There is no right answer"
+      },
+      "answer": "E"
+    },
+    {
+      "id": "ETH084",
+      "num": 84,
+      "question": "Which philosopher introduced the term “aesthetics” in the 18th century?",
+      "options": {
+        "A": "Aristotle",
+        "B": "Alexander Gottlieb Baumgarten",
+        "C": "Socrates",
+        "D": "Confucius",
+        "E": "Thomas Hobbes"
+      },
+      "answer": "B"
+    },
+    {
+      "id": "ETH085",
+      "num": 85,
+      "question": "Which city is the birthplace of the Prophet Muhammad?",
+      "options": {
+        "A": "Jerusalem",
+        "B": "Medina",
+        "C": "Mecca",
+        "D": "Baghdad",
+        "E": "Damascus"
+      },
+      "answer": "C"
+    },
+    {
+      "id": "ETH086",
+      "num": 86,
+      "question": "Specify aesthetic categories that have a dualistic meaning",
+      "options": {
+        "A": "Low",
+        "B": "Sublime",
+        "C": "Tragic",
+        "D": "Spoorless",
+        "E": "No correct answer"
+      },
+      "answer": "B"
+    },
+    {
+      "id": "ETH087",
+      "num": 87,
+      "question": "Specify the ideological sources of Christianity",
+      "options": {
+        "A": "Ancient philosophy",
+        "B": "Judaism",
+        "C": "Taoism",
+        "D": "Ancient mythology",
+        "E": "I do not know"
+      },
+      "answer": "B"
+    },
+    {
+      "id": "ETH088",
+      "num": 88,
+      "question": "Which of the following is a form of aesthetic consciousness?",
+      "options": {
+        "A": "Aesthetic taste",
+        "B": "Legal responsibility",
+        "C": "Political authority",
+        "D": "Economic production",
+        "E": "Religious ritual"
+      },
+      "answer": "A"
+    },
+    {
+      "id": "ETH089",
+      "num": 89,
+      "question": "In what framework of Buddhism does the concept of \"hell\" and \"paradise\" appear?",
+      "options": {
+        "A": "Magathayana",
+        "B": "Mahayana",
+        "C": "Varjayana",
+        "D": "Hinayans",
+        "E": "Nirvana"
+      },
+      "answer": "B"
+    },
+    {
+      "id": "ETH090",
+      "num": 90,
+      "question": "Specify the definition of the concept of \"morality\" below",
+      "options": {
+        "A": "The form of public consciousness",
+        "B": "Behavior regulation using hard external; fixed norms and public opinion",
+        "C": "Expression of humanity in a complete form",
+        "D": "Area of practical actions, traditions and norms",
+        "E": "There is no right answer"
+      },
+      "answer": "A"
+    },
+    {
+      "id": "ETH091",
+      "num": 91,
+      "question": "Indicate in which century Christianity originated",
+      "options": {
+        "A": "In the 5th century AD",
+        "B": "In the 1st century CE",
+        "C": "In the VII century BC",
+        "D": "In І BC. er",
+        "E": "I do not know"
+      },
+      "answer": "B"
+    },
+    {
+      "id": "ETH092",
+      "num": 92,
+      "question": "Point out a creed that the followers of Islam do not believe",
+      "options": {
+        "A": "Belief in angels",
+        "B": "Faith in the prophets",
+        "C": "Faith in the Last Judgment",
+        "D": "Belief in transmigration",
+        "E": "Belief in the idea of philosophy"
+      },
+      "answer": "D"
+    },
+    {
+      "id": "ETH093",
+      "num": 93,
+      "question": "The first schism of Christianity (schism) divided religion into directions",
+      "options": {
+        "A": "Orthodoxy and Catholicism",
+        "B": "Protestantism and Orthodoxy",
+        "C": "Protestantism and Catholicism",
+        "D": "Shiism and Sunnism",
+        "E": "Brahminism and Shaivism"
+      },
+      "answer": "A"
+    },
+    {
+      "id": "ETH094",
+      "num": 94,
+      "question": "What is the religious doctrine that existed in India, which was the ideological source of Buddhism?",
+      "options": {
+        "A": "Vishnuizm",
+        "B": "Brahmanism",
+        "C": "Shivizm",
+        "D": "Judaism",
+        "E": "There is no right answer"
+      },
+      "answer": "B"
+    },
+    {
+      "id": "ETH095",
+      "num": 95,
+      "question": "What is the ultimate goal of Buddhist practice?",
+      "options": {
+        "A": "To achieve nirvana and liberation from the cycle of rebirth",
+        "B": "To gain political power",
+        "C": "To worship a creator god",
+        "D": "To accumulate material wealth",
+        "E": "To become famous"
+      },
+      "answer": "A"
+    },
+    {
+      "id": "ETH096",
+      "num": 96,
+      "question": "Which religion originated in Japan and is associated with the worship of kami?",
+      "options": {
+        "A": "Buddhism",
+        "B": "Shinto",
+        "C": "Christianity",
+        "D": "Islam",
+        "E": "Judaism"
+      },
+      "answer": "B"
+    },
+    {
+      "id": "ETH097",
+      "num": 97,
+      "question": "Belief in the existence of a Brownie can be viewed as a manifestation of such a form of early religious beliefs as",
+      "options": {
+        "A": "Magia",
+        "B": "Politism",
+        "C": "Charisma",
+        "D": "Animism",
+        "E": "Islam"
+      },
+      "answer": "D"
+    },
+    {
+      "id": "ETH098",
+      "num": 98,
+      "question": "Indicate which city is the main shrine of Muslims",
+      "options": {
+        "A": "Medine",
+        "B": "Timbuktu",
+        "C": "Mecca",
+        "D": "Jerusalem",
+        "E": "Istanbul"
+      },
+      "answer": "C"
+    },
+    {
+      "id": "ETH099",
+      "num": 99,
+      "question": "Point out the premise of the appearance of aesthetics",
+      "options": {
+        "A": "The emergence of aesthetic relationships",
+        "B": "Development of production activities",
+        "C": "The development of the cognitive process",
+        "D": "The development of philosophical thought",
+        "E": "There is no right answer"
+      },
+      "answer": "D"
+    },
+    {
+      "id": "ETH100",
+      "num": 100,
+      "question": "Indicate which moral concept meets the moral principle of hedonism",
+      "options": {
+        "A": "Benefit",
+        "B": "Benefit",
+        "C": "Getting pleasure",
+        "D": "Merciful love",
+        "E": "Happiness"
+      },
+      "answer": "C"
+    },
+    {
+      "id": "ETH101",
+      "num": 101,
+      "question": "Point out the latest forms of religious belief",
+      "options": {
+        "A": "Magic",
+        "B": "Animism",
+        "C": "Polytheism",
+        "D": "religion",
+        "E": "Fetishism"
+      },
+      "answer": "D"
+    },
+    {
+      "id": "ETH102",
+      "num": 102,
+      "question": "With what formal logical law does the statement say; “. . the river moves and does not move, the song is heard and not heard ”?",
+      "options": {
+        "A": "The law of identity",
+        "B": "Law of the excluded third",
+        "C": "The law of sufficient reason",
+        "D": "The law of prohibition of contradiction",
+        "E": "I do not know"
+      },
+      "answer": "D"
+    },
+    {
+      "id": "ETH103",
+      "num": 103,
+      "question": "Which aesthetic category describes something that inspires awe through its vastness or power?",
+      "options": {
+        "A": "The comic",
+        "B": "The sublime",
+        "C": "The ordinary",
+        "D": "The useful",
+        "E": "The decorative"
+      },
+      "answer": "B"
+    },
+    {
+      "id": "ETH104",
+      "num": 104,
+      "question": "Where did Islam originate?",
+      "options": {
+        "A": "in Africa",
+        "B": "in India",
+        "C": "in Arabia",
+        "D": "in Egypt",
+        "E": "in China"
+      },
+      "answer": "C"
+    },
+    {
+      "id": "ETH105",
+      "num": 105,
+      "question": "The individualistic principle is",
+      "options": {
+        "A": "Provides the greatest benefit to the largest number of people",
+        "B": "Provides the greatest benefit to one person",
+        "C": "Aims at achieving someone’s long-term interests",
+        "D": "Sent to regulate relationships in a team",
+        "E": "There is no right answer"
+      },
+      "answer": "B"
+    },
+    {
+      "id": "ETH106",
+      "num": 106,
+      "question": "What is the subject of aesthetics?",
+      "options": {
+        "A": "The whole world",
+        "B": "Person",
+        "C": "Beauty",
+        "D": "Art",
+        "E": "Aesthetics has no subject"
+      },
+      "answer": "C"
+    },
+    {
+      "id": "ETH107",
+      "num": 107,
+      "question": "What do government officials do?",
+      "options": {
+        "A": "Carry out the function of embodiment in the society of state will",
+        "B": "Strengthens the authority of the state",
+        "C": "Regulates the relationship between students and teachers",
+        "D": "Regulates the distribution of values",
+        "E": "There is no right answer"
+      },
+      "answer": "A"
+    },
+    {
+      "id": "ETH108",
+      "num": 108,
+      "question": "Representatives, what profession perform the function of embodiment in the society of state will?",
+      "options": {
+        "A": "Representatives of the public service",
+        "B": "Representatives of Parliament",
+        "C": "UN Representatives",
+        "D": "Representatives of the Prosecutor's Office",
+        "E": "Representatives of the Academy of Sciences"
+      },
+      "answer": "A"
+    },
+    {
+      "id": "ETH109",
+      "num": 109,
+      "question": "The ethical code of a public servant is intended to",
+      "options": {
+        "A": "To promote the strengthening of the authority of state power, the confidence of citizens in the institutions of the state",
+        "B": "Carry out the function of embodiment in the society of state will",
+        "C": "Regulates the distribution of values",
+        "D": "Regulates the relationship between employer and employee",
+        "E": "There is no right answer"
+      },
+      "answer": "A"
+    },
+    {
+      "id": "ETH110",
+      "num": 110,
+      "question": "When did the term \"Aesthetics\"",
+      "options": {
+        "A": "At the end of XVIII",
+        "B": "At the beginning of XX",
+        "C": "In the middle of XIX",
+        "D": "In the middle of the XVIII",
+        "E": "I do not know"
+      },
+      "answer": "D"
+    },
+    {
+      "id": "ETH111",
+      "num": 111,
+      "question": "Who is the founder of the materialistic line in ancient Greek aesthetics?",
+      "options": {
+        "A": "Democritus",
+        "B": "Socrates",
+        "C": "Heraclitus",
+        "D": "Diderot",
+        "E": "Aristotle"
+      },
+      "answer": "A"
+    },
+    {
+      "id": "ETH112",
+      "num": 112,
+      "question": "What is harmony according to Heraclitus?",
+      "options": {
+        "A": "The unity of harmony and comfort",
+        "B": "The unity of opposites",
+        "C": "The unity of moral relations",
+        "D": "Unconscious and ugly",
+        "E": "Heraclitus did not write about harmony"
+      },
+      "answer": "B"
+    },
+    {
+      "id": "ETH113",
+      "num": 113,
+      "question": "Attitude of aesthetics and art?",
+      "options": {
+        "A": "Aesthetics and art are independent human activities and are autonomous in relation to each other",
+        "B": "Art is broader than aesthetics and the last is included in it as an integral part",
+        "C": "Aesthetics is broader than art and the last enters it as an integral part",
+        "D": "They are synonymous",
+        "E": "Neither has anything to do with it"
+      },
+      "answer": "C"
+    },
+    {
+      "id": "ETH114",
+      "num": 114,
+      "question": "The etymological meaning of the term \"Aesthetics\"?",
+      "options": {
+        "A": "Cultivation, cultivation, worship",
+        "B": "Sensory, related to sensory perception",
+        "C": "Character traits related to such as courage, courage, and others",
+        "D": "Beauty, value and art",
+        "E": "I do not know"
+      },
+      "answer": "B"
+    },
+    {
+      "id": "ETH115",
+      "num": 115,
+      "question": "The author of the first most significant scientific work on aesthetics related to the categories of \"perfection\" (measure, proportion, harmony, unity in diversity, integrity",
+      "options": {
+        "A": "Hegel",
+        "B": "Heraclitus",
+        "C": "Aristotle",
+        "D": "Plato",
+        "E": "Homer"
+      },
+      "answer": "C"
+    },
+    {
+      "id": "ETH116",
+      "num": 116,
+      "question": "Plato's aesthetics is",
+      "options": {
+        "A": "The philosophy of the beautiful and the philosophy of art",
+        "B": "Beauty, harmony, feelings",
+        "C": "World of values",
+        "D": "Order, certainty, symmetry and integrity",
+        "E": "There is no right answer"
+      },
+      "answer": "A"
+    },
+    {
+      "id": "ETH117",
+      "num": 117,
+      "question": "What is the set of rules of conduct related to the external manifestation of attitudes towards people, behavior in public places, manners and clothes?",
+      "options": {
+        "A": "Design",
+        "B": "Interaction",
+        "C": "Etiquette",
+        "D": "Beauty",
+        "E": "All answers are correct"
+      },
+      "answer": "C"
+    },
+    {
+      "id": "ETH118",
+      "num": 118,
+      "question": "What is the basis of aesthetics as a science?",
+      "options": {
+        "A": "Political",
+        "B": "Legal",
+        "C": "Philosophical",
+        "D": "Sociological",
+        "E": "Public"
+      },
+      "answer": "C"
+    },
+    {
+      "id": "ETH119",
+      "num": 119,
+      "question": "What is the impact of aesthetic education?",
+      "options": {
+        "A": "On consciousness",
+        "B": "On physiology",
+        "C": "On the psyche",
+        "D": "On education",
+        "E": "I do not know"
+      },
+      "answer": "A"
+    },
+    {
+      "id": "ETH120",
+      "num": 120,
+      "question": "In art, the result of artistic creativity is",
+      "options": {
+        "A": "Artistic image",
+        "B": "Artistic style",
+        "C": "Artistic format",
+        "D": "Artistic appearance",
+        "E": "All answers are correct"
+      },
+      "answer": "A"
+    },
+    {
+      "id": "ETH121",
+      "num": 121,
+      "question": "The basis of aesthetic activity is",
+      "options": {
+        "A": "Education",
+        "B": "Practice",
+        "C": "Parenting",
+        "D": "Sensualism",
+        "E": "Experience"
+      },
+      "answer": "B"
+    },
+    {
+      "id": "ETH122",
+      "num": 122,
+      "question": "In the beautiful, the ratio of quality and quantity has the appearance of such conformity, which is commonly called",
+      "options": {
+        "A": "Measure",
+        "B": "Quality",
+        "C": "Grade",
+        "D": "Amount",
+        "E": "Neither how"
+      },
+      "answer": "A"
+    },
+    {
+      "id": "ETH123",
+      "num": 123,
+      "question": "In the process of developing aesthetics as a science, its subject is",
+      "options": {
+        "A": "Constantly changed, while the object remained unchanged",
+        "B": "Did not change",
+        "C": "Developed horizontally",
+        "D": "It developed dynamically",
+        "E": "Not developed at all"
+      },
+      "answer": "D"
+    },
+    {
+      "id": "ETH124",
+      "num": 124,
+      "question": "In the process of creation by primitive man of images necessary for the transfer of ideas about reality, are formed",
+      "options": {
+        "A": "Architecture, painting",
+        "B": "Sculpture, graphics, ornament",
+        "C": "Aqueduct, ornament, graphics",
+        "D": "Painting, drawing and sculpture",
+        "E": "I do not know"
+      },
+      "answer": "B"
+    },
+    {
+      "id": "ETH125",
+      "num": 125,
+      "question": "Montesquieu believed that the main virtue was love for",
+      "options": {
+        "A": "Perfect",
+        "B": "Education",
+        "C": "Laws and to the fatherland",
+        "D": "Sublime",
+        "E": "To another person"
+      },
+      "answer": "C"
+    },
+    {
+      "id": "ETH126",
+      "num": 126,
+      "question": "To assess the ugly, base and disgusting, having a place in reality, the main criterion is",
+      "options": {
+        "A": "Aesthetic ideal",
+        "B": "Aesthetic potential",
+        "C": "Aesthetic morality",
+        "D": "Aesthetic morality",
+        "E": "No correct answer"
+      },
+      "answer": "A"
+    },
+    {
+      "id": "ETH127",
+      "num": 127,
+      "question": "Who of philosophers argued that the sublime can only contain our soul",
+      "options": {
+        "A": "and. Fichte",
+        "B": "O. Spengler",
+        "C": "I. Kant",
+        "D": "G. Spencer",
+        "E": "O. Comte"
+      },
+      "answer": "C"
+    },
+    {
+      "id": "ETH128",
+      "num": 128,
+      "question": "Which of the following is a form of art?",
+      "options": {
+        "A": "Sculpture",
+        "B": "Physics",
+        "C": "Biology",
+        "D": "Mathematics",
+        "E": "Geography"
+      },
+      "answer": "A"
+    },
+    {
+      "id": "ETH129",
+      "num": 129,
+      "question": "Art is a form",
+      "options": {
+        "A": "Creativity",
+        "B": "Public opinion",
+        "C": "Public consciousness",
+        "D": "Cultural heritage",
+        "E": "Worldview"
+      },
+      "answer": "C"
+    },
+    {
+      "id": "ETH130",
+      "num": 130,
+      "question": "Beauty is understood as a value relationship between",
+      "options": {
+        "A": "Nature and man",
+        "B": "Object and subject",
+        "C": "Art and culture",
+        "D": "Landscapes",
+        "E": "I do not know"
+      },
+      "answer": "B"
+    },
+    {
+      "id": "ETH131",
+      "num": 131,
+      "question": "Melodious and rhythmic movement of the human body, revealing the characters of people, their feelings and thoughts, is",
+      "options": {
+        "A": "Dance",
+        "B": "Movements",
+        "C": "Waltz",
+        "D": "Creation",
+        "E": "Talent"
+      },
+      "answer": "A"
+    },
+    {
+      "id": "ETH132",
+      "num": 132,
+      "question": "What kind of universal category are the manifestation of the beautiful, the sublime, the comic and the tragic?",
+      "options": {
+        "A": "Artistic",
+        "B": "Creative",
+        "C": "Aesthetic",
+        "D": "Public",
+        "E": "Individual"
+      },
+      "answer": "C"
+    },
+    {
+      "id": "ETH133",
+      "num": 133,
+      "question": "What is the opposite of beauty?",
+      "options": {
+        "A": "Low",
+        "B": "Ugly",
+        "C": "Tragic",
+        "D": "Comic",
+        "E": "I do not know"
+      },
+      "answer": "B"
+    },
+    {
+      "id": "ETH134",
+      "num": 134,
+      "question": "What is the opposite of the sublime?",
+      "options": {
+        "A": "Ugly",
+        "B": "Low",
+        "C": "Tragic",
+        "D": "Comic",
+        "E": "I do not know"
+      },
+      "answer": "B"
+    },
+    {
+      "id": "ETH135",
+      "num": 135,
+      "question": "What is the meaning of science aesthetics studying art?",
+      "options": {
+        "A": "Art as a work according to the laws of beauty",
+        "B": "Art as an artistic creation",
+        "C": "Art as any skill",
+        "D": "Art as part of the culture",
+        "E": "No correct answer"
+      },
+      "answer": "B"
+    },
+    {
+      "id": "ETH136",
+      "num": 136,
+      "question": "What kind of art is the epic narrative?",
+      "options": {
+        "A": "Music",
+        "B": "Literature",
+        "C": "Painting",
+        "D": "Philosophy",
+        "E": "A television"
+      },
+      "answer": "B"
+    },
+    {
+      "id": "ETH137",
+      "num": 137,
+      "question": "What kind of art is acrobatics, juggling, gymnastics, clowning?",
+      "options": {
+        "A": "Movie",
+        "B": "Circus",
+        "C": "A television",
+        "D": "Gymnastics",
+        "E": "Athletics"
+      },
+      "answer": "B"
+    },
+    {
+      "id": "ETH138",
+      "num": 138,
+      "question": "Aesthetic consciousness belongs to",
+      "options": {
+        "A": "To one of the forms of style orientation",
+        "B": "To a form of human activity",
+        "C": "To a form of social consciousness",
+        "D": "To a form of public opinion",
+        "E": "There is no right answer"
+      },
+      "answer": "C"
+    },
+    {
+      "id": "ETH139",
+      "num": 139,
+      "question": "Satire is a merciless denial and appearance not of individual features, but of the whole object. Which category is the satire?",
+      "options": {
+        "A": "Tragic",
+        "B": "Comic",
+        "C": "Ugly",
+        "D": "Humorous",
+        "E": "There is no right answer"
+      },
+      "answer": "B"
+    },
+    {
+      "id": "ETH140",
+      "num": 140,
+      "question": "In which category is reflected what has become obsolete and does not correspond to the capabilities of a person, which destroys the measure of the beautiful?",
+      "options": {
+        "A": "Comic",
+        "B": "Tragic",
+        "C": "Exalted",
+        "D": "Ugly",
+        "E": "I do not know"
+      },
+      "answer": "D"
+    },
+    {
+      "id": "ETH141",
+      "num": 141,
+      "question": "He called the conscience \"inner voice\"",
+      "options": {
+        "A": "Zeno",
+        "B": "Socrates",
+        "C": "Democritus",
+        "D": "Epicure",
+        "E": "Denis Diderot"
+      },
+      "answer": "B"
+    },
+    {
+      "id": "ETH142",
+      "num": 142,
+      "question": "9 The most important moral values in Confucianism are",
+      "options": {
+        "A": "Respectfulness",
+        "B": "Humanity",
+        "C": "Fidelity",
+        "D": "Justice",
+        "E": "I do not know"
+      },
+      "answer": "B"
+    },
+    {
+      "id": "ETH143",
+      "num": 143,
+      "question": "Which of the philosophers of antiquity for the first time accepted the attempt to separate aesthetics into an independent science?",
+      "options": {
+        "A": "Aristotle",
+        "B": "Plato",
+        "C": "Socrates",
+        "D": "Thales",
+        "E": "Spirkin"
+      },
+      "answer": "A"
+    },
+    {
+      "id": "ETH144",
+      "num": 144,
+      "question": "Moral ethics is",
+      "options": {
+        "A": "Teaching on how a person should act",
+        "B": "The doctrine of the laws of social development",
+        "C": "The doctrine of the laws of being",
+        "D": "The doctrine of morality",
+        "E": "I do not know"
+      },
+      "answer": "D"
+    },
+    {
+      "id": "ETH145",
+      "num": 145,
+      "question": "Lawyers for their actions and decisions in the professional field",
+      "options": {
+        "A": "Bear increased responsibility",
+        "B": "They bear the same responsibility as everyone else",
+        "C": "Bear reduced responsibility",
+        "D": "Do not bear any responsibility",
+        "E": "I do not know"
+      },
+      "answer": "A"
+    },
+    {
+      "id": "ETH146",
+      "num": 146,
+      "question": "The basic concepts of ethical science, reflecting the most essential elements of morality - are",
+      "options": {
+        "A": "Ethics dictionary",
+        "B": "Ethics thesaurus",
+        "C": "Categories of ethics",
+        "D": "Principles of ethics",
+        "E": "Functions of ethics"
+      },
+      "answer": "C"
+    },
+    {
+      "id": "ETH147",
+      "num": 147,
+      "question": "Questions about how a person should act belong to the area of what ethics?",
+      "options": {
+        "A": "Regulatory",
+        "B": "Regulatory and Professional",
+        "C": "Cognitive",
+        "D": "Professional",
+        "E": "Religious"
+      },
+      "answer": "A"
+    },
+    {
+      "id": "ETH148",
+      "num": 148,
+      "question": "The utilitarian principle is",
+      "options": {
+        "A": "Provides the greatest benefit to the largest number of people",
+        "B": "Provides the greatest benefit to one person",
+        "C": "Aimed at achieving someone's long-term interests",
+        "D": "Sent to the regulation of relations in the team",
+        "E": "Aimed at the development of science"
+      },
+      "answer": "A"
+    },
+    {
+      "id": "ETH149",
+      "num": 149,
+      "question": "According to Aristotle, the average between waste and stinginess is",
+      "options": {
+        "A": "Shame",
+        "B": "Stinginess",
+        "C": "Confidence",
+        "D": "Moderation",
+        "E": "Aggregate"
+      },
+      "answer": "D"
+    },
+    {
+      "id": "ETH150",
+      "num": 150,
+      "question": "The key categories of moral consciousness, on which all other representations depend are",
+      "options": {
+        "A": "Honour and dignity",
+        "B": "Good and evil",
+        "C": "Confidence",
+        "D": "Debt",
+        "E": "Beautiful and ugly"
+      },
+      "answer": "B"
+    },
+    {
+      "id": "ETH151",
+      "num": 151,
+      "question": "A man covers the whole world with his eyes with the help of",
+      "options": {
+        "A": "Worldviews",
+        "B": "Horizon",
+        "C": "Binoculars",
+        "D": "Political map",
+        "E": "Perception of the world"
+      },
+      "answer": "A"
+    },
+    {
+      "id": "ETH152",
+      "num": 152,
+      "question": "Respectful and trusting attitude of the child to the opinion of the father and mother",
+      "options": {
+        "A": "Authority",
+        "B": "Intelligence",
+        "C": "It's a shame",
+        "D": "Self-esteem",
+        "E": "This is nurturing"
+      },
+      "answer": "A"
+    },
+    {
+      "id": "ETH153",
+      "num": 153,
+      "question": "Moral sense in which a person expresses condemnation of his actions, motives and moral qualities",
+      "options": {
+        "A": "It is a duty",
+        "B": "This is a conscience",
+        "C": "This is a shame",
+        "D": "It's a shame",
+        "E": "It is an intellect"
+      },
+      "answer": "D"
+    },
+    {
+      "id": "ETH154",
+      "num": 154,
+      "question": "Which of social norms are behavioral",
+      "options": {
+        "A": "Moral and legal",
+        "B": "Objective factors",
+        "C": "Intellectual",
+        "D": "Legal",
+        "E": "Individual"
+      },
+      "answer": "A"
+    },
+    {
+      "id": "ETH155",
+      "num": 155,
+      "question": "What is the set of rules of conduct related to the external manifestation of attitudes towards people, behavior in public places, manners and clothing?",
+      "options": {
+        "A": "Etiquette",
+        "B": "Self-improvement",
+        "C": "Morality",
+        "D": "Education",
+        "E": "Honorable behavior"
+      },
+      "answer": "A"
+    },
+    {
+      "id": "ETH156",
+      "num": 156,
+      "question": "What is differently called professional ethics?",
+      "options": {
+        "A": "Sociology",
+        "B": "Ontology",
+        "C": "Anthropology",
+        "D": "Deontology",
+        "E": "Art"
+      },
+      "answer": "D"
+    },
+    {
+      "id": "ETH157",
+      "num": 157,
+      "question": "The resolution of moral conflicts in the family is based on",
+      "options": {
+        "A": "Building a hierarchy of aesthetic values",
+        "B": "Building a hierarchy of moral values",
+        "C": "Building a hierarchy of clergy",
+        "D": "Do nothing",
+        "E": "In the process of education"
+      },
+      "answer": "B"
+    },
+    {
+      "id": "ETH158",
+      "num": 158,
+      "question": "What is the process of actively and purposefully influencing people to form certain qualities and abilities?",
+      "options": {
+        "A": "Self-improvement process",
+        "B": "Parenting process",
+        "C": "Cognition process",
+        "D": "A responsibility",
+        "E": "Destruction process"
+      },
+      "answer": "B"
+    },
+    {
+      "id": "ETH159",
+      "num": 159,
+      "question": "What is a moral choice?",
+      "options": {
+        "A": "Human intellectual activity",
+        "B": "A certain kind of expedient human activity",
+        "C": "A certain type of human physical activity",
+        "D": "The choice between good and evil",
+        "E": "The choice between harmony and comfort"
+      },
+      "answer": "D"
+    },
+    {
+      "id": "ETH160",
+      "num": 160,
+      "question": "Good done, help others",
+      "options": {
+        "A": "Charity",
+        "B": "Virtue",
+        "C": "A pity",
+        "D": "Decency",
+        "E": "Do good"
+      },
+      "answer": "A"
+    },
+    {
+      "id": "ETH161",
+      "num": 161,
+      "question": "A person who adheres to the rules of decency, is attentive, courtesy is?",
+      "options": {
+        "A": "Kind",
+        "B": "Brought up",
+        "C": "Honest",
+        "D": "Polite",
+        "E": "Sincere"
+      },
+      "answer": "D"
+    },
+    {
+      "id": "ETH162",
+      "num": 162,
+      "question": "The fact that there is in each person is special, unique",
+      "options": {
+        "A": "Upbringing",
+        "B": "Enlightenment",
+        "C": "Individuality",
+        "D": "Education",
+        "E": "Ethical"
+      },
+      "answer": "C"
+    },
+    {
+      "id": "ETH163",
+      "num": 163,
+      "question": "Awareness and a sense of moral responsibility for their behavior, their actions towards themselves",
+      "options": {
+        "A": "Conscience",
+        "B": "Shame",
+        "C": "Mind",
+        "D": "Honour",
+        "E": "Debt"
+      },
+      "answer": "A"
+    },
+    {
+      "id": "ETH164",
+      "num": 164,
+      "question": "Feeling of embarrassment",
+      "options": {
+        "A": "Conscience",
+        "B": "Shame",
+        "C": "Mind",
+        "D": "Debt",
+        "E": "Honour"
+      },
+      "answer": "B"
+    },
+    {
+      "id": "ETH165",
+      "num": 165,
+      "question": "Clash of opposing interests, thoughts, views",
+      "options": {
+        "A": "War",
+        "B": "Dispute",
+        "C": "Conflict",
+        "D": "Evil",
+        "E": "Contradiction"
+      },
+      "answer": "C"
+    },
+    {
+      "id": "ETH166",
+      "num": 166,
+      "question": "A person associated with someone trust, loyalty, common views; you can rely on it in everything",
+      "options": {
+        "A": "Friend",
+        "B": "Comrade",
+        "C": "Father",
+        "D": "Brother",
+        "E": "Classmate"
+      },
+      "answer": "A"
+    },
+    {
+      "id": "ETH167",
+      "num": 167,
+      "question": "Customs, norms of behavior that are passed down from generation to generation",
+      "options": {
+        "A": "Norms",
+        "B": "Value",
+        "C": "Customs",
+        "D": "Tradition",
+        "E": "Culture"
+      },
+      "answer": "D"
+    },
+    {
+      "id": "ETH168",
+      "num": 168,
+      "question": "Man, accurate in time",
+      "options": {
+        "A": "Punctual",
+        "B": "Brought up",
+        "C": "Honest",
+        "D": "Orderly",
+        "E": "Purposeful"
+      },
+      "answer": "A"
+    },
+    {
+      "id": "ETH169",
+      "num": 169,
+      "question": "When did morality appear?",
+      "options": {
+        "A": "In the feudal system",
+        "B": "In the generic-communal system",
+        "C": "In the slave system",
+        "D": "In primitive society",
+        "E": "In the new time"
+      },
+      "answer": "D"
+    },
+    {
+      "id": "ETH170",
+      "num": 170,
+      "question": "Which of the ancient Greek scientists for the first time put the questions of pedagogy on a professional level?",
+      "options": {
+        "A": "Aristotle",
+        "B": "Seneca",
+        "C": "Democrat",
+        "D": "Plato",
+        "E": "Benedict Spinoza"
+      },
+      "answer": "D"
     }
   ]
 };

@@ -41,6 +41,7 @@
   --border-green: oklch(0.527 0.137 150.1 / 0.45);
   --border-amber: oklch(0.666 0.157 58.3 / 0.5);
   --border-purple: oklch(0.491 0.241 292.6 / 0.5);
+  --border-blue: oklch(0.488 0.217 264.4 / 0.5);
 
   /* Layered translucent whites instead of flat opaque white */
   --surface-soft: oklch(1 0 0 / 0.36);
@@ -201,6 +202,10 @@ canvas {
   background: var(--purple-light);
   color: var(--purple);
 }
+.tag-ethics {
+  background: var(--blue-light);
+  color: var(--blue);
+}
 
 @media (max-width: 768px) {
   .btn {
@@ -253,6 +258,7 @@ canvas {
   --border-green: oklch(0.8 0.182 151.7 / 0.45);
   --border-amber: oklch(0.8 0.15 72 / 0.5);
   --border-purple: oklch(0.811 0.101 293.6 / 0.5);
+  --border-blue: oklch(0.76 0.14 258 / 0.5);
 
   --surface-soft: oklch(1 0 0 / 0.03);
   --surface: oklch(1 0 0 / 0.055);
