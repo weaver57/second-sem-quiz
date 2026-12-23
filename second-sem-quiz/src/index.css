@@ -47,6 +47,11 @@
   --surface: oklch(1 0 0 / 0.62);
   --surface-strong: oklch(1 0 0 / 0.84);
   --field: oklch(1 0 0 / 0.74);
+  /* Chrome surfaces sit over scrolling content, so they stay near-opaque.
+     Translucent tokens like --surface-strong are for hover states on a
+     static canvas, not for bars, dialogs, or side panels. */
+  --surface-bar: oklch(0.995 0.003 85 / 0.98);
+  --surface-dialog: oklch(0.995 0.002 85 / 0.985);
   --scrim: oklch(0.14 0.01 65 / 0.45);
 
   --shadow-sm: 0 1px 3px oklch(0.16 0.01 65 / 0.08);
@@ -253,6 +258,10 @@ canvas {
   --surface: oklch(1 0 0 / 0.055);
   --surface-strong: oklch(1 0 0 / 0.085);
   --field: oklch(1 0 0 / 0.065);
+  /* Elevated, near-opaque dark chrome — the low-alpha white tokens above
+     would let scrolling content ghost through bars, dialogs, and panels. */
+  --surface-bar: oklch(0.225 0.004 67 / 0.98);
+  --surface-dialog: oklch(0.245 0.004 67 / 0.985);
   --scrim: oklch(0.05 0.005 65 / 0.62);
 
   --shadow-sm: 0 1px 2px oklch(0 0 0 / 0.35);

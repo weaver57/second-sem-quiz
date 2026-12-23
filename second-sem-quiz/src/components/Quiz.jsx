@@ -221,7 +221,7 @@ export default function Quiz({ subject, resume, count, onFinish, onExit, onToggl
       {confirmExit && (
         <div className="quiz-overlay">
           <div
-            className="quiz-dialog card"
+            className="quiz-dialog"
             role="dialog"
             aria-modal="true"
             aria-labelledby="exit-dialog-title"
