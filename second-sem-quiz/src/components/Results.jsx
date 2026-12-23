@@ -1,5 +1,4 @@
 import { useEffect, useState, useRef } from 'react'
-import { PieChart, Pie, Cell, Tooltip, ResponsiveContainer, BarChart, Bar, XAxis, YAxis, CartesianGrid} from 'recharts'
 import { supabase } from '../lib/supabase.js'
 import './Results.css'
 
@@ -9,7 +8,135 @@ const COLORS = {
   incorrect: 'oklch(0.56 0.19 27)',
   skipped:   'oklch(0.64 0.01 70)',
 }
-const AXIS_TICK = { fontSize: 12, fontFamily: 'JetBrains Mono, monospace', fill: 'var(--ink-soft)' }
+
+const DONUT_RADIUS = 60
+const DONUT_CIRCUMFERENCE = 2 * Math.PI * DONUT_RADIUS
+
+function ScoreDonut({ data }) {
+  const total = data.reduce((sum, d) => sum + d.value, 0)
+  const visible = data.filter(d => d.value > 0)
+  const gap = visible.length > 1 ? 4 : 0
+  const segments = visible.reduce((acc, d) => {
+    const previous = acc[acc.length - 1]
+    const offset = previous ? previous.offset + previous.rawLength : 0
+    const rawLength = (d.value / total) * DONUT_CIRCUMFERENCE
+    return [...acc, { d, offset, rawLength }]
+  }, [])
+  const label = data.map(d => `${d.name}: ${d.value}`).join(', ')
+
+  return (
+    <svg
+      className="results-chart-svg"
+      viewBox="0 0 200 200"
+      role="img"
+      aria-label={`Score distribution — ${label}`}
+    >
+      <circle
+        cx="100"
+        cy="100"
+        r={DONUT_RADIUS}
+        fill="none"
+        strokeWidth="26"
+        style={{ stroke: 'var(--canvas-2)' }}
+      />
+      <g transform="rotate(-90 100 100)">
+        {segments.map(({ d, offset, rawLength }) => {
+          const dashLength = Math.max(0.01, rawLength - gap)
+          return (
+            <circle
+              key={d.name}
+              cx="100"
+              cy="100"
+              r={DONUT_RADIUS}
+              fill="none"
+              stroke={d.fill}
+              strokeWidth="26"
+              strokeDasharray={`${dashLength} ${DONUT_CIRCUMFERENCE - dashLength}`}
+              strokeDashoffset={-offset}
+            >
+              <title>{d.name}: {d.value}</title>
+            </circle>
+          )
+        })}
+      </g>
+      <text x="100" y="98" textAnchor="middle" className="results-donut__total">{total}</text>
+      <text x="100" y="116" textAnchor="middle" className="results-donut__label">QUESTIONS</text>
+    </svg>
+  )
+}
+
+function ScoreBars({ data }) {
+  const highest = Math.max(...data.map(d => d.count), 0)
+  const step = Math.max(1, Math.ceil(Math.max(highest, 1) / 4))
+  const top = step * 4
+  const ticks = Array.from({ length: 5 }, (_, i) => i * step)
+  const width = 340
+  const height = 200
+  const pad = { left: 32, right: 10, top: 12, bottom: 28 }
+  const plotW = width - pad.left - pad.right
+  const plotH = height - pad.top - pad.bottom
+  const slot = plotW / data.length
+  const barWidth = Math.min(46, slot * 0.5)
+  const y = value => pad.top + plotH * (1 - value / top)
+  const label = data.map(d => `${d.label}: ${d.count}`).join(', ')
+
+  return (
+    <svg
+      className="results-chart-svg"
+      viewBox={`0 0 ${width} ${height}`}
+      role="img"
+      aria-label={`At a glance — ${label}`}
+    >
+      {ticks.map(tick => (
+        <g key={tick}>
+          <line
+            x1={pad.left}
+            x2={width - pad.right}
+            y1={y(tick)}
+            y2={y(tick)}
+            strokeDasharray={tick === 0 ? undefined : '3 3'}
+            style={{ stroke: 'var(--border)' }}
+          />
+          <text
+            x={pad.left - 8}
+            y={y(tick)}
+            textAnchor="end"
+            dominantBaseline="middle"
+            className="results-axis-text"
+          >
+            {tick}
+          </text>
+        </g>
+      ))}
+      {data.map((d, i) => {
+        const cx = pad.left + slot * i + slot / 2
+        const barHeight = plotH * (d.count / top)
+        return (
+          <g key={d.label}>
+            <rect
+              x={cx - barWidth / 2}
+              y={y(d.count)}
+              width={barWidth}
+              height={barHeight}
+              rx="4"
+              fill={d.fill}
+            >
+              <title>{d.label}: {d.count}</title>
+            </rect>
+            <text
+              x={cx}
+              y={height - 8}
+              textAnchor="middle"
+              className="results-axis-text"
+            >
+              {d.label}
+            </text>
+          </g>
+        )
+      })}
+    </svg>
+  )
+}
 
 function fmtTime(s) {
   const m = Math.floor(s / 60)
@@ -53,9 +180,9 @@ export default function Results({ results, subject, userName, onProfile, onRetry
   }, [breakdown, correct, percentage, subject, timeTaken, total, userName])
 
   const pieData = [
-    { name: 'Correct',   value: correct },
-    { name: 'Incorrect', value: incorrect },
-    { name: 'Skipped',   value: skipped },
+    { name: 'Correct',   value: correct,   fill: COLORS.correct },
+    { name: 'Incorrect', value: incorrect, fill: COLORS.incorrect },
+    { name: 'Skipped',   value: skipped,   fill: COLORS.skipped },
   ]
 
   // Group incorrect by question for bar chart (top 5 most relevant insight)
@@ -176,26 +303,11 @@ export default function Results({ results, subject, userName, onProfile, onRetry
             {/* Pie */}
             <div className="card results-chart-card">
               <h3 className="results-chart-title">Score distribution</h3>
-              <ResponsiveContainer width="100%" height={200}>
-                <PieChart>
-                  <Pie
-                    data={pieData}
-                    cx="50%" cy="50%"
-                    innerRadius={55} outerRadius={80}
-                    paddingAngle={3}
-                    dataKey="value"
-                  >
-                    {pieData.map((entry, i) => (
-                      <Cell key={i} fill={Object.values(COLORS)[i]} />
-                    ))}
-                  </Pie>
-                  <Tooltip formatter={(v, n) => [`${v} questions`, n]} />
-                </PieChart>
-              </ResponsiveContainer>
+              <ScoreDonut data={pieData} />
               <div className="results-legend">
-                {pieData.map((d, i) => (
-                  <span key={i} className="results-legend__item">
-                    <span className="results-legend__dot" style={{ background: Object.values(COLORS)[i] }} />
+                {pieData.map(d => (
+                  <span key={d.name} className="results-legend__item">
+                    <span className="results-legend__dot" style={{ background: d.fill }} />
                     {d.name}: {d.value}
                   </span>
                 ))}
@@ -205,19 +317,7 @@ export default function Results({ results, subject, userName, onProfile, onRetry
             {/* Bar */}
             <div className="card results-chart-card">
               <h3 className="results-chart-title">At a glance</h3>
-              <ResponsiveContainer width="100%" height={200}>
-                <BarChart data={barData} margin={{ top: 8, right: 8, bottom: 8, left: -20 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" vertical={false} />
-                  <XAxis dataKey="label" tick={AXIS_TICK} />
-                  <YAxis tick={{ ...AXIS_TICK, fontSize: 11 }} />
-                  <Tooltip />
-                  <Bar dataKey="count" radius={[4,4,0,0]}>
-                    {barData.map((d, i) => (
-                      <Cell key={i} fill={d.fill} />
-                    ))}
-                  </Bar>
-                </BarChart>
-              </ResponsiveContainer>
+              <ScoreBars data={barData} />
             </div>
 
             {/* Stats row */}

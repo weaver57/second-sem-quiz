@@ -189,7 +189,7 @@ export function useQuiz(questions, { subject, resume = false, count = null } = {
 
   // Handle a question timing out: lock it, skip it, or end the exam after 5 in a row.
   useEffect(() => {
-    if (timeLeft !== 0 || !timedOutRef.current || !current) return
+    if (finished || timeLeft !== 0 || !timedOutRef.current || !current) return
     timedOutRef.current = false
 
     setLockedQuestions(prev => {
@@ -205,10 +205,11 @@ export function useQuiz(questions, { subject, resume = false, count = null } = {
       return
     }
     goNext(true)
-  }, [timeLeft, current, finish, goNext])
+  }, [finished, timeLeft, current, finish, goNext])
 
   const answer = useCallback((option) => {
     if (!current) return
+    if (timedOutRef.current) return // clock hit zero before the timeout lock rendered
     if (lockedQuestions.has(current.id)) return
     if (answers[current.id]) return // an answered question is final
     consecutiveTimeoutsRef.current = 0

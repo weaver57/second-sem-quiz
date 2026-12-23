@@ -1,13 +1,62 @@
-import { lazy, Suspense, useState, useEffect } from 'react'
+import { Component, lazy, Suspense, useState, useEffect } from 'react'
 import NameEntry from './components/NameEntry.jsx'
 import SubjectSelect from './components/SubjectSelect.jsx'
 import ProfileDialog from './components/ProfileDialog.jsx'
+import Results from './components/Results.jsx'
 import { useAuth } from './hooks/useAuth.js'
 import { clearProgress } from './lib/quizProgress.js'
 
 const Quiz = lazy(() => import('./components/Quiz.jsx'))
-const Results = lazy(() => import('./components/Results.jsx'))
 const Leaderboard = lazy(() => import('./components/Leaderboard.jsx'))
+
+class AppErrorBoundary extends Component {
+  state = { error: null }
+
+  static getDerivedStateFromError(error) {
+    return { error }
+  }
+
+  componentDidCatch(error, info) {
+    console.error('App view failed to render:', error, info)
+  }
+
+  render() {
+    if (this.state.error) {
+      return (
+        <div className="app-error" role="alert">
+          <div className="app-error__card">
+            <h1>Couldn&apos;t open this screen.</h1>
+            <p>Reload to try again. Any saved exam progress is kept.</p>
+            <button className="btn btn-primary" onClick={() => window.location.reload()}>
+              Reload
+            </button>
+          </div>
+        </div>
+      )
+    }
+    return this.props.children
+  }
+}
+
+function AppLoading() {
+  const [slow, setSlow] = useState(false)
+
+  useEffect(() => {
+    const timer = setTimeout(() => setSlow(true), 4000)
+    return () => clearTimeout(timer)
+  }, [])
+
+  return (
+    <div className="app-loading" role="status">
+      <span>Loading…</span>
+      {slow && (
+        <button className="btn btn-ghost btn-sm" onClick={() => window.location.reload()}>
+          Taking too long? Reload
+        </button>
+      )}
+    </div>
+  )
+}
 
 // Views: 'name' | 'home' | 'quiz' | 'results' | 'leaderboard'
 
@@ -69,65 +118,68 @@ export default function App() {
   }
 
   return (
-    <Suspense fallback={<div className="app-loading">Loading…</div>}>
-      {view === 'name' && (
-        <NameEntry onDone={handleNameDone}
-        onToggleDark={toggleDark}
-        />
-      )}
+    <AppErrorBoundary>
+      <Suspense fallback={<AppLoading />}>
+        {view === 'name' && (
+          <NameEntry
+            onDone={handleNameDone}
+            onToggleDark={toggleDark}
+          />
+        )}
 
-      {view === 'home' && (
-        <SubjectSelect
-          userName={displayName}
-          isSignedIn={Boolean(auth.user)}
-          onProfile={() => setProfileOpen(true)}
-          onStart={handleStart}
-          onLeaderboard={() => setView('leaderboard')}
-          onToggleDark={toggleDark}
-        />
-      )}
+        {view === 'home' && (
+          <SubjectSelect
+            userName={displayName}
+            isSignedIn={Boolean(auth.user)}
+            onProfile={() => setProfileOpen(true)}
+            onStart={handleStart}
+            onLeaderboard={() => setView('leaderboard')}
+            onToggleDark={toggleDark}
+          />
+        )}
 
-      {view === 'quiz' && (
-        <Quiz
-          subject={subject}
-          resume={resume}
-          count={questionCount}
-          onFinish={handleFinish}
-          onExit={() => setView('home')}
-          onToggleDark={toggleDark}
-        />
-      )}
+        {view === 'quiz' && (
+          <Quiz
+            subject={subject}
+            resume={resume}
+            count={questionCount}
+            onFinish={handleFinish}
+            onExit={() => setView('home')}
+            onToggleDark={toggleDark}
+          />
+        )}
 
-      {view === 'results' && lastResults && (
-        <Results
-          results={lastResults}
-          subject={subject}
-          userName={displayName}
-          onProfile={() => setProfileOpen(true)}
-          onRetry={handleRetry}
-          onHome={() => setView('home')}
-          onToggleDark={toggleDark}
-        />
-      )}
+        {view === 'results' && lastResults && (
+          <Results
+            results={lastResults}
+            subject={subject}
+            userName={displayName}
+            onProfile={() => setProfileOpen(true)}
+            onRetry={handleRetry}
+            onHome={() => setView('home')}
+            onToggleDark={toggleDark}
+          />
+        )}
 
-      {view === 'leaderboard' && (
-        <Leaderboard
-          userName={displayName}
-          isSignedIn={Boolean(auth.user)}
-          onProfile={() => setProfileOpen(true)}
-          onBack={() => setView('home')}
-          onToggleDark={toggleDark}
-        />
-      )}
+        {view === 'leaderboard' && (
+          <Leaderboard
+            userName={displayName}
+            isSignedIn={Boolean(auth.user)}
+            onProfile={() => setProfileOpen(true)}
+            onBack={() => setView('home')}
+            onToggleDark={toggleDark}
+          />
+        )}
 
-      {profileOpen && (
-        <ProfileDialog
-          auth={auth}
-          displayName={displayName || ''}
-          onDisplayNameChange={handleDisplayNameChange}
-          onClose={() => setProfileOpen(false)}
-        />
-      )}
-    </Suspense>
+        {profileOpen && (
+          <ProfileDialog
+            auth={auth}
+            displayName={displayName || ''}
+            onDisplayNameChange={handleDisplayNameChange}
+            onClose={() => setProfileOpen(false)}
+          />
+        )}
+      </Suspense>
+    </AppErrorBoundary>
   )
 }
