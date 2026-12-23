@@ -183,7 +183,7 @@
 
 .ss-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 360px));
+  grid-template-columns: repeat(3, minmax(0, 360px));
   justify-content: center;
   gap: 16px;
   width: 100%;
@@ -216,6 +216,7 @@
 
 .ss-card--purple:hover { border-color: var(--border-purple); }
 .ss-card--blue:hover   { border-color: var(--border-blue); }
+.ss-card--green:hover  { border-color: var(--border-green); }
 
 .ss-card__title {
   font-family: var(--font-display);

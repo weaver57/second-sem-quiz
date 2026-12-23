@@ -2,7 +2,9 @@
 // Answer key: "КОДИ ФАЛСАФА-АНГЛИСИ (2).xlsx" — Philosophy: 220
 // Ethics questions imported from "ethics.docx" — Ethics: 170
 // Answer key: yellow-highlighted option in each ethics.docx question
-// Total: 390 questions across 2 subjects
+// Economics questions imported from "eco questions.docx" — Economics: 150
+// Answer key: "eco answers.xlsx" (rows 1-150 map to ECO001-ECO150)
+// Total: 540 questions across 3 subjects
 
 export const QUESTIONS = {
   "Philosophy": [
@@ -5077,6 +5079,1958 @@ export const QUESTIONS = {
         "E": "Benedict Spinoza"
       },
       "answer": "D"
+    }
+  ],
+  "Economics": [
+    {
+      "id": "ECO001",
+      "num": 1,
+      "question": "Economics is the study of",
+      "options": {
+        "A": "How to invest in the stock market",
+        "B": "How society uses limited resources",
+        "C": "The role of money in markets",
+        "D": "How government officials decide which goods and services are produced",
+        "E": "How people behave themselves"
+      },
+      "answer": "B"
+    },
+    {
+      "id": "ECO002",
+      "num": 2,
+      "question": "Fixed (fixed) cost - is",
+      "options": {
+        "A": "The cost of resources according to the prices at the time of purchase",
+        "B": "Costs, which occur even when nothing is produced",
+        "C": "Implicit costs of production",
+        "D": "The cost of purchasing raw materials at fixed prices",
+        "E": "Costs, which depend on the volume of output"
+      },
+      "answer": "B"
+    },
+    {
+      "id": "ECO003",
+      "num": 3,
+      "question": "When the price of apples goes up",
+      "options": {
+        "A": "The demand for apples will decrease, ceteris paribus",
+        "B": "The demand for apples will decrease, ceteris paribus",
+        "C": "The quantity demanded for apples decreases, ceteris paribus",
+        "D": "The quantity demanded for apples will increase, ceteris paribus",
+        "E": "The demand will not change"
+      },
+      "answer": "C"
+    },
+    {
+      "id": "ECO004",
+      "num": 4,
+      "question": "A normal good is defined as a good for which demand decreases when",
+      "options": {
+        "A": "The price increases",
+        "B": "Income increases",
+        "C": "The price decreases",
+        "D": "Income decreases",
+        "E": "answers A and B are correct"
+      },
+      "answer": "D"
+    },
+    {
+      "id": "ECO005",
+      "num": 5,
+      "question": "The period of time when a firm is able to change all factors of production, is called the",
+      "options": {
+        "A": "Economic term",
+        "B": "Short run",
+        "C": "Accounting term",
+        "D": "Long run",
+        "E": "There is no correct answer"
+      },
+      "answer": "D"
+    },
+    {
+      "id": "ECO006",
+      "num": 6,
+      "question": "The short run can be defined as any period of time",
+      "options": {
+        "A": "Less than one year",
+        "B": "In which some inputs are fixed",
+        "C": "In which some inputs are variable",
+        "D": "In which price is fixed",
+        "E": "None"
+      },
+      "answer": "B"
+    },
+    {
+      "id": "ECO007",
+      "num": 7,
+      "question": "Fixed cost is equal to",
+      "options": {
+        "A": "Total cost plus variable cost",
+        "B": "Variable cost minus total cost",
+        "C": "Total cost divided by output",
+        "D": "Total cost minus variable cost",
+        "E": "Average variable cost plus total fixed cost"
+      },
+      "answer": "D"
+    },
+    {
+      "id": "ECO008",
+      "num": 8,
+      "question": "Total revenue minus total cost is equal to",
+      "options": {
+        "A": "The rate of return",
+        "B": "Marginal revenue",
+        "C": "Profit",
+        "D": "Net cost",
+        "E": "Marginal profit"
+      },
+      "answer": "C"
+    },
+    {
+      "id": "ECO009",
+      "num": 9,
+      "question": "A point on the production possibilities frontier reflects an",
+      "options": {
+        "A": "attainable point with full employment of all resources",
+        "B": "attainable point without full employment of all resources",
+        "C": "unattainable point with full employment of all resources",
+        "D": "unattainable point without full employment of all resources",
+        "E": "There is no correct answer"
+      },
+      "answer": "A"
+    },
+    {
+      "id": "ECO010",
+      "num": 10,
+      "question": "Sources of income are",
+      "options": {
+        "A": "income from property",
+        "B": "labor income",
+        "C": "dividend",
+        "D": "rent",
+        "E": "all listed income"
+      },
+      "answer": "E"
+    },
+    {
+      "id": "ECO011",
+      "num": 11,
+      "question": "The basic difference between macroeconomics and microeconomics is that",
+      "options": {
+        "A": "microeconomics is concerned with the individual’s behavior",
+        "B": "microeconomics applies only to theory",
+        "C": "microeconomics is concerned with national economy",
+        "D": "nothing relates to microeconomics",
+        "E": "macroeconomics looks at the forest (aggregate markets), while microeconomics is concerned with the individual trees (subcomponents)"
+      },
+      "answer": "E"
+    },
+    {
+      "id": "ECO012",
+      "num": 12,
+      "question": "According to the economic theory, the difference between export and import is called",
+      "options": {
+        "A": "positive export",
+        "B": "negative exports",
+        "C": "net exports",
+        "D": "net imports",
+        "E": "positive imports"
+      },
+      "answer": "C"
+    },
+    {
+      "id": "ECO013",
+      "num": 13,
+      "question": "If an economy is operating at a point inside the production possibilities curve",
+      "options": {
+        "A": "its resources are being wasted",
+        "B": "the curve will begin to shift inward",
+        "C": "the curve will begin to shift outward",
+        "D": "This is a trick question because an economy cannot produce at a point inside the curve",
+        "E": "All above is incorrect"
+      },
+      "answer": "A"
+    },
+    {
+      "id": "ECO014",
+      "num": 14,
+      "question": "Three basic decisions must be made by all economies. What are they?",
+      "options": {
+        "A": "how much; when; how much it will cost",
+        "B": "what; who; who will consume each good",
+        "C": "what will be produced; how goods will be produced; for whom goods will be produced",
+        "D": "whether the production possibilities constraint will apply",
+        "E": "all above can be considered as correct answer"
+      },
+      "answer": "C"
+    },
+    {
+      "id": "ECO015",
+      "num": 15,
+      "question": "Average variable costs - is",
+      "options": {
+        "A": "the cost of raw materials, electricity production purposes",
+        "B": "variable costs per unit of output",
+        "C": "Total costs / output",
+        "D": "all the answers are wrong",
+        "E": "All above is true"
+      },
+      "answer": "B"
+    },
+    {
+      "id": "ECO016",
+      "num": 16,
+      "question": "In economics, choices must be made because we live in a world of",
+      "options": {
+        "A": "unemployment",
+        "B": "scarcity",
+        "C": "greed",
+        "D": "unlimited resources",
+        "E": "All above is wrong"
+      },
+      "answer": "B"
+    },
+    {
+      "id": "ECO017",
+      "num": 17,
+      "question": "The production possibilities frontier shows the ________ combinations of two products that may be produced in a particular time period with available resources",
+      "options": {
+        "A": "minimum attainable",
+        "B": "maximum attainable",
+        "C": "only",
+        "D": "equitable",
+        "E": "specific"
+      },
+      "answer": "B"
+    },
+    {
+      "id": "ECO018",
+      "num": 18,
+      "question": "What do economists mean when they state that a good is scarce?",
+      "options": {
+        "A": "There is a shortage or insufficient supply of the good at the existing price",
+        "B": "It is impossible to expand the availability of the good",
+        "C": "People will want to buy more of the good regardless of price",
+        "D": "The amount of the good that people would like to have exceeds the supply that is freely available from nature",
+        "E": "All above is wrong"
+      },
+      "answer": "D"
+    },
+    {
+      "id": "ECO019",
+      "num": 19,
+      "question": "Economics can best be defined as the study of",
+      "options": {
+        "A": "how individuals decide to use scarce resources in an attempt to satisfy unlimited wants",
+        "B": "how to make money",
+        "C": "how the government should deal with unemployment and inflation",
+        "D": "how to eliminate the problem of scarce resources",
+        "E": "how to run a business"
+      },
+      "answer": "A"
+    },
+    {
+      "id": "ECO020",
+      "num": 20,
+      "question": "To replace the budget deficit, which method is used, that leads to inflation?",
+      "options": {
+        "A": "public debt",
+        "B": "issue of money",
+        "C": "sale of securities",
+        "D": "tax increase",
+        "E": "reduction of wages of workers in the budgetary sphere"
+      },
+      "answer": "B"
+    },
+    {
+      "id": "ECO021",
+      "num": 21,
+      "question": "The economic cycle is",
+      "options": {
+        "A": "innovations and economic changes of the modern world",
+        "B": "the transition of society from one economic system to a new economic system",
+        "C": "exchange of one type of activity for another new type of activity",
+        "D": "transition from one economic situation to another economic situation",
+        "E": "changes in the activities of the regional economy"
+      },
+      "answer": "D"
+    },
+    {
+      "id": "ECO022",
+      "num": 22,
+      "question": "The production possibilities frontier can be used to show all of the following except",
+      "options": {
+        "A": "scarcity",
+        "B": "opportunity cost",
+        "C": "the law of increasing opportunity cost",
+        "D": "efficiency",
+        "E": "the best combination of goods and services for an economy"
+      },
+      "answer": "E"
+    },
+    {
+      "id": "ECO023",
+      "num": 23,
+      "question": "The law of demand says that the lower the price of a good, other things constant",
+      "options": {
+        "A": "the lower the demand for that good",
+        "B": "the higher the demand for that good",
+        "C": "the lower the quantity demanded of that good",
+        "D": "the higher the quantity demanded of that good",
+        "E": "the lower the real income of consumers and the lower the quantity demanded of that good"
+      },
+      "answer": "D"
+    },
+    {
+      "id": "ECO024",
+      "num": 24,
+      "question": "The word economy comes from the Greek word for",
+      "options": {
+        "A": "\"environment. \"",
+        "B": "\"one who manages a household \"",
+        "C": "\"one who participates in a market. \"",
+        "D": "\"conservation. \"",
+        "E": "\"scarcity\""
+      },
+      "answer": "B"
+    },
+    {
+      "id": "ECO025",
+      "num": 25,
+      "question": "Total revenue equals",
+      "options": {
+        "A": "total output multiplied by price per unit of output",
+        "B": "total output divided by profit",
+        "C": "(total output multiplied by sales price) - inventory surplus",
+        "D": "(total output multiplied by sales price) - inventory shortage",
+        "E": "none is correct"
+      },
+      "answer": "A"
+    },
+    {
+      "id": "ECO026",
+      "num": 26,
+      "question": "If the general price level increases by 50% during the year, then what kind of inflation takes place in the economy?",
+      "options": {
+        "A": "moderate inflation",
+        "B": "hyperinflation",
+        "C": "galloping inflation",
+        "D": "structural inflation",
+        "E": "unexpected inflation"
+      },
+      "answer": "C"
+    },
+    {
+      "id": "ECO027",
+      "num": 27,
+      "question": "The price of chicken increases as the result of higher beef prices. This indicates that",
+      "options": {
+        "A": "chicken and beef are substitutes",
+        "B": "chicken and beef are complements",
+        "C": "the market demand for beef is inelastic",
+        "D": "the market demand for chicken is elastic",
+        "E": "All above is wrong"
+      },
+      "answer": "A"
+    },
+    {
+      "id": "ECO028",
+      "num": 28,
+      "question": "Income from securities",
+      "options": {
+        "A": "Revenue",
+        "B": "Dividends",
+        "C": "Income",
+        "D": "salary",
+        "E": "surplus"
+      },
+      "answer": "B"
+    },
+    {
+      "id": "ECO029",
+      "num": 29,
+      "question": "Economic theory is a science that studies",
+      "options": {
+        "A": "How to invest in the stock market",
+        "B": "How society uses limited resources",
+        "C": "The role of money in markets",
+        "D": "How government officials decide which goods and services are produced",
+        "E": "How people behave themselves"
+      },
+      "answer": "B"
+    },
+    {
+      "id": "ECO030",
+      "num": 30,
+      "question": "What is normative economics",
+      "options": {
+        "A": "It’s the focus of most modern economic reasoning",
+        "B": "Answers the question “What ought to be”",
+        "C": "Predicts the consequences of alternative actions",
+        "D": "Answers the question, “What is”",
+        "E": "All the answers are correct"
+      },
+      "answer": "B"
+    },
+    {
+      "id": "ECO031",
+      "num": 31,
+      "question": "If a nation currently has a budget deficit, their income is not covering the cost of running their country. If this budget is not revised, what could be a possible result of this situation?",
+      "options": {
+        "A": "A budget surplus",
+        "B": "A balanced budget",
+        "C": "A mounting debt",
+        "D": "Discretionary fiscal policy",
+        "E": "No correct answer"
+      },
+      "answer": "C"
+    },
+    {
+      "id": "ECO032",
+      "num": 32,
+      "question": "The cost is fixed if it is",
+      "options": {
+        "A": "The cost of resources according to the prices at the time of purchase",
+        "B": "Costs, which occur even when nothing is produced",
+        "C": "Implicit costs of production",
+        "D": "The cost of purchasing raw materials at fixed prices",
+        "E": "Costs, which depend on the volume of output"
+      },
+      "answer": "B"
+    },
+    {
+      "id": "ECO033",
+      "num": 33,
+      "question": "The price of apples goes up in the case if",
+      "options": {
+        "A": "The demand for apples will decrease, ceteris paribus",
+        "B": "The demand for wine will decrease, ceteris paribus",
+        "C": "The quantity demanded for apples decreases, ceteris paribus",
+        "D": "The quantity demanded for apples will increase, ceteris paribus",
+        "E": "The demand will not change"
+      },
+      "answer": "C"
+    },
+    {
+      "id": "ECO034",
+      "num": 34,
+      "question": "The concept of elasticity refers to",
+      "options": {
+        "A": "Supply only",
+        "B": "Demand only",
+        "C": "Neither supply nor demand",
+        "D": "Both supply and demand",
+        "E": "the answers are incorrect"
+      },
+      "answer": "D"
+    },
+    {
+      "id": "ECO035",
+      "num": 35,
+      "question": "The period of time when a firm is able to change all of inputs, or factors of production, is called the",
+      "options": {
+        "A": "Economic term",
+        "B": "Short run",
+        "C": "Accounting term",
+        "D": "Long run",
+        "E": "Social term"
+      },
+      "answer": "D"
+    },
+    {
+      "id": "ECO036",
+      "num": 36,
+      "question": "Fixed cost is equal to",
+      "options": {
+        "A": "Total cost plus variable cost",
+        "B": "Variable cost minus total cost",
+        "C": "Total cost divided by output",
+        "D": "Total cost minus variable cost",
+        "E": "Marginal cost minus total cost"
+      },
+      "answer": "D"
+    },
+    {
+      "id": "ECO037",
+      "num": 37,
+      "question": "Which of the following is a characteristic of perfect competition?",
+      "options": {
+        "A": "A small number of large firms",
+        "B": "Homogeneous products",
+        "C": "Barriers to entry",
+        "D": "All of the above",
+        "E": "All above is wrong"
+      },
+      "answer": "B"
+    },
+    {
+      "id": "ECO038",
+      "num": 38,
+      "question": "Total revenue minus total cost is equal to",
+      "options": {
+        "A": "The rate of return",
+        "B": "Marginal revenue",
+        "C": "Profit",
+        "D": "Net cost",
+        "E": "Total cost"
+      },
+      "answer": "C"
+    },
+    {
+      "id": "ECO039",
+      "num": 39,
+      "question": "Which of the following is shared by both monopolistically competitive markets and perfectly competitive markets?",
+      "options": {
+        "A": "high barriers to entry",
+        "B": "identical products across sellers",
+        "C": "large number of sellers",
+        "D": "firms face downward sloping demand curves",
+        "E": "All above is wrong"
+      },
+      "answer": "C"
+    },
+    {
+      "id": "ECO040",
+      "num": 40,
+      "question": "A market in which there are only a few firms and each is able to influence the market price is termed",
+      "options": {
+        "A": "perfect competition",
+        "B": "monopolistic competition",
+        "C": "oligopoly",
+        "D": "monopoly",
+        "E": "monopsony"
+      },
+      "answer": "C"
+    },
+    {
+      "id": "ECO041",
+      "num": 41,
+      "question": "Economics can best be defined as the study of",
+      "options": {
+        "A": "effective use of limited resources to satisfy unlimited wants",
+        "B": "how to make money",
+        "C": "how the government should deal with unemployment and inflation",
+        "D": "how to eliminate the problem of scarce resources",
+        "E": "how to run a business"
+      },
+      "answer": "A"
+    },
+    {
+      "id": "ECO042",
+      "num": 42,
+      "question": "Economics is the study of",
+      "options": {
+        "A": "How to invest in the stock market",
+        "B": "How society uses limited resources",
+        "C": "The role of money in markets",
+        "D": "How government officials decide which goods and services are produced",
+        "E": "How people behave themselves"
+      },
+      "answer": "B"
+    },
+    {
+      "id": "ECO043",
+      "num": 43,
+      "question": "Marketing is the study of",
+      "options": {
+        "A": "How to make advertisement",
+        "B": "Investigate demand",
+        "C": "Learn supply",
+        "D": "Consumer behavior",
+        "E": "all is true"
+      },
+      "answer": "E"
+    },
+    {
+      "id": "ECO044",
+      "num": 44,
+      "question": "He was a representative of classical school",
+      "options": {
+        "A": "D. Ricardo",
+        "B": "F. Quesnay",
+        "C": "K. Marx",
+        "D": "T. Munn",
+        "E": "T. Veblen"
+      },
+      "answer": "A"
+    },
+    {
+      "id": "ECO045",
+      "num": 45,
+      "question": "He was a representative of mercantilist school",
+      "options": {
+        "A": "D. Ricardo",
+        "B": "F. Quesnay",
+        "C": "K. Marx",
+        "D": "T. Munn",
+        "E": "T. Veblen"
+      },
+      "answer": "D"
+    },
+    {
+      "id": "ECO046",
+      "num": 46,
+      "question": "He was a founder of Marxism school",
+      "options": {
+        "A": "D. Ricardo",
+        "B": "F. Quesnay",
+        "C": "K. Marx",
+        "D": "T. Munn",
+        "E": "T. Veblen"
+      },
+      "answer": "C"
+    },
+    {
+      "id": "ECO047",
+      "num": 47,
+      "question": "He was a representative of physiocracy school",
+      "options": {
+        "A": "D. Ricardo",
+        "B": "F. Quesnay",
+        "C": "K. Marx",
+        "D": "T. Munn",
+        "E": "T. Veblen"
+      },
+      "answer": "B"
+    },
+    {
+      "id": "ECO048",
+      "num": 48,
+      "question": "He laid foundation for institutional economics",
+      "options": {
+        "A": "D. Ricardo",
+        "B": "F. Quesnay",
+        "C": "K. Marx",
+        "D": "T. Munn",
+        "E": "T. Veblen"
+      },
+      "answer": "E"
+    },
+    {
+      "id": "ECO049",
+      "num": 49,
+      "question": "“Wealth of Nations” was published in",
+      "options": {
+        "A": "1776",
+        "B": "1777",
+        "C": "1767",
+        "D": "none",
+        "E": "1707"
+      },
+      "answer": "A"
+    },
+    {
+      "id": "ECO050",
+      "num": 50,
+      "question": "“Economic Table” was published in",
+      "options": {
+        "A": "1758",
+        "B": "1777",
+        "C": "1767",
+        "D": "all",
+        "E": "1707"
+      },
+      "answer": "A"
+    },
+    {
+      "id": "ECO051",
+      "num": 51,
+      "question": "“Wealth of Nations” was written by",
+      "options": {
+        "A": "A. Smith",
+        "B": "F. Quesnay",
+        "C": "K. Marx",
+        "D": "T. Munn",
+        "E": "T. Veblen"
+      },
+      "answer": "A"
+    },
+    {
+      "id": "ECO052",
+      "num": 52,
+      "question": "“Capital” was written by",
+      "options": {
+        "A": "A. Smith",
+        "B": "F. Quesnay",
+        "C": "K. Marx",
+        "D": "T. Munn",
+        "E": "T. Veblen"
+      },
+      "answer": "C"
+    },
+    {
+      "id": "ECO053",
+      "num": 53,
+      "question": "The economy of post-industrial countries can be characterized in this way",
+      "options": {
+        "A": "traditional economy",
+        "B": "the economy of perfect competition",
+        "C": "mixed economy",
+        "D": "transition economy",
+        "E": "in the command – plan"
+      },
+      "answer": "C"
+    },
+    {
+      "id": "ECO054",
+      "num": 54,
+      "question": "If fiscal Policy is trying to promote stability and economic growth through tax cuts, what type of Fiscal policy is used?",
+      "options": {
+        "A": "Expansionary Fiscal Policy",
+        "B": "Restrictive Fiscal Policy",
+        "C": "Easy Money Policy",
+        "D": "Tight Money Policy",
+        "E": "None"
+      },
+      "answer": "A"
+    },
+    {
+      "id": "ECO055",
+      "num": 55,
+      "question": "If the economy is in an inflationary period, what action would Fiscal Policy most likely take?",
+      "options": {
+        "A": "Decrease taxes",
+        "B": "Decrease the discount rate",
+        "C": "Increase taxes",
+        "D": "Increase spending",
+        "E": "No correct answer"
+      },
+      "answer": "C"
+    },
+    {
+      "id": "ECO056",
+      "num": 56,
+      "question": "Economic growth is one of the central issues",
+      "options": {
+        "A": "microeconomics is considered",
+        "B": "of the world economy",
+        "C": "of the national economy",
+        "D": "of the present",
+        "E": "history of economic doctrines"
+      },
+      "answer": "C"
+    },
+    {
+      "id": "ECO057",
+      "num": 57,
+      "question": "What body makes monetary policy decisions for Tajikistan?",
+      "options": {
+        "A": "the State Parliament",
+        "B": "the National Bank System",
+        "C": "the judicial branch of the government",
+        "D": "the executive branch of the government",
+        "E": "no answer"
+      },
+      "answer": "B"
+    },
+    {
+      "id": "ECO058",
+      "num": 58,
+      "question": "Which indicator is not peculiar to the traditional economy?",
+      "options": {
+        "A": "the predominance of manual labor",
+        "B": "the bulk of the population is engaged in farming and livestock farming",
+        "C": "residence of the population in cities",
+        "D": "the main economic resources of labor and land",
+        "E": "of the main branch of the economy - agricultural farms"
+      },
+      "answer": "C"
+    },
+    {
+      "id": "ECO059",
+      "num": 59,
+      "question": "Questions What?, How?, For whom to produce? to what economic system to concern?",
+      "options": {
+        "A": "for all types of society, regardless of economic social and political basis",
+        "B": "only to a market economy",
+        "C": "only to a backward economy",
+        "D": "only to the command-planned economy",
+        "E": "only to an industrial society"
+      },
+      "answer": "A"
+    },
+    {
+      "id": "ECO060",
+      "num": 60,
+      "question": "The economy of the transition period is characterized by the following indicators",
+      "options": {
+        "A": "the combination of old and new forms of economic relations",
+        "B": "developed forms of market relations",
+        "C": "post-industrial technology",
+        "D": "multi-sectoral economy",
+        "E": "potential economy"
+      },
+      "answer": "A"
+    },
+    {
+      "id": "ECO061",
+      "num": 61,
+      "question": "The psychological propensity of man to consume and save is …… factor",
+      "options": {
+        "A": "objective",
+        "B": "subjective",
+        "C": "price",
+        "D": "external",
+        "E": "economic"
+      },
+      "answer": "B"
+    },
+    {
+      "id": "ECO062",
+      "num": 62,
+      "question": "According to the economic theory, the difference between export and import is called",
+      "options": {
+        "A": "positive export",
+        "B": "negative exports",
+        "C": "net exports",
+        "D": "net imports",
+        "E": "positive imports"
+      },
+      "answer": "C"
+    },
+    {
+      "id": "ECO063",
+      "num": 63,
+      "question": "Sources of income are",
+      "options": {
+        "A": "income from property",
+        "B": "salary",
+        "C": "dividend",
+        "D": "rent",
+        "E": "all listed income"
+      },
+      "answer": "E"
+    },
+    {
+      "id": "ECO064",
+      "num": 64,
+      "question": "Nominal income is",
+      "options": {
+        "A": "income remaining after tax payment",
+        "B": "income received before tax",
+        "C": "income received by individuals",
+        "D": "income expressed in goods and services",
+        "E": "income derived from entrepreneurial activities"
+      },
+      "answer": "B"
+    },
+    {
+      "id": "ECO065",
+      "num": 65,
+      "question": "a result of the influence of non-price factors, AD curve can shift",
+      "options": {
+        "A": "directly",
+        "B": "to the left",
+        "C": "remains unchanged",
+        "D": "to the left and right",
+        "E": "remains in the vertical position"
+      },
+      "answer": "D"
+    },
+    {
+      "id": "ECO066",
+      "num": 66,
+      "question": "The tasks of the state in the command economic system are",
+      "options": {
+        "A": "organization without directives",
+        "B": "does not own the means of production",
+        "C": "do not produce the means of production",
+        "D": "social division of labor",
+        "E": "Provide various forms of management"
+      },
+      "answer": "D"
+    },
+    {
+      "id": "ECO067",
+      "num": 67,
+      "question": "Which of these schools supports the idea of state intervention in the economy?",
+      "options": {
+        "A": "Keynesian school",
+        "B": "Adam Smith’s school",
+        "C": "the school of physiocrats",
+        "D": "school of marginalists",
+        "E": "classical school"
+      },
+      "answer": "A"
+    },
+    {
+      "id": "ECO068",
+      "num": 68,
+      "question": "Saving is part of the income that",
+      "options": {
+        "A": "is consumed at the expense of the received profit",
+        "B": "was spent at the expense of additional funds",
+        "C": "is obtained in the form of a commodity income",
+        "D": "is inherited",
+        "E": "was not consumed"
+      },
+      "answer": "E"
+    },
+    {
+      "id": "ECO069",
+      "num": 69,
+      "question": "Which of the following is a function of the National Bank?",
+      "options": {
+        "A": "makes monetary policy",
+        "B": "Provides short and long term refinancing facilities to banks and other financial institutions",
+        "C": "regulates and supervises banks",
+        "D": "all of the above",
+        "E": "a and c only"
+      },
+      "answer": "D"
+    },
+    {
+      "id": "ECO070",
+      "num": 70,
+      "question": "He was a representative of classical school",
+      "options": {
+        "A": "None",
+        "B": "F. Quesnay",
+        "C": "K. Marx",
+        "D": "T. Munn",
+        "E": "T. Veblen"
+      },
+      "answer": "A"
+    },
+    {
+      "id": "ECO071",
+      "num": 71,
+      "question": "He was a representative of classical school",
+      "options": {
+        "A": "D. Ricardo",
+        "B": "F. Quesnay",
+        "C": "K. Marx",
+        "D": "T. Munn",
+        "E": "T. Veblen"
+      },
+      "answer": "A"
+    },
+    {
+      "id": "ECO072",
+      "num": 72,
+      "question": "Effective use of limited resources is one of the main ideas of",
+      "options": {
+        "A": "Economics",
+        "B": "Math",
+        "C": "Banking",
+        "D": "PE",
+        "E": "none"
+      },
+      "answer": "A"
+    },
+    {
+      "id": "ECO073",
+      "num": 73,
+      "question": "Contractionary fiscal policy is implemented, if there is",
+      "options": {
+        "A": "high unemployment",
+        "B": "overheated economy",
+        "C": "depression",
+        "D": "Both a and c are correct",
+        "E": "All above is wrong"
+      },
+      "answer": "B"
+    },
+    {
+      "id": "ECO074",
+      "num": 74,
+      "question": "If tax payer and tax carrier are different agents, what type of tax is meant",
+      "options": {
+        "A": "private",
+        "B": "direct",
+        "C": "public",
+        "D": "indirect",
+        "E": "all above is true"
+      },
+      "answer": "D"
+    },
+    {
+      "id": "ECO075",
+      "num": 75,
+      "question": "Liquid money, what types of money are they?",
+      "options": {
+        "A": "metal money",
+        "B": "electronic money",
+        "C": "bitcoin",
+        "D": "non-cash money",
+        "E": "cash"
+      },
+      "answer": "E"
+    },
+    {
+      "id": "ECO076",
+      "num": 76,
+      "question": "The three main monetary policy tools used by the National Bank to manage the money supply are",
+      "options": {
+        "A": "interest rates, tax rates, and government spending",
+        "B": "open market operations, discount policy, and reserve requirements",
+        "C": "open market operations, the exchange rate of TJS against foreign currencies, and government purchases",
+        "D": "tax rates, government purchases, and government transfer payments",
+        "E": "b and c only"
+      },
+      "answer": "B"
+    },
+    {
+      "id": "ECO077",
+      "num": 77,
+      "question": "The term human capital means",
+      "options": {
+        "A": "a set of accumulated knowledge of man",
+        "B": "ability to work",
+        "C": "discipline and creativity",
+        "D": "human health",
+        "E": "all the options are correct"
+      },
+      "answer": "E"
+    },
+    {
+      "id": "ECO078",
+      "num": 78,
+      "question": "Who owns the theory of ensuring economic growth by increasing aggregate demand?",
+      "options": {
+        "A": "E. Denisson",
+        "B": "D. Harrod",
+        "C": "P. Douglas",
+        "D": "N. Kaldor",
+        "E": "J. M. Keynes"
+      },
+      "answer": "E"
+    },
+    {
+      "id": "ECO079",
+      "num": 79,
+      "question": "Demand creates supply was the idea of",
+      "options": {
+        "A": "Mercantilism",
+        "B": "Marxism",
+        "C": "Physiocracy",
+        "D": "Marginalism",
+        "E": "Keynesianism"
+      },
+      "answer": "E"
+    },
+    {
+      "id": "ECO080",
+      "num": 80,
+      "question": "This economic school doesn’t exist",
+      "options": {
+        "A": "Mercantilism",
+        "B": "Marxism",
+        "C": "Physiocracy",
+        "D": "Schoolism",
+        "E": "Keynesianism"
+      },
+      "answer": "D"
+    },
+    {
+      "id": "ECO081",
+      "num": 81,
+      "question": "Tomas Munn was the representative of",
+      "options": {
+        "A": "Mercantilism",
+        "B": "Marxism",
+        "C": "Physiocracy",
+        "D": "Institutionalism",
+        "E": "Keynesianism"
+      },
+      "answer": "A"
+    },
+    {
+      "id": "ECO082",
+      "num": 82,
+      "question": "This scientist was he first to use the term “oiconomia”",
+      "options": {
+        "A": "A. Smith",
+        "B": "D. Harrod",
+        "C": "K. Marx",
+        "D": "Hesiod",
+        "E": "J. M. Keynes"
+      },
+      "answer": "D"
+    },
+    {
+      "id": "ECO083",
+      "num": 83,
+      "question": "Colbert was the representative of",
+      "options": {
+        "A": "Mercantilism",
+        "B": "Marxism",
+        "C": "Physiocracy",
+        "D": "Institutionalism",
+        "E": "Keynesianism"
+      },
+      "answer": "A"
+    },
+    {
+      "id": "ECO084",
+      "num": 84,
+      "question": "“Das Kapital” Volume II was published in",
+      "options": {
+        "A": "1758",
+        "B": "1777",
+        "C": "1767",
+        "D": "none",
+        "E": "1885"
+      },
+      "answer": "E"
+    },
+    {
+      "id": "ECO085",
+      "num": 85,
+      "question": "Das Kapital, Volume II, subtitled The Process of Circulation of Capital, was prepared and published by",
+      "options": {
+        "A": "A. Smith",
+        "B": "F. Angels",
+        "C": "K. Marx",
+        "D": "T. Munn",
+        "E": "A. Montchrestien"
+      },
+      "answer": "B"
+    },
+    {
+      "id": "ECO086",
+      "num": 86,
+      "question": "Privatization began in Tajikistan in",
+      "options": {
+        "A": "1991",
+        "B": "1997",
+        "C": "1999",
+        "D": "2018",
+        "E": "2000"
+      },
+      "answer": "A"
+    },
+    {
+      "id": "ECO087",
+      "num": 87,
+      "question": "Which economic system have never existed?",
+      "options": {
+        "A": "Transnational",
+        "B": "Planned",
+        "C": "Traditional",
+        "D": "Market",
+        "E": "Mixed"
+      },
+      "answer": "A"
+    },
+    {
+      "id": "ECO088",
+      "num": 88,
+      "question": "Tajikistan became independent in",
+      "options": {
+        "A": "1991",
+        "B": "1997",
+        "C": "1999",
+        "D": "2018",
+        "E": "2000"
+      },
+      "answer": "A"
+    },
+    {
+      "id": "ECO089",
+      "num": 89,
+      "question": "During the period of boom",
+      "options": {
+        "A": "tax rates increase",
+        "B": "interest rate decrease",
+        "C": "budget spending increase",
+        "D": "all is true",
+        "E": "none"
+      },
+      "answer": "A"
+    },
+    {
+      "id": "ECO090",
+      "num": 90,
+      "question": "In the period of stagnation",
+      "options": {
+        "A": "tax rates increase",
+        "B": "interest rate increase",
+        "C": "budget spending increase",
+        "D": "budget spending decrease",
+        "E": "none"
+      },
+      "answer": "C"
+    },
+    {
+      "id": "ECO091",
+      "num": 91,
+      "question": "When the price for the commodity increases, the quantity of supply?",
+      "options": {
+        "A": "stays the same",
+        "B": "no changes",
+        "C": "changes",
+        "D": "increases",
+        "E": "decreases"
+      },
+      "answer": "D"
+    },
+    {
+      "id": "ECO092",
+      "num": 92,
+      "question": "When the price for the product increases, the quantity of demand?",
+      "options": {
+        "A": "stays the same",
+        "B": "no changes",
+        "C": "changes",
+        "D": "increases",
+        "E": "decreases"
+      },
+      "answer": "E"
+    },
+    {
+      "id": "ECO093",
+      "num": 93,
+      "question": "When the price increases, and supply increase too, situation occurred in market?",
+      "options": {
+        "A": "stays the same",
+        "B": "no changes",
+        "C": "changes",
+        "D": "deficit",
+        "E": "surplus"
+      },
+      "answer": "E"
+    },
+    {
+      "id": "ECO094",
+      "num": 94,
+      "question": "Demand for bread in Tajikistan is",
+      "options": {
+        "A": "elastic",
+        "B": "non-elastic",
+        "C": "unitary elastic",
+        "D": "no answer",
+        "E": "all are true"
+      },
+      "answer": "B"
+    },
+    {
+      "id": "ECO095",
+      "num": 95,
+      "question": "Demand for pineapple in Tajikistan is",
+      "options": {
+        "A": "elastic",
+        "B": "non-elastic",
+        "C": "unitary elastic",
+        "D": "no answer",
+        "E": "all are true"
+      },
+      "answer": "A"
+    },
+    {
+      "id": "ECO096",
+      "num": 96,
+      "question": "The foundations of the theory of macroeconomics were laid by",
+      "options": {
+        "A": "A. Marshall",
+        "B": "school of mercantilism",
+        "C": "monetarist school",
+        "D": "J. M. Keynes",
+        "E": "none"
+      },
+      "answer": "D"
+    },
+    {
+      "id": "ECO097",
+      "num": 97,
+      "question": "Microeconomics studies",
+      "options": {
+        "A": "level and rate of inflation",
+        "B": "economic growth in the national economy",
+        "C": "the activities of the individual, individual firms, the functioning of various commodity markets",
+        "D": "income distribution in society",
+        "E": "none"
+      },
+      "answer": "C"
+    },
+    {
+      "id": "ECO098",
+      "num": 98,
+      "question": "Limited resources mean",
+      "options": {
+        "A": "lack of funds",
+        "B": "inability to meet all the needs of people",
+        "C": "problem that occurs only in underdeveloped countries",
+        "D": "deficit in factor markets",
+        "E": "no correct answer"
+      },
+      "answer": "B"
+    },
+    {
+      "id": "ECO099",
+      "num": 99,
+      "question": "Which of the following is studying microeconomics",
+      "options": {
+        "A": "supply and demand for goods, factor markets",
+        "B": "unemployment",
+        "C": "inflation",
+        "D": "the economic growth",
+        "E": "none"
+      },
+      "answer": "A"
+    },
+    {
+      "id": "ECO100",
+      "num": 100,
+      "question": "The general level of prices and unemployment in economic theory is studied in the section",
+      "options": {
+        "A": "microeconomics",
+        "B": "macroeconomics",
+        "C": "management",
+        "D": "world economy",
+        "E": "marketing"
+      },
+      "answer": "B"
+    },
+    {
+      "id": "ECO101",
+      "num": 101,
+      "question": "Which of the following is studying macroeconomics",
+      "options": {
+        "A": "supply and demand for goods",
+        "B": "enterprises costs",
+        "C": "the economic growth",
+        "D": "resource markets",
+        "E": "property rights"
+      },
+      "answer": "C"
+    },
+    {
+      "id": "ECO102",
+      "num": 102,
+      "question": "Macroeconomics has following agents",
+      "options": {
+        "A": "State and private sector",
+        "B": "State, firms, households and foreign sector”",
+        "C": "Foreign sector and foreign companies",
+        "D": "Households and individuals",
+        "E": "All the answers are wrong"
+      },
+      "answer": "B"
+    },
+    {
+      "id": "ECO103",
+      "num": 103,
+      "question": "GDP is a total sum of final goods that was produced by?",
+      "options": {
+        "A": "foreign sector inside and outside of the country",
+        "B": "domestic producers inside and outside of the country",
+        "C": "foreign and domestic producers inside the country",
+        "D": "All is true",
+        "E": "All is wrong"
+      },
+      "answer": "C"
+    },
+    {
+      "id": "ECO104",
+      "num": 104,
+      "question": "Differences between Nominal GDP and Real GDP?",
+      "options": {
+        "A": "No correct answer",
+        "B": "Nominal GDP considers inflation",
+        "C": "Both are the same",
+        "D": "Real GDP considers inflation",
+        "E": "Real GDP represents wrong data"
+      },
+      "answer": "D"
+    },
+    {
+      "id": "ECO105",
+      "num": 105,
+      "question": "Total market value of all goods and services produced by the citizens of Tajikistan within and outside of Tajikistan within a year are",
+      "options": {
+        "A": "GDP of Tajikistan",
+        "B": "Both GDP and GNP of Tajikistan",
+        "C": "GNP of Tajikistan",
+        "D": "Export of Tajikistan",
+        "E": "Potential GNP of Tajikistan"
+      },
+      "answer": "C"
+    },
+    {
+      "id": "ECO106",
+      "num": 106,
+      "question": "Services produces by the citizens of USA in Tajikistan included in?",
+      "options": {
+        "A": "GDP of USA",
+        "B": "GNP of USA",
+        "C": "GNP of Tajikistan",
+        "D": "No correct answer",
+        "E": "GDP of Tajikistan and GNP of USA"
+      },
+      "answer": "E"
+    },
+    {
+      "id": "ECO107",
+      "num": 107,
+      "question": "Formula of AD",
+      "options": {
+        "A": "Has no formula",
+        "B": "AD=C+I+G+Xn",
+        "C": "AD=AS-AD",
+        "D": "AD can’t be calculated",
+        "E": "no correct answer"
+      },
+      "answer": "B"
+    },
+    {
+      "id": "ECO108",
+      "num": 108,
+      "question": "Macroeconomics not analyses",
+      "options": {
+        "A": "Employment",
+        "B": "Marketing",
+        "C": "Inflation",
+        "D": "Crises",
+        "E": "Fiscal policy"
+      },
+      "answer": "B"
+    },
+    {
+      "id": "ECO109",
+      "num": 109,
+      "question": "Frictional unemployment includes those who has no job because",
+      "options": {
+        "A": "doesn’t want to work",
+        "B": "of scientific-technology development",
+        "C": "of moving from one place to another",
+        "D": "there’s no such type of unemployment",
+        "E": "crises occurred"
+      },
+      "answer": "C"
+    },
+    {
+      "id": "ECO110",
+      "num": 110,
+      "question": "Structural unemployment includes those who has no job because",
+      "options": {
+        "A": "doesn’t want to work",
+        "B": "of scientific-technology development",
+        "C": "of moving from one place to another",
+        "D": "there’s no such type of unemployment",
+        "E": "crises occurred"
+      },
+      "answer": "B"
+    },
+    {
+      "id": "ECO111",
+      "num": 111,
+      "question": "Cyclical unemployment includes those who has no job because",
+      "options": {
+        "A": "doesn’t want to work",
+        "B": "of scientific-technology development",
+        "C": "of moving from one place to another",
+        "D": "there’s no such type of unemployment",
+        "E": "crises occurred"
+      },
+      "answer": "E"
+    },
+    {
+      "id": "ECO112",
+      "num": 112,
+      "question": "Full employment",
+      "options": {
+        "A": "all population have job",
+        "B": "all labour has job",
+        "C": "no cyclical unemployment",
+        "D": "no correct answer",
+        "E": "all is true"
+      },
+      "answer": "C"
+    },
+    {
+      "id": "ECO113",
+      "num": 113,
+      "question": "Natural type of unemployment",
+      "options": {
+        "A": "frictional and structural unemployment",
+        "B": "frictional and cyclical unemployment",
+        "C": "cyclical and structural unemployment",
+        "D": "full employment",
+        "E": "all is true"
+      },
+      "answer": "A"
+    },
+    {
+      "id": "ECO114",
+      "num": 114,
+      "question": "Labour is?",
+      "options": {
+        "A": "a sum of employed and unemployed",
+        "B": "a sum of those who have a job",
+        "C": "large number of unemployed",
+        "D": "no answer",
+        "E": "all is true"
+      },
+      "answer": "A"
+    },
+    {
+      "id": "ECO115",
+      "num": 115,
+      "question": "Fiscal policy concerned with the following issues",
+      "options": {
+        "A": "state budget and money",
+        "B": "banks and interest rates",
+        "C": "state budget and taxes",
+        "D": "taxes",
+        "E": "no correct answer"
+      },
+      "answer": "C"
+    },
+    {
+      "id": "ECO116",
+      "num": 116,
+      "question": "This is one of the tools of fiscal policy",
+      "options": {
+        "A": "tax rates",
+        "B": "interest rate",
+        "C": "No correct answer",
+        "D": "reserve requirements",
+        "E": "all is true"
+      },
+      "answer": "A"
+    },
+    {
+      "id": "ECO117",
+      "num": 117,
+      "question": "This is one of the tools of monetary policy",
+      "options": {
+        "A": "tax rates",
+        "B": "budget spending",
+        "C": "No correct answer",
+        "D": "reserve requirements",
+        "E": "all is true"
+      },
+      "answer": "D"
+    },
+    {
+      "id": "ECO118",
+      "num": 118,
+      "question": "Types of fiscal policy",
+      "options": {
+        "A": "contractionary policy",
+        "B": "expansionary and contractionary policy",
+        "C": "contractionary and monetary",
+        "D": "all is true",
+        "E": "There is no correct answer"
+      },
+      "answer": "B"
+    },
+    {
+      "id": "ECO119",
+      "num": 119,
+      "question": "Which of the following is correct about fiscal policy?",
+      "options": {
+        "A": "budgetary and tax policy",
+        "B": "monetary policy",
+        "C": "banking policy",
+        "D": "interest rate policy",
+        "E": "all is wrong"
+      },
+      "answer": "A"
+    },
+    {
+      "id": "ECO120",
+      "num": 120,
+      "question": "Types of state debt",
+      "options": {
+        "A": "fiscal",
+        "B": "monetary",
+        "C": "internal",
+        "D": "external",
+        "E": "internal and external"
+      },
+      "answer": "E"
+    },
+    {
+      "id": "ECO121",
+      "num": 121,
+      "question": "Monetary policy not concerned with",
+      "options": {
+        "A": "tax rate regulation",
+        "B": "banks’ control",
+        "C": "monetary policy",
+        "D": "state securities",
+        "E": "no correct answer"
+      },
+      "answer": "A"
+    },
+    {
+      "id": "ECO122",
+      "num": 122,
+      "question": "He was the first to use the term macroeconomics",
+      "options": {
+        "A": "A.Smith",
+        "B": "J.M. Keynes",
+        "C": "R. Frisch",
+        "D": "M. Fridman",
+        "E": "D. Ricardo"
+      },
+      "answer": "C"
+    },
+    {
+      "id": "ECO123",
+      "num": 123,
+      "question": "Types of tax",
+      "options": {
+        "A": "private and public",
+        "B": "state and personal",
+        "C": "direct and indirect",
+        "D": "wrong and correct",
+        "E": "all is true"
+      },
+      "answer": "C"
+    },
+    {
+      "id": "ECO124",
+      "num": 124,
+      "question": "State budget consists of",
+      "options": {
+        "A": "income",
+        "B": "income and expenditures",
+        "C": "taxes",
+        "D": "VAT and other types of taxes",
+        "E": "all is wrong"
+      },
+      "answer": "B"
+    },
+    {
+      "id": "ECO125",
+      "num": 125,
+      "question": "Budget-forming tax",
+      "options": {
+        "A": "VAT",
+        "B": "social tax",
+        "C": "income tax",
+        "D": "all of the above are correct",
+        "E": "there is no correct answer"
+      },
+      "answer": "A"
+    },
+    {
+      "id": "ECO126",
+      "num": 126,
+      "question": "VAT rate in Tajikistan",
+      "options": {
+        "A": "18%",
+        "B": "5%",
+        "C": "19%",
+        "D": "25%",
+        "E": "15%"
+      },
+      "answer": "E"
+    },
+    {
+      "id": "ECO127",
+      "num": 127,
+      "question": "Personal income tax rate in Tajikistan",
+      "options": {
+        "A": "12%",
+        "B": "8%",
+        "C": "14%",
+        "D": "8 % and 13%",
+        "E": "1%"
+      },
+      "answer": "A"
+    },
+    {
+      "id": "ECO128",
+      "num": 128,
+      "question": "Social tax rate in Tajikistan",
+      "options": {
+        "A": "18%",
+        "B": "5%",
+        "C": "19%",
+        "D": "25 or 20%",
+        "E": "there is no correct answer"
+      },
+      "answer": "D"
+    },
+    {
+      "id": "ECO129",
+      "num": 129,
+      "question": "Who is VAT bearer in Tajikistan?",
+      "options": {
+        "A": "companies which have revenue",
+        "B": "if revenue of company exceeds 1 000000 TJS",
+        "C": "a small number of firms",
+        "D": "many firms produce an identical product",
+        "E": "if the income of the firm is more than 1000000 USD"
+      },
+      "answer": "B"
+    },
+    {
+      "id": "ECO130",
+      "num": 130,
+      "question": "Type of unemployment",
+      "options": {
+        "A": "Frictional",
+        "B": "Expansion",
+        "C": "Low",
+        "D": "External",
+        "E": "Creeping"
+      },
+      "answer": "A"
+    },
+    {
+      "id": "ECO131",
+      "num": 131,
+      "question": "Which of the following is an example of direct tax?",
+      "options": {
+        "A": "VAT",
+        "B": "Excise",
+        "C": "Income tax",
+        "D": "all are direct taxes",
+        "E": "There is no correct answer"
+      },
+      "answer": "C"
+    },
+    {
+      "id": "ECO132",
+      "num": 132,
+      "question": "This types of inflation calculated per year",
+      "options": {
+        "A": "High and low",
+        "B": "creeping, walking and galloping",
+        "C": "hyperinflation and high",
+        "D": "all is true",
+        "E": "all is wrong"
+      },
+      "answer": "B"
+    },
+    {
+      "id": "ECO133",
+      "num": 133,
+      "question": "Sum of savings and expenditures",
+      "options": {
+        "A": "income",
+        "B": "dividend",
+        "C": "salary",
+        "D": "investment",
+        "E": "All above is true"
+      },
+      "answer": "A"
+    },
+    {
+      "id": "ECO134",
+      "num": 134,
+      "question": "One of the goals of the national economy is",
+      "options": {
+        "A": "ensuring full employment",
+        "B": "increase in the volume of imports",
+        "C": "prohibit foreign investments",
+        "D": "export of labour",
+        "E": "search for new economic entities"
+      },
+      "answer": "A"
+    },
+    {
+      "id": "ECO135",
+      "num": 135,
+      "question": "A process of free movement of labour from one place to another is called",
+      "options": {
+        "A": "Employment",
+        "B": "Migration",
+        "C": "Movement",
+        "D": "Inflation",
+        "E": "All above is true"
+      },
+      "answer": "B"
+    },
+    {
+      "id": "ECO136",
+      "num": 136,
+      "question": "A situation when real income of population decreases",
+      "options": {
+        "A": "unemployment",
+        "B": "employment",
+        "C": "inflation",
+        "D": "all the answers are wrong",
+        "E": "All above is true"
+      },
+      "answer": "C"
+    },
+    {
+      "id": "ECO137",
+      "num": 137,
+      "question": "Inflation is opposite to",
+      "options": {
+        "A": "Stagflation",
+        "B": "Deflation",
+        "C": "Stagnation",
+        "D": "all is wrong",
+        "E": "all is true"
+      },
+      "answer": "B"
+    },
+    {
+      "id": "ECO138",
+      "num": 138,
+      "question": "Budget of Tajikistan in 2022 was",
+      "options": {
+        "A": "surplus",
+        "B": "deficit",
+        "C": "proportional",
+        "D": "effective",
+        "E": "All above is wrong"
+      },
+      "answer": "A"
+    },
+    {
+      "id": "ECO139",
+      "num": 139,
+      "question": "External debt of Tajikistan by the end of 2021 was",
+      "options": {
+        "A": "6,7 billion USD",
+        "B": "2.9 billion USD",
+        "C": "2.9 billion TJS",
+        "D": "3 billion TJS",
+        "E": "All above is wrong"
+      },
+      "answer": "A"
+    },
+    {
+      "id": "ECO140",
+      "num": 140,
+      "question": "If inflation caused by increase of AD, it’s",
+      "options": {
+        "A": "demand inflation",
+        "B": "supply inflation",
+        "C": "demand pull inflation",
+        "D": "cost push inflation",
+        "E": "All above is possible"
+      },
+      "answer": "C"
+    },
+    {
+      "id": "ECO141",
+      "num": 141,
+      "question": "GNP is such a macroeconomic indicator that",
+      "options": {
+        "A": "is created inside the state",
+        "B": "is created abroad by the state",
+        "C": "both inside and outside the state is created",
+        "D": "is created inside the state at the expense of foreign capital",
+        "E": "is created abroad due to own capital"
+      },
+      "answer": "C"
+    },
+    {
+      "id": "ECO142",
+      "num": 142,
+      "question": "The term “macro” comes from",
+      "options": {
+        "A": "Italian word means “huge”",
+        "B": "Latin word means “forest”",
+        "C": "Greek word means “big”",
+        "D": "Greek word means “state”",
+        "E": "all is wrong"
+      },
+      "answer": "C"
+    },
+    {
+      "id": "ECO143",
+      "num": 143,
+      "question": "Cost-push inflation",
+      "options": {
+        "A": "is the result of increased consumer spending",
+        "B": "is a by-product of business cycles that arise on the supply side",
+        "C": "is associated with an economic expansion",
+        "D": "is identical to demand-pull inflation",
+        "E": "is a by-product of business cycles that arise on the demand side"
+      },
+      "answer": "B"
+    },
+    {
+      "id": "ECO144",
+      "num": 144,
+      "question": "Phillips curve shows the correlation between",
+      "options": {
+        "A": "unemployment and salary",
+        "B": "inflation and unemployment",
+        "C": "a political process, i. e. allocation by bureaucracy",
+        "D": "inflation and consumption",
+        "E": "all is wrong"
+      },
+      "answer": "B"
+    },
+    {
+      "id": "ECO145",
+      "num": 145,
+      "question": "According Laffer curve if tax rate reaches 100%, then",
+      "options": {
+        "A": "state income increases per 100%",
+        "B": "no company works",
+        "C": "state revenue reaches 50%",
+        "D": "companies revenue equals 10%",
+        "E": "companies revenue equals 55%"
+      },
+      "answer": "B"
+    },
+    {
+      "id": "ECO146",
+      "num": 146,
+      "question": "According Phillips curve if the rate of unemployment decreases",
+      "options": {
+        "A": "Salary increases",
+        "B": "Salary decreases",
+        "C": "Inflation increases",
+        "D": "Inflation decreases",
+        "E": "State develops"
+      },
+      "answer": "C"
+    },
+    {
+      "id": "ECO147",
+      "num": 147,
+      "question": "Who is not considered labour",
+      "options": {
+        "A": "part-time students",
+        "B": "year man",
+        "C": "housewife",
+        "D": "seasonal workers",
+        "E": "unemployed"
+      },
+      "answer": "C"
+    },
+    {
+      "id": "ECO148",
+      "num": 148,
+      "question": "In economics, money is defined as",
+      "options": {
+        "A": "any asset people generally accept in exchange for goods and services",
+        "B": "the total value of one's assets minus the total value of one's debts, in current prices",
+        "C": "the total value of one's assets in current prices",
+        "D": "the total amount of salary, interest, and rental income earned during a year",
+        "E": "No correct answer"
+      },
+      "answer": "A"
+    },
+    {
+      "id": "ECO149",
+      "num": 149,
+      "question": "Period of overheating of an economy",
+      "options": {
+        "A": "stagnation",
+        "B": "prosperity",
+        "C": "boom",
+        "D": "development",
+        "E": "All above can be used to define it"
+      },
+      "answer": "C"
+    },
+    {
+      "id": "ECO150",
+      "num": 150,
+      "question": "A situation when potential GDP is less than Actual GDP",
+      "options": {
+        "A": "Depression",
+        "B": "prosperity",
+        "C": "stagnation",
+        "D": "efficiency",
+        "E": "boom"
+      },
+      "answer": "E"
     }
   ]
 };

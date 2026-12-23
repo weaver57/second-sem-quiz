@@ -1,7 +1,7 @@
 {
-  "name": "CBT Prep — Philosophy Quiz",
+  "name": "CBT Prep — Philosophy, Ethics & Economics Quiz",
   "short_name": "CBT Prep",
-  "description": "Timed Philosophy practice quizzes with instant feedback and a leaderboard.",
+  "description": "Timed Philosophy, Ethics and Economics practice quizzes with instant feedback and a leaderboard.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

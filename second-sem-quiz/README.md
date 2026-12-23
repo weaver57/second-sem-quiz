@@ -1,22 +1,27 @@
-# CBT Prep — Philosophy Quiz
+# CBT Prep — Philosophy, Ethics & Economics Quiz
 
 A React + Vite multiple-choice quiz app with timed exams, instant answer feedback,
 resume-on-reload, results breakdowns with CSV export and sharing, an optional
 Supabase account, and a Supabase-backed leaderboard.
 
-## Subject
+## Subjects
 
 | Subject | Questions |
 | --- | --- |
 | Philosophy | 220 |
+| Ethics | 170 |
+| Economics | 150 |
 
 Question data lives in `src/data/questions.js`. It is imported from the official
-Philosophy test document and answer key (`PHI001`–`PHI220`).
+source documents and answer keys:
+- Philosophy (`PHI001`–`PHI220`): test document + answer-key workbook.
+- Ethics (`ETH001`–`ETH170`): `ethics.docx`, with the correct option highlighted yellow.
+- Economics (`ECO001`–`ECO150`): `eco questions.docx` + `eco answers.xlsx` rows 1–150.
 
 ## Features
 
 - Timed exam mode: 60 seconds per question; five consecutive timeouts end the attempt.
-- Questions and each question's answer options are shuffled on every fresh attempt; choose 10, 25, 50, 100, all 220, or any custom count from 1 to 220.
+- Questions and each question's answer options are shuffled on every fresh attempt; choose 10, 25, 50, 100, all questions for the chosen subject, or any custom count from 1 to 220.
 - Resumed attempts restore the exact question and option order that was active, and the original answer key stays correct because it is remapped to the displayed option order.
 - Reliable deadline-based countdown that re-syncs when a background tab becomes visible.
 - Instant feedback: selecting an option immediately reveals the correct answer and locks it.

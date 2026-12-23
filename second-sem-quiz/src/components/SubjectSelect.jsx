@@ -15,6 +15,10 @@ const SUBJECT_META = {
     desc: 'Moral theories, values, and the foundations of ethical reasoning.',
     color: 'blue',
   },
+  Economics: {
+    desc: 'Micro and macroeconomics, markets, money, and economic policy.',
+    color: 'green',
+  },
 }
 
 const SUBJECTS = SUBJECT_NAMES.map(id => ({
